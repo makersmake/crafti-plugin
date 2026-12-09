@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "crafti",
+  "description": "The Crafti plugin: connect Claude to Crafti through the Crafti MCP server.",
+  "owner": { "name": "Safa Ventures, LLC", "url": "https://crafti.com" },
+  "plugins": [
+    {
+      "name": "crafti",
+      "description": "Design, change and color Crafti builds from Claude. Bundles the Crafti MCP server and the Crafti guide skill.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "design",
+      "homepage": "https://crafti.com"
+    }
+  ]
+}

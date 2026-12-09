@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "crafti",
+  "version": "0.1.0",
+  "description": "Connect your AI to Crafti: design, change and color 3D builds from chat. Your own AI subscription does the thinking, and every question is asked right in the chat.",
+  "author": { "name": "Safa Ventures, LLC", "url": "https://crafti.com" },
+  "homepage": "https://crafti.com",
+  "repository": "https://github.com/makersmake/crafti-plugin",
+  "license": "MIT",
+  "keywords": ["crafti", "design", "3d", "diy", "maker", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Crafti",
+        "shortDescription": "Design 3D builds from chat",
+        "longDescription": "Crafti turns what you say into real 3D designs you can build. Ask for a new design, or change, resize, color or save the one you have open. Crafti's planner runs each request, and when it needs something from you it asks right here in the chat. Your own ChatGPT plan does the model work, so no Crafti AI credits are used. When a run finishes you get a link to open the design in Crafti.",
+        "developerName": "Safa Ventures, LLC",
+        "category": "Creativity",
+        "capabilities": ["Interactive", "Read", "Write"],
+        "websiteURL": "https://crafti.com",
+        "supportURL": "https://crafti.com/support",
+        "privacyPolicyURL": "https://crafti.com/privacy",
+        "termsOfServiceURL": "https://crafti.com/terms",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/composer.png",
+        "defaultPrompt": [
+          "Design a small walnut side table with one drawer",
+          "Make the table on my open design 10 cm taller",
+          "Color the legs of my design black"
+        ]
+      }
+    }
+  }
+}
