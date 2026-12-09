@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "crafti",
+  "displayName": "Crafti",
+  "version": "0.1.0",
+  "description": "Connect Antigravity to Crafti: design, change and color 3D builds from chat. Questions come to you in chat, and you get a link to every design.",
+  "logo": "assets/logo.png",
+  "author": { "name": "Safa Ventures, LLC", "url": "https://crafti.com" },
+  "homepage": "https://crafti.com",
+  "repository": "https://github.com/makersmake/crafti-plugin",
+  "license": "MIT",
+  "keywords": ["crafti", "design", "3d", "diy", "maker", "mcp"],
+  "suggestedPrompts": [
+    "Design a small walnut side table with one drawer",
+    "Make the table on my open design 10 cm taller",
+    "Color the legs of my design black"
+  ]
+}

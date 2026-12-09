@@ -1,0 +1,19 @@
+{
+  "name": "crafti-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Build and validation scripts for the Crafti plugin (Claude, ChatGPT/Codex, Antigravity).",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build-zips.mjs",
+    "validate": "node scripts/validate-schemas.mjs",
+    "scan": "node scripts/secret-scan.mjs",
+    "check": "npm run validate && npm run build && npm run scan"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}
