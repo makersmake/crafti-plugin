@@ -2,7 +2,7 @@
   "name": "crafti-plugin",
   "private": true,
   "version": "0.1.0",
-  "description": "Build and validation scripts for the Crafti plugin (Claude, ChatGPT/Codex, Antigravity).",
+  "description": "Build and validation scripts for the Crafti plugin (Claude, ChatGPT, Gemini).",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },

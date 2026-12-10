@@ -3,7 +3,7 @@
   "name": "crafti",
   "displayName": "Crafti",
   "version": "0.1.0",
-  "description": "Connect Antigravity to Crafti: design, change and color 3D builds from chat. Questions come to you in chat, and you get a link to every design.",
+  "description": "Use Crafti with Gemini: design, change and color 3D builds from chat. Crafti asks its questions in the chat and links every design it saves.",
   "logo": "assets/logo.png",
   "author": { "name": "Safa Ventures, LLC", "url": "https://crafti.com" },
   "homepage": "https://crafti.com",
@@ -12,7 +12,7 @@
   "keywords": ["crafti", "design", "3d", "diy", "maker", "mcp"],
   "suggestedPrompts": [
     "Design a small walnut side table with one drawer",
-    "Make the table on my open design 10 cm taller",
+    "Make one of my saved designs 10 cm taller",
     "Color the legs of my design black"
   ]
 }
