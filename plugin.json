@@ -18,9 +18,9 @@
         "category": "Creativity",
         "capabilities": ["Interactive", "Read", "Write"],
         "websiteURL": "https://crafti.com",
-        "supportURL": "https://crafti.com/support",
-        "privacyPolicyURL": "https://crafti.com/privacy",
-        "termsOfServiceURL": "https://crafti.com/terms",
+        "supportURL": "https://crafti.com",
+        "privacyPolicyURL": "https://crafti.com/privacy-policy",
+        "termsOfServiceURL": "https://crafti.com/terms-of-use",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/composer.png",
         "defaultPrompt": [

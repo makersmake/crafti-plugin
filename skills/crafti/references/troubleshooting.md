@@ -17,4 +17,4 @@
 | Tool error on `crafti_step_tool` | Read the error, fix the input once if it is clearly your mistake, otherwise answer the step as instructed. |
 | The tools are missing | The Crafti server isn't connected. Ask them to enable the Crafti plugin or connector and sign in. |
 
-Support: https://crafti.com/support
+Help: https://crafti.com/tutorials. Contact: the contact link on https://crafti.com
