@@ -14,6 +14,12 @@ Don't do these:
 - Add your own details ("a walnut side table, 50 cm, with dovetail joints") that the person didn't say.
 - Ask clarifying questions before sending. If Crafti needs something, it asks, and you relay the question.
 
+## Follow-ups
+
+Each request is its own run. When a run is done, send the person's next message (a change to the same design
+included) as a new `crafti_request` in the same chat. Don't reuse the old `runId`, and don't start a
+new request while a run is still going.
+
 ## Replans
 
 Crafti may offer to replan a request in the middle of a run. It sends this as an ordinary question. Ask the person
@@ -26,4 +32,5 @@ with the same `runId` and `stepId` for page 2, 3 and so on, up to the last one. 
 
 ## After the run
 
-Report briefly: what changed, anything Crafti couldn't do, and the design link. Don't paste the raw tool output.
+Report briefly: what changed, anything Crafti couldn't do, and the design link if the design is saved. If the
+result says `unsaved` (no link), say so and don't invent one. Don't paste the raw tool output.
