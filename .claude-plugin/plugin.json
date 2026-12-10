@@ -2,7 +2,7 @@
   "name": "crafti",
   "displayName": "Crafti",
   "version": "0.1.0",
-  "description": "Connect your AI to Crafti: design, change and color 3D builds from chat. Your own AI subscription does the thinking, and every question is asked right in the chat.",
+  "description": "Use Crafti with Claude, ChatGPT or Gemini: design, change and color 3D builds from chat. Every question Crafti needs is asked right in the chat.",
   "author": {
     "name": "Safa Ventures, LLC",
     "url": "https://crafti.com"

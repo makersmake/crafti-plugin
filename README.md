@@ -1,22 +1,24 @@
 # Crafti plugin
 
-Connect your AI to [Crafti](https://crafti.com). Crafti turns what you say into real 3D designs you can build. Ask
-for a new design, or change, resize, color or save the one you have, right from Claude, ChatGPT, Codex or
-Antigravity. Crafti's planner runs each request. When it needs something from you, it asks in the chat. Your own AI
-plan does the model work, so no Crafti AI credits are used. When a run finishes, you get a link to open the design in
-Crafti.
+Use [Crafti](https://crafti.com) with Claude, ChatGPT or Gemini. Crafti turns what you say into real 3D designs you
+can build. Ask for a new design, or pick one of your saved designs to change, resize or color, right from the chat.
+Crafti's planner runs each request. When it needs something from you, it asks in the chat, with numbered choices you
+answer by saying the number. When Crafti saves the design, you get a link to open it in Crafti. If a design isn't
+saved (the result has no link), Crafti says so, and no link is given.
 
 The plugin bundles two things:
 
 - **The Crafti MCP server** at `https://mcp.crafti.com/mcp`. You sign in to Crafti with OAuth the first time you use it.
-- **The Crafti guide skill** (`skills/crafti/SKILL.md`), which teaches your AI how to run Crafti requests, relay
-  Crafti's questions to you, and hand back the design link.
+- **The Crafti guide skill** (`skills/crafti/SKILL.md`), which teaches Claude, ChatGPT or Gemini how to run Crafti
+  requests, relay Crafti's questions to you, and hand back the link to a saved design.
 
 > **Status: pre-release.** The server URL is a placeholder until the Crafti MCP server goes live.
 
 ## Install
 
-### Claude (claude.ai, Claude Desktop, Cowork)
+### Claude
+
+**claude.ai, Claude Desktop and Cowork:**
 
 - **Plugin upload:** download `crafti-claude.zip` from the
   [latest release](https://github.com/makersmake/crafti-plugin/releases), then go to **Customize › Plugins › Add ›
@@ -26,7 +28,7 @@ The plugin bundles two things:
 - **Server only (no skill):** go to **Customize › Connectors › Add › Add custom connector** and enter the server URL
   `https://mcp.crafti.com/mcp`, then **Add › Connect** and sign in to Crafti.
 
-### Claude Code
+**Claude Code:**
 
 ```sh
 claude plugin marketplace add makersmake/crafti-plugin
@@ -41,17 +43,18 @@ claude plugin install crafti@crafti
 - **Server only:** go to [chatgpt.com/plugins](https://chatgpt.com/plugins) › **Add › Add custom MCP server**. Enter
   the name `Crafti`, the server URL `https://mcp.crafti.com/mcp` and OAuth authentication, then choose **Create as a
   plugin › Install**. Use it in a chat with `@Crafti`.
+- **In Codex (ChatGPT's coding app):**
 
-### Codex
+  ```sh
+  codex plugin marketplace add makersmake/crafti-plugin
+  codex plugin add crafti
+  ```
 
-```sh
-codex plugin marketplace add makersmake/crafti-plugin
-codex plugin add crafti
-```
+  Server only: `codex mcp add crafti --url https://mcp.crafti.com/mcp`, then `codex mcp login crafti`.
 
-Server only: `codex mcp add crafti --url https://mcp.crafti.com/mcp`, then `codex mcp login crafti`.
+### Gemini
 
-### Antigravity
+The plugin installs into Antigravity, Google's agent app for Gemini:
 
 ```sh
 agy plugin install https://github.com/makersmake/crafti-plugin
@@ -63,7 +66,7 @@ Server only: `agy mcp add --type http crafti https://mcp.crafti.com/mcp`.
 ## Try it
 
 - "Design a small walnut side table with one drawer"
-- "Make the table on my open design 10 cm taller"
+- "Make one of my saved designs 10 cm taller" (Crafti asks which design and shows a numbered list)
 - "Color the legs of my design black"
 
 ## Repository layout
@@ -73,8 +76,8 @@ One source tree, built into three platform zips:
 | Platform | Manifest | MCP config | Extra |
 |---|---|---|---|
 | Claude | `.claude-plugin/plugin.json` | `.mcp.json` | `.claude-plugin/marketplace.json` |
-| ChatGPT / Codex | `plugin.json` (Agent Plugins 1.0) | `mcp.json` | `.agents/plugins/marketplace.json` |
-| Antigravity | `.antigravity-plugin/plugin.json` (the zip's root `plugin.json`) | `mcp_config.json` | `rules/AGENTS.md` |
+| ChatGPT (and its Codex app) | `plugin.json` (Agent Plugins 1.0) | `mcp.json` | `.agents/plugins/marketplace.json` |
+| Gemini (the Antigravity app setup) | `.antigravity-plugin/plugin.json` (the zip's root `plugin.json`) | `mcp_config.json` | `rules/AGENTS.md` |
 
 All three share `skills/crafti/` and `assets/`.
 
