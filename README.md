@@ -98,9 +98,10 @@ CI runs all of these on every pull request (`.github/workflows/validate.yml`), p
 
 ## Support
 
-- Privacy policy: https://crafti.com/privacy
-- Terms of service: https://crafti.com/terms
-- Help and contact: https://crafti.com/support
+- Privacy policy: https://crafti.com/privacy-policy
+- Terms of use: https://crafti.com/terms-of-use
+- Help: https://crafti.com/tutorials
+- Contact: the contact link on https://crafti.com
 
 ## License
 
