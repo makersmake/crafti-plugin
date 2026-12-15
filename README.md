@@ -1,109 +1,68 @@
 # Crafti plugin
 
-Use [Crafti](https://crafti.com) with Claude, ChatGPT or Gemini. Crafti turns what you say into real 3D designs you
-can build. Ask for a new design, or pick one of your saved designs to change, resize or color, right from the chat.
-Crafti's planner runs each request. When it needs something from you, it asks in the chat, with numbered choices you
-answer by saying the number. When Crafti saves the design, you get a link to open it in Crafti. If a design isn't
-saved (the result has no link), Crafti says so, and no link is given.
-
-The plugin bundles two things:
-
-- **The Crafti MCP server** at `https://mcp.crafti.com/mcp`. You sign in to Crafti with OAuth the first time you use it.
-- **The Crafti guide skill** (`skills/crafti/SKILL.md`), which teaches Claude, ChatGPT or Gemini how to run Crafti
-  requests, relay Crafti's questions to you, and hand back the link to a saved design.
-
-> **Status: pre-release.** The server URL is a placeholder until the Crafti MCP server goes live.
+Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
 ## Install
 
+Choose ZIP or GitHub. If you download a ZIP, leave it zipped. Crafti needs both the connector and the Skills in the plugin.
+
+Sign in with your Crafti account when asked. A free account works.
+
 ### Claude
 
-**claude.ai, Claude Desktop and Cowork:**
+1. Remove the old Crafti connector first, even if expired. Open Plugins in the sidebar or under Customize. In Your plugins, choose … → Remove → Delete. Check that the connector is gone, even if you deleted the plugin.
+2. [Download the Claude ZIP and leave it zipped.](https://crafti.com/downloads/crafti-plugin-claude.zip)
+3. In Plugins, choose Add → Upload plugin → browse. Select the ZIP, then choose Open → Upload.
+4. Even if Claude says Crafti is ready, choose Finish setup → Add… next to crafti → Continue → Add → Connect. If you see Reconnect instead, choose it.
+5. Choose Log in, sign in to Crafti and choose Allow. At One last check, choose Connect and open desktop app → Allow. Choose Done, then New to start a chat.
 
-- **Plugin upload:** download `crafti-claude.zip` from the
-  [latest release](https://github.com/makersmake/crafti-plugin/releases), then go to **Customize › Plugins › Add ›
-  Upload plugin** and choose the zip.
-- **From this repository:** go to **Customize › Plugins › Add › Add marketplace** and paste
-  `https://github.com/makersmake/crafti-plugin`.
-- **Server only (no skill):** go to **Customize › Connectors › Add › Add custom connector** and enter the server URL
-  `https://mcp.crafti.com/mcp`, then **Add › Connect** and sign in to Crafti.
+For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti** and click **Add**. Continue with Finish setup.
 
-**Claude Code:**
+For **Claude Code**, run these commands in a terminal and start a new session.
 
 ```sh
 claude plugin marketplace add makersmake/crafti-plugin
 claude plugin install crafti@crafti
 ```
 
-### ChatGPT
+### ChatGPT (Codex)
 
-- **Plugin upload:** download `crafti-openai.zip` from the
-  [latest release](https://github.com/makersmake/crafti-plugin/releases), then go to
-  [chatgpt.com/plugins](https://chatgpt.com/plugins) › **Add › Upload plugin archive**.
-- **Server only:** go to [chatgpt.com/plugins](https://chatgpt.com/plugins) › **Add › Add custom MCP server**. Enter
-  the name `Crafti`, the server URL `https://mcp.crafti.com/mcp` and OAuth authentication, then choose **Create as a
-  plugin › Install**. Use it in a chat with `@Crafti`.
-- **In Codex (ChatGPT's coding app):**
+**Use Crafti in Codex (Work), not in a regular ChatGPT chat.**
 
-  ```sh
-  codex plugin marketplace add makersmake/crafti-plugin
-  codex plugin add crafti
-  ```
+In the ChatGPT app, choose Codex at the top left, start a new chat and type @Crafti.
 
-  Server only: `codex mcp add crafti --url https://mcp.crafti.com/mcp`, then `codex mcp login crafti`.
+1. Remove any old Crafti connector first. Check that it’s gone from connected apps. For an old plugin, open Plugins and choose Uninstall for Crafti.
+2. [Download the ChatGPT (Codex) ZIP and leave it zipped.](https://crafti.com/downloads/crafti-plugin-openai.zip)
+3. In the ChatGPT desktop sidebar, open Plugins → Add → Upload plugin archive. In New Plugin, click to upload, select the ZIP, then choose Add plugin → Connect.
+4. Quit and reopen ChatGPT. Connect may skip sign-in.
+5. Open Settings → Plugins → MCPs → crafti → Authenticate. Choose Log in, sign in to Crafti and choose Allow.
+6. Check for 29 tools even if you see “Startup failed”.
+7. In the ChatGPT app, choose Codex at the top left, start a new chat, type @Crafti and ask for your design. It doesn't work in ordinary ChatGPT chats yet.
 
-### Gemini
+For GitHub, choose **Plugins > Add > Add a marketplace** in the sidebar, paste https://github.com/makersmake/crafti-plugin and install Crafti. In ChatGPT desktop, continue from step 4 above.
 
-The plugin installs into Antigravity, Google's agent app for Gemini:
+Workspace admins can use **Admin Console > Plugins > Add > Import marketplace**. Paste https://github.com/makersmake/crafti-plugin in **Source**, leave **Path** blank and click **Import marketplace**.
 
-```sh
-agy plugin install https://github.com/makersmake/crafti-plugin
-```
-
-Or unzip `crafti-antigravity.zip` into `~/.gemini/config/plugins/crafti/`. It loads on the agent's next turn.
-Server only: `agy mcp add --type http crafti https://mcp.crafti.com/mcp`.
-
-## Try it
-
-- "Design a small walnut side table with one drawer"
-- "Make one of my saved designs 10 cm taller" (Crafti asks which design and shows a numbered list)
-- "Color the legs of my design black"
-
-## Repository layout
-
-One source tree, built into three platform zips:
-
-| Platform | Manifest | MCP config | Extra |
-|---|---|---|---|
-| Claude | `.claude-plugin/plugin.json` | `.mcp.json` | `.claude-plugin/marketplace.json` |
-| ChatGPT (and its Codex app) | `plugin.json` (Agent Plugins 1.0) | `mcp.json` | `.agents/plugins/marketplace.json` |
-| Gemini (the Antigravity app setup) | `.antigravity-plugin/plugin.json` (the zip's root `plugin.json`) | `mcp_config.json` | `rules/AGENTS.md` |
-
-All three share `skills/crafti/` and `assets/`.
-
-## Build and check
-
-Requires Node 20+, `zip` and `unzip`.
+For **Codex CLI**, run this command in a terminal.
 
 ```sh
-npm ci
-npm run build      # dist/crafti-claude.zip, dist/crafti-openai.zip, dist/crafti-antigravity.zip (each verified)
-npm run validate   # manifests against the Agent Plugins and Antigravity schemas, plus platform rules
-npm run scan       # secret and internal-reference scan of every file and every zip entry
-claude plugin validate --strict .
-agy plugin validate --strict dist/crafti-antigravity.zip
+codex plugin marketplace add makersmake/crafti-plugin
 ```
 
-CI runs all of these on every pull request (`.github/workflows/validate.yml`), plus gitleaks.
+Open Codex, type `/plugins`, install **Crafti** and start a new session.
 
-## Support
+### Other apps
 
-- Privacy policy: https://crafti.com/privacy-policy
-- Terms of use: https://crafti.com/terms-of-use
-- Help: https://crafti.com/tutorials
-- Contact: the contact link on https://crafti.com
+Gemini and Antigravity are coming soon.
 
-## License
+## What you can do
 
-MIT © 2026 Safa Ventures, LLC. See [LICENSE](LICENSE). "Crafti" and the Crafti logo are trademarks of Safa
-Ventures, LLC and are not covered by the code license.
+Ask Crafti to design a step stool from 2x4s. Then ask it to make the stool 4 inches taller or list the parts.
+
+Crafti does not check prices or stock. Check measurements, strength and local codes before you build.
+
+## Your data
+
+Crafti saves your requests and designs in your account. The plugin stores nothing. You can disconnect Crafti in your app settings.
+
+[Privacy policy](https://crafti.com/privacy-policy) | [Terms](https://crafti.com/terms-of-use) | [Support](https://crafti.com/support) | [MIT license](LICENSE) | [Changes](CHANGELOG.md)

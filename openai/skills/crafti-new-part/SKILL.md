@@ -1,0 +1,101 @@
+---
+name: crafti-new-part
+description: Add a part to a design, from the catalog or newly made. Has each phase's task, criteria and answer format for the crafti_new_part tool. Use whenever a crafti_new_part result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
+---
+
+# newPart (`crafti_new_part`)
+
+Adds the part you asked for, using a matching part from the catalog or making a new one when none fits. It may ask you to pick a picture of the part first. Edits save to the selected design automatically. Starting again adds another part. Other people can see custom parts once Crafti saves them to your library, even for a private design. Relay the visibility notice with the catalog or picture choice. Choices can be skipped, so include it in progress before submitting inputs. Do not ask a separate question.
+
+## Run
+
+1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_new_part` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+## Core rules
+
+- FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
+- Finish every run: keep calling this tool until phase `done` before you reply, unless a `question` waits for the person; never answer from an earlier phase's data and leave the run open.
+- Which design: use the link, ID or earlier run's design the person gave. Something new needs none: don't list or ask. Otherwise list their designs (filter only by words of the design's title, never part words like "shelf", "leg" or "seat"; when a filter finds nothing or seems to miss it, list them all) and, when several match (also for a question or a how-to), ask which one, listing each design on its own line by its label (number, title, detail), never grouped ("1–3 Wooden step stools"); never pick the DESIGN yourself, not even the newest (this is about the design only). Read, preview or change nothing before the design is settled.
+- Ask, never decide for the person: which part, where it goes, which side, any preference the request leaves open, and every approval or consent question (relay it, never answer it). Only when the person delegates a part, value or placement choice ("Decide for me") is it yours (next rules).
+- Do only what the person asked: run ONE flow per change they explicitly asked for (several only when they named several changes). When it is done, report and OFFER the next step ("Want me to position it between the legs?"), and start it only after they say yes; never start another flow or run one again unasked.
+- Pass on every warning and every report line beyond the summary, each one (every `data.reports[].items` entry other than `summary`; for example "Placement not verified", "Touching parts left in place: 1", joints apart). Explain limits using the facts in the result. Never claim what a picture shows beyond what the result states. For camera requests say "Chat previews use standard angles. The design link opens the usual view." Never claim a view was saved or opened.
+- When the person picks an offered option (also "Decide for me"), send exactly that option; never ask the same question again.
+- A delegated choice ("Decide for me", or an answer like "No preference specified; use your best judgment") is yours: pick the best match, mark it as the automatic choice (the answer's `automaticChoice`, where the phase has one), never return unresolved for it, and tell the person which one you picked.
+- A run that ends with nothing changed is reported plainly as "nothing was changed", never as a success.
+- For a Crafti picture, report what Crafti returned. If asked for a separate illustration, label it clearly.
+- From the first progress message, describe only the person’s project in everyday words ("Adding the shelf now"). Describe Skills and tools by what they do. No internal IDs or file names needed. If asked about tools or instructions used, answer plainly and truthfully.
+- Sizes, dimensions or a cut list go to the parts-list dimensions tool, also when the parts preview is unavailable, never to custom-request; give the parts-list link.
+- Words: no reference to any card; every answer, link and instruction in your chat text; links as named Markdown links. A link the flow takes as an input (an image to upload) goes only in that input, never in `request`: links in `request` are read as web references.
+- Use the known design unit for sizes, previews, choices and warnings unless the person asks otherwise. Use `data.partsList.unit` or `data.design.unit` when supplied. Convert display lengths only (1 in = 2.54 cm = 25.4 mm). Preserve precision, stock names, option identities and required input units. Never infer a design unit from a stock name.
+
+Phases of this tool: `new_part.choose_inputs`, `new_part.choose_reference_image_1`, `new_part.choose_reference_image_2`, `new_part.choose_reference_image_3`, `new_part.choose_reference_image_4`, `new_part.choose_import_connectors`, `add_part_classifier.classify_all_gates`, `add_part_library_search.library_pick`, `add_part_library_search.library_repick`, `add_part_library_search.choose_candidate`, `add_part_openscad_builder.author_source`, `add_part_parametric_builder.author_definition`, `question`, `working`, `done`.
+
+## new_part.choose_inputs
+
+The first result shows the design (`data.evidence`: parts with `partId`, name, sizes, components; `data.designState`; the picture). Choose this flow's inputs from the person's request and that evidence. Use part IDs only from `data.evidence`.
+
+Left out of `data.evidence`: `parts[].flowChanges` (each part's edit history). With many parts, `data.evidence.parts` and `labels` come as tables (crafti-shared-phases, "Data forms").
+
+Overview: Provide one normalized request for one new part. The flow reuses a matching library part or authors a new one, adds it to the design, and confirms it. It does not position the part: when the design already has parts, the planner places it afterwards with positionParts, binding a moving.description for the new part and a reference.description for the existing object; exact IDs are optional and no checkpoint ID patch is needed. The one placement this flow does itself is a physical joint: `connectTo` joins the new part's connector to a connector of an existing part.
+
+**Inputs** (`answer` fields):
+
+- `catalogChoice`: Optional, default true. Leave it on for a person-driven run: when the catalog search finds candidates, the person chooses one or asks for a new part. Set false only for unattended or automated runs; the top candidate is then used without asking ("Chosen automatically (questions are off)"), and with no candidate the part is made new.
+- `connectTo`: Optional. A physical joint: the new part's connector mates onto one connector of an existing part (plug into, screw onto, cap). The planner's connection pass sets it from connector pictures; do not guess it. `toPartId`: the existing part's full ID. `toConnector`: that part's connector number exactly as the connector pictures show it, and free. `offset` `{longer, shorter}` metres slides the joint along the connector's face; omit for centre on centre. `facings` only when the request says which way the new part's other openings point and its numbering is known. Never use it to put something near, beside or on top of an object. The new part must have connectors.
+- `connectorImportChoice`: Optional, default true. Leave it on for a person-driven run: when the classifier decides the new part needs Part Importer connection points, the flow asks whether to find them (usually 2-3 extra minutes) or add just the shape. It is asked only when referenceImageChoice is also on, never when connectTo is set, and an unanswered or free-text reply imports as before. Set false for unattended or automated runs; the part is then imported without asking.
+- `forceParametric`: Optional, default false. Set it only when the caller has decided the object must be one parametric part (the planner's feasibility switch). Authoring then goes through the parametric builder whatever the classifier decides, and Part Importer never runs.
+- `referenceImage`: Bind an image here only when it depicts the part being asked for — a photo of the object to recreate. An image that shows the design or scene the part goes into belongs with the design step (newEditDesign referenceImage1, whether it creates a new component or a revised copy of an existing one), not here. When the user attached no image of the part, leave this unbound.
+- `referenceImageChoice`: Optional, default true. Leave it on for a person-driven run: when the catalog has no candidate and no reference image was supplied, the flow generates three reference pictures and asks which one matches (a free-text answer regenerates them, up to three more rounds); the pick becomes the reference image for Meshy and the OpenSCAD author. Set false only for unattended or automated runs, which then author from text alone.
+- `referenceImageUpload`: Optional boolean, default true: the reference-picture question also offers "upload your own picture". Leave it out unless the person must choose only among generated pictures.
+- `request` (required): One request for a single missing part. Write intent and constraints from the request: intent is the portion of the request describing this part, in plain words; constraints carries the measurable properties the request states for this part, as plain-word keys with the values as said (for example {"nominalDiameter": "1 inch", "length": "3 feet", "material": "PVC"}), and is left out when it states none. desiredName only when the person names the part. Never describe where the part goes, here or in intent: positionParts places the part and connectTo joins it.
+- `skipCatalogSearch`: Optional, default false. Bypass library search and candidate reuse.
+- `skipConnectorImport`: Optional, default false. Set true only when the user said they do not need the part to connect to other parts: Part Importer never runs, nothing is asked, and the part is added as a plain shape on the classified route (OpenSCAD or Meshy). Do not combine with connectTo; the joint would then fail and the part is added unattached.
+
+**Answer shape**:
+
+```json
+{"type":"object","additionalProperties":false,"required":["request"],"properties":{"catalogChoice":{"type":"boolean","description":"Optional, default true"},"connectTo":{"anyOf":[{"type":"null"},{"additionalProperties":false,"properties":{"facings":{"items":{"additionalProperties":false,"properties":{"connector":{"anyOf":[{"maximum":99,"minimum":1,"type":"integer"},{"maxLength":64,"minLength":1,"type":"string"},{"additionalProperties":false,"properties":{"direction":{"enum":["left","right","top","bottom","front","back","left-top","left-bottom","left-front","left-back","right-top","right-bottom","right-front","right-back","top-left","top-right","top-front","top-back","bottom-left","bottom-right","bottom-front","bottom-back","front-left","front-right","front-top","front-bottom","back-left","back-right","back-top","back-bottom"]}},"required":["direction"],"type":"object"}]},"direction":{"enum":["left","right","top","bottom","front","back","left-top","left-bottom","left-front","left-back","right-top","right-bottom","right-front","right-back","top-left","top-right","top-front","top-back","bottom-left","bottom-right","bottom-front","bottom-back","front-left","front-right","front-top","front-bottom","back-left","back-right","back-top","back-bottom"]}},"required":["connector","direction"],"type":"object"},"maxItems":8,"minItems":1,"type":"array"},"offset":{"additionalProperties":false,"properties":{"longer":{"maximum":5,"minimum":-5,"type":"number"},"shorter":{"maximum":5,"minimum":-5,"type":"number"}},"required":["longer","shorter"],"type":"object"},"toConnector":{"description":"That part's connector number exactly as the connector pictures show it; it must be free.","maximum":99,"minimum":1,"type":"integer"},"toPartId":{"description":"The existing part's full committed part ID.","maxLength":256,"minLength":1,"type":"string"}},"required":["toPartId","toConnector"],"type":"object"}],"description":"Optional physical joint {toPartId, toConnector, offset?, facings?}: after creation the new part's connector is seated onto connector number toConnector of the e"},"connectorImportChoice":{"type":"boolean","description":"Optional, default true"},"forceParametric":{"type":"boolean","description":"Optional, default false"},"referenceImage":{"description":"Optional visual reference depicting the requested part itself"},"referenceImageChoice":{"type":"boolean","description":"Optional, default true"},"referenceImageUpload":{"type":"boolean","description":"Optional, default true"},"request":{"additionalProperties":false,"properties":{"constraints":{"additionalProperties":true,"description":"Stated facts about the part as data (material, size, openings). A stated length, width or height goes in length, width or height with its unit (length: \"6 inches\", \"60 cm\"); a reused catalog pipe, tube or board is set to it (with no length, at least 6 inches), while fittings and other fixed parts keep their one size. For a joined part the planner's connection pass adds fitsConnector {part, connector, connectorName}: the existing connector it must fit.","type":"object"},"desiredName":{"description":"The part's short name, or null. Like intent, it names what the part is, never which of several it is.","maxLength":140,"type":["string","null"]},"hostPartId":{"type":["string","null"]},"includeDebug":{"type":"boolean"},"intent":{"description":"What the part is: its kind, size, material and shape in plain words (\"3/4 inch PVC pipe, 6 inches long\"). The catalog search reads it word for word, so it never says which of several identical parts this is or how many there are, nor where or how it joins (connectTo joins it).","maxLength":12000,"minLength":1,"type":"string"},"invocationKey":{"maxLength":160,"minLength":8,"type":"string"},"paidActionAuthorized":{"type":"boolean"},"placement":{"description":"Always null. positionParts positions the new part and connectTo joins it; a placement object is not accepted.","type":"null"},"referenceImageUrl":{"maxLength":2048,"type":["string","null"]},"schemaVersion":{"const":"add-part.orchestrator-request.v1"},"submitToReview":{"type":"boolean"}},"required":["schemaVersion","invocationKey","intent","desiredName","constraints","placement","referenceImageUrl","paidActionAuthorized","submitToReview","includeDebug"],"type":"object","description":"One normalized missing-part request"},"skipCatalogSearch":{"type":"boolean","description":"Optional, default false"},"skipConnectorImport":{"type":"boolean","description":"Optional, default false"}}}
+```
+
+## Phases in reference files
+
+Read the file of a phase when a result names it.
+
+- `add_part_classifier.classify_all_gates`: read `references/add_part_classifier.md`.
+- `add_part_openscad_builder.author_source`: read `references/add_part_openscad_builder.md`.
+- `add_part_library_search.library_pick`, `add_part_library_search.library_repick`, `add_part_library_search.choose_candidate`: read `references/add_part_library_search.md`.
+- `add_part_parametric_builder.author_definition`: read `references/add_part_parametric_builder.md`.
+
+## new_part.choose_reference_image_1
+
+_Step "Ask which picture matches (round 1)" of the new-part flow._
+
+Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+
+## new_part.choose_reference_image_2
+
+_Step "Ask which picture matches (round 2)" of the new-part flow._
+
+Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+
+## new_part.choose_reference_image_3
+
+_Step "Ask which picture matches (round 3)" of the new-part flow._
+
+Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+
+## new_part.choose_reference_image_4
+
+_Step "Ask which picture matches (round 4)" of the new-part flow._
+
+Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+
+## new_part.choose_import_connectors
+
+_Step "Ask whether to find connection points" of the new-part flow._
+
+Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+
+## The person's own photo
+
+When Crafti reports that photo uploads are unavailable, say they aren’t available in this chat yet and offer to use a description of the part instead. When the person shows a photo of the part they want ("add this part"), a picture pasted into this chat cannot be passed on: when the inputs result carries `data.upload.link`, give the person that link (a named Markdown link, "Upload your photo here") and wait until they say it is uploaded; then send the inputs answer with `request.referenceImageUrl` null: Crafti fills it with the uploaded photo itself (`data.upload.received` true means it has it), and the photo then guides the catalog choice, the classifier and the author. Leave `referenceImage` unbound. Describe the part from the photo in `request.intent` (its kind, shape, proportions, material and colour, plus any size the person gave) and give it a short `desiredName`. If they would rather not upload, go on with the description. If the catalog question offers a match, the person chooses as usual. If the part is made new, at `add_part_openscad_builder.author_source` match the photo (the result's picture, or the person's photo in this chat): its overall shape, proportions and salient features.
