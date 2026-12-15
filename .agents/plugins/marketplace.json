@@ -1,12 +1,20 @@
 {
   "name": "crafti",
-  "interface": { "displayName": "Crafti" },
+  "interface": {
+    "displayName": "Crafti"
+  },
   "plugins": [
     {
       "name": "crafti",
-      "source": { "source": "local", "path": "./" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Creativity"
+      "source": {
+        "source": "local",
+        "path": "./openai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

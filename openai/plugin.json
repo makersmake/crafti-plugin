@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "crafti",
+  "version": "1.0.0",
+  "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
+  "author": {
+    "name": "Safa Ventures, LLC",
+    "url": "https://crafti.com"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Crafti",
+        "shortDescription": "Design and change 3D projects",
+        "longDescription": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
+        "developerName": "Safa Ventures, LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png",
+        "websiteURL": "https://crafti.com",
+        "supportURL": "https://crafti.com/support",
+        "privacyPolicyURL": "https://crafti.com/privacy-policy",
+        "termsOfServiceURL": "https://crafti.com/terms-of-use"
+      }
+    }
+  }
+}
