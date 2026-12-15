@@ -3,6 +3,8 @@ name: crafti-set-render-options
 description: Change how the scene looks, such as sky, shadows, floor, grid and lighting. Has each phase's task, criteria and answer format for the crafti_set_render_options tool. Use whenever a crafti_set_render_options result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). Codex CLI only → run `codex mcp login crafti` → sign in → Allow. Quote the request for a new chat.
+
 # setRenderOptions (`crafti_set_render_options`)
 
 Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. The parts stay as they are. Line art is temporary. Other settings save to the selected design automatically.

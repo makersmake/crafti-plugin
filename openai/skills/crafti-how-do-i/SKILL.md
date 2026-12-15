@@ -3,6 +3,8 @@ name: crafti-how-do-i
 description: Get help with building something or with using the Crafti editor. Has each phase's task, criteria and answer format for the crafti_how_do_i tool. Use whenever a crafti_how_do_i result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). Codex CLI only → run `codex mcp login crafti` → sign in → Allow. Quote the request for a new chat.
+
 # How Do I (`crafti_how_do_i`)
 
 Answers questions, finds tutorial articles, or hands scoped editor actions to the editor request flow.

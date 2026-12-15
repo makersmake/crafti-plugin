@@ -3,6 +3,8 @@ name: crafti-make-cut
 description: Cut a board or tube, such as an angled end or a notch. Has each phase's task, criteria and answer format for the crafti_make_cut tool. Use whenever a crafti_make_cut result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). Codex CLI only → run `codex mcp login crafti` → sign in → Allow. Quote the request for a new chat.
+
 # makeCut (`crafti_make_cut`)
 
 Cuts one board, piece of lumber or tube the way you ask, like an angled end or a notch. It asks which face or end when that's unclear and can show you a preview first. For holes in plain round pipe, it can ask to make a separate custom part. Edits save to the selected design automatically.

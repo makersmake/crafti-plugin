@@ -3,6 +3,8 @@ name: crafti-get-parts-list-dimensions
 description: Get a design's parts list, part counts, sizes and an estimate of what the parts cost. Has each phase's task, criteria and answer format for the crafti_get_parts_list_dimensions tool. Use whenever a crafti_get_parts_list_dimensions result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner adds Crafti via Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Claude Code CLI only → `/mcp` → Crafti → Authenticate → sign in → Allow. Quote the request for a new chat.
+
 # getPartsListDimensions (`crafti_get_parts_list_dimensions`)
 
 Shows the parts list for your design and its overall size, or the size of one part of it. It can also estimate costs and link to the PDF option in Crafti.

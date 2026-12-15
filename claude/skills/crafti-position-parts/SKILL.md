@@ -3,6 +3,8 @@ name: crafti-position-parts
 description: Place parts next to or on top of others without turning them. Has each phase's task, criteria and answer format for the crafti_position_parts tool. Use whenever a crafti_position_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner adds Crafti via Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Claude Code CLI only → `/mcp` → Crafti → Authenticate → sign in → Allow. Quote the request for a new chat.
+
 # positionParts (`crafti_position_parts`)
 
 Places parts where you ask, like on the desk or next to the lamp, then checks from fresh pictures that they ended up there. It doesn't turn or resize parts. Edits save to the selected design automatically.

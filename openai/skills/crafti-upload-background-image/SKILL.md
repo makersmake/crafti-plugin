@@ -3,6 +3,8 @@ name: crafti-upload-background-image
 description: Set or replace a saved background through the Crafti upload page. Has each phase's task, criteria and answer format for the crafti_upload_background_image tool. Use whenever a crafti_upload_background_image result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). Codex CLI only → run `codex mcp login crafti` → sign in → Allow. Quote the request for a new chat.
+
 # uploadBackgroundImage (`crafti_upload_background_image`)
 
 Set or replace the saved background. Upload the picture on the Crafti page when asked. The 3D parts stay as they are. Edits save to the selected design automatically.

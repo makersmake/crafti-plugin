@@ -3,6 +3,8 @@ name: crafti-group-parts
 description: Put parts into a named group in the parts list. Has each phase's task, criteria and answer format for the crafti_group_parts tool. Use whenever a crafti_group_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). Codex CLI only → run `codex mcp login crafti` → sign in → Allow. Quote the request for a new chat.
+
 # groupParts (`crafti_group_parts`)
 
 Puts the parts you pick into a named group in your parts list. Edits save to the selected design automatically.

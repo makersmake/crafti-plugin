@@ -3,6 +3,8 @@ name: crafti-set-render-options
 description: Change how the scene looks, such as sky, shadows, floor, grid and lighting. Has each phase's task, criteria and answer format for the crafti_set_render_options tool. Use whenever a crafti_set_render_options result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner adds Crafti via Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Claude Code CLI only → `/mcp` → Crafti → Authenticate → sign in → Allow. Quote the request for a new chat.
+
 # setRenderOptions (`crafti_set_render_options`)
 
 Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. The parts stay as they are. Line art is temporary. Other settings save to the selected design automatically.

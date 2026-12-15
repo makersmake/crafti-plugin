@@ -3,6 +3,8 @@ name: crafti-shared-phases
 description: Steps all Crafti tools share, such as asking you a question and finishing. Has the phases question, working and done, and the phases that several tools reach (write_design_artifact.*, answer_general_question.*, how_do_i_articles.*, resolve_part.*, visual_target.*, design_feasibility.*, select_texture.*). Use with any Crafti tool result whose phase is listed here.
 ---
 
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner adds Crafti via Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Claude Code CLI only → `/mcp` → Crafti → Authenticate → sign in → Allow. Quote the request for a new chat.
+
 # Crafti shared phases
 
 Every Crafti flow tool result is JSON with `runId`, `phase`, `phaseId`, `data` and `missing`. Continue the run by calling the SAME tool with `runId`, `phase`, `phaseId` and `answer` (the phase's shape, declared in the tool's input schema). Find the phase id below or in that flow's own Skill; do the task of that section with the result's `data`.

@@ -1,7 +1,9 @@
 ---
 name: crafti-planner
-description: Start any Crafti project or change here. Picks and starts the right Crafti tool for a Crafti request to design, build, draw or plan something (a new 3D design or part; a drawing, diagram or floor plan, also one drawn over the person's picture; a cut file or written plan), to change a Crafti design (colors, sizes, cuts, positions, parts, views, guides) or to answer a question about building, and runs several changes one after another. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
+description: Start any Crafti project or change here. Read this Skill before sign-in advice even if tools are missing. Picks and starts the right Crafti tool for a Crafti request to design, build, draw or plan something (a new 3D design or part; a drawing, diagram or floor plan, also one drawn over the person's picture; a cut file or written plan), to change a Crafti design (colors, sizes, cuts, positions, parts, views, guides) or to answer a question about building, and runs several changes one after another. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
 ---
+
+If Crafti tools stay missing or need login, try any Crafti auth tool. Verify via tools. Still blocked? Stop. If work never started, say nothing was created. Give one path (default desktop). Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). Codex CLI only → run `codex mcp login crafti` → sign in → Allow. Quote the request for a new chat.
 
 # Crafti planner
 
