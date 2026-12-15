@@ -3,6 +3,8 @@ name: crafti-new-part
 description: Add a part to a design, from the catalog or newly made. Has each phase's task, criteria and answer format for the crafti_new_part tool. Use whenever a crafti_new_part result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. Say if nothing was created. Give one path. Codex CLI (default) → `codex mcp login crafti` → sign in → Allow. Desktop only → Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). New chat: copy the request verbatim on its own line, punctuation included.
+
 # newPart (`crafti_new_part`)
 
 Adds the part you asked for, using a matching part from the catalog or making a new one when none fits. It may ask you to pick a picture of the part first. Edits save to the selected design automatically. Starting again adds another part. Other people can see custom parts once Crafti saves them to your library, even for a private design. Relay the visibility notice with the catalog or picture choice. Choices can be skipped, so include it in progress before submitting inputs. Do not ask a separate question.

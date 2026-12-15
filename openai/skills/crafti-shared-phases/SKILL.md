@@ -3,6 +3,8 @@ name: crafti-shared-phases
 description: Steps all Crafti tools share, such as asking you a question and finishing. Has the phases question, working and done, and the phases that several tools reach (write_design_artifact.*, answer_general_question.*, how_do_i_articles.*, resolve_part.*, visual_target.*, design_feasibility.*, select_texture.*). Use with any Crafti tool result whose phase is listed here.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. Say if nothing was created. Give one path. Codex CLI (default) → `codex mcp login crafti` → sign in → Allow. Desktop only → Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). New chat: copy the request verbatim on its own line, punctuation included.
+
 # Crafti shared phases
 
 Every Crafti flow tool result is JSON with `runId`, `phase`, `phaseId`, `data` and `missing`. Continue the run by calling the SAME tool with `runId`, `phase`, `phaseId` and `answer` (the phase's shape, declared in the tool's input schema). Find the phase id below or in that flow's own Skill; do the task of that section with the result's `data`.

@@ -3,6 +3,8 @@ name: crafti-duplicate-design
 description: Save a copy of a whole design and keep working in the copy. Has each phase's task, criteria and answer format for the crafti_duplicate_design tool. Use whenever a crafti_duplicate_design result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. Say if nothing was created. Give one path. Codex CLI (default) → `codex mcp login crafti` → sign in → Allow. Desktop only → Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). New chat: copy the request verbatim on its own line, punctuation included.
+
 # duplicateDesign (`crafti_duplicate_design`)
 
 Saves the whole current design as a new copy and keeps working in the copy. The original stays as it was. Starting again makes another copy.

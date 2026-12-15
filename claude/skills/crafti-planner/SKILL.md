@@ -1,7 +1,9 @@
 ---
 name: crafti-planner
-description: Start any Crafti project or change here. Picks and starts the right Crafti tool for a Crafti request to design, build, draw or plan something (a new 3D design or part; a drawing, diagram or floor plan, also one drawn over the person's picture; a cut file or written plan), to change a Crafti design (colors, sizes, cuts, positions, parts, views, guides) or to answer a question about building, and runs several changes one after another. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
+description: Start any Crafti project or change here. If Crafti is unavailable, stop. Read this Skill for sign-in. Picks and starts the right Crafti tool for a Crafti request to design, build, draw or plan something (a new 3D design or part; a drawing, diagram or floor plan, also one drawn over the person's picture; a cut file or written plan), to change a Crafti design (colors, sizes, cuts, positions, parts, views, guides) or to answer a question about building, and runs several changes one after another. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
 ---
+
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. If unstarted, say nothing was created. Give only this client’s sign-in steps. Claude Code CLI → `/mcp` → Crafti → Authenticate → sign in → Allow. Desktop → Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner → Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Quote the request word for word for a new chat.
 
 # Crafti planner
 

@@ -3,6 +3,8 @@ name: crafti-undo-redo
 description: Undo or redo a change to a design. Has each phase's task, criteria and answer format for the crafti_undo_redo tool. Use whenever a crafti_undo_redo result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. Say if nothing was created. Give one path. Codex CLI (default) → `codex mcp login crafti` → sign in → Allow. Desktop only → Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). New chat: copy the request verbatim on its own line, punctuation included.
+
 # undoRedo (`crafti_undo_redo`)
 
 Undoes what the AI's last request changed, or undoes/redoes your last single change to the design. Edits save to the selected design automatically.

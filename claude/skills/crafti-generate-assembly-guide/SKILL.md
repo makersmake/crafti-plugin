@@ -3,6 +3,8 @@ name: crafti-generate-assembly-guide
 description: Get the step-by-step assembly guide for a design. Has each phase's task, criteria and answer format for the crafti_generate_assembly_guide tool. Use whenever a crafti_generate_assembly_guide result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. If unstarted, say nothing was created. Give only this client’s sign-in steps. Claude Code CLI → `/mcp` → Crafti → Authenticate → sign in → Allow. Desktop → Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner → Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Quote the request word for word for a new chat.
+
 # generateAssemblyGuide (`crafti_generate_assembly_guide`)
 
 Opens the step-by-step assembly guide for your saved design, or makes a new one. If a guide already exists, it asks whether to open it or make a fresh one. A new guide replaces the current guide.

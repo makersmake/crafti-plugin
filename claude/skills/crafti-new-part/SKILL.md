@@ -3,6 +3,8 @@ name: crafti-new-part
 description: Add a part to a design, from the catalog or newly made. Has each phase's task, criteria and answer format for the crafti_new_part tool. Use whenever a crafti_new_part result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. If unstarted, say nothing was created. Give only this client’s sign-in steps. Claude Code CLI → `/mcp` → Crafti → Authenticate → sign in → Allow. Desktop → Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner → Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Quote the request word for word for a new chat.
+
 # newPart (`crafti_new_part`)
 
 Adds the part you asked for, using a matching part from the catalog or making a new one when none fits. It may ask you to pick a picture of the part first. Edits save to the selected design automatically. Starting again adds another part. Other people can see custom parts once Crafti saves them to your library, even for a private design. Relay the visibility notice with the catalog or picture choice. Choices can be skipped, so include it in progress before submitting inputs. Do not ask a separate question.

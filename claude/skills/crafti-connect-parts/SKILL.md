@@ -3,6 +3,8 @@ name: crafti-connect-parts
 description: Join one part to another at their connection points. Has each phase's task, criteria and answer format for the crafti_connect_parts tool. Use whenever a crafti_connect_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. If unstarted, say nothing was created. Give only this client’s sign-in steps. Claude Code CLI → `/mcp` → Crafti → Authenticate → sign in → Allow. Desktop → Plugins → Crafti. Personal → Finish setup → Add… → Continue → Add → Connect (or Connect/Reconnect if shown). Team/Enterprise owner → Set up, then each person → Customize → Connectors → crafti → Connect. Sign in → Allow. If shown, One last check → Connect and open desktop app → Allow. Quote the request word for word for a new chat.
+
 # connectParts (`crafti_connect_parts`)
 
 Joins one connection point of a part to one on another part, turning it first if it needs to. Only the part you move changes; the rest of your design stays put. Edits save to the selected design automatically.

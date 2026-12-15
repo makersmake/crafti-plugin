@@ -3,6 +3,8 @@ name: crafti-new-edit-design
 description: Create a new 3D design, or redesign one you have. Has each phase's task, criteria and answer format for the crafti_new_edit_design tool. Use whenever a crafti_new_edit_design result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
+Crafti tools unavailable or need login? STOP. No substitute via code or other tools. Say if nothing was created. Give one path. Codex CLI (default) → `codex mcp login crafti` → sign in → Allow. Desktop only → Quit and reopen ChatGPT → Settings → Plugins → MCPs → crafti → Authenticate → Log in → sign in → Allow. Check for 29 tools despite “Startup failed”. Choose Codex (top left). New chat: copy the request verbatim on its own line, punctuation included.
+
 # newEditDesign (`crafti_new_edit_design`)
 
 Builds the design you asked for from real parts, joined together, starting from a reference it checks first. When it changes something already in your design, it asks whether to replace the original. Edits save to the selected design automatically. Starting again can create another design.
