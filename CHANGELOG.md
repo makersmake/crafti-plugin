@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 (2026-12-16)
+
+Fixes adding Crafti in the Claude app and on claude.ai: 1.0.5 sent a connection setting that Claude refuses ("This header name isn't approved"). Nothing else changes. Claude only; ChatGPT (Codex) and Antigravity stay on 1.0.5.
+
 ## 1.0.5 (2026-12-16)
 
 In Claude and ChatGPT (Codex), new designs start with a quicker first preview. After you approve it, the design is finished in your chat and saves itself to your projects. Say never mind and nothing is saved. Crafti asks separately before it publishes custom parts.
