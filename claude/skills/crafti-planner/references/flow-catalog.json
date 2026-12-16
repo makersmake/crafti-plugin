@@ -1,5 +1,5 @@
 {
- "note": "Every flow Crafti's Planner can pick (Crafti flows of 2026-12-15). tool = the flow tool on this connection, or null with notAvailable. Each flow's inputs and input guide are in flow-inputs.json under the same catalogId.",
+ "note": "Every flow Crafti's Planner can pick (Crafti flows of 2026-12-14). tool = the flow tool on this connection, or null with notAvailable. Each flow's inputs and input guide are in flow-inputs.json under the same catalogId.",
  "flows": [
   {
    "tool": "crafti_answer_or_write",
@@ -665,21 +665,15 @@
   {
    "tool": "crafti_new_part",
    "catalogId": "newPart",
-   "description": "Adds the requested part from the catalog or makes a new one. When this call owns placement, it can position the new part relative to an existing object in the same run.",
+   "description": "Adds the part you asked for, using a matching part from the catalog or making a new one when none fits. It may ask you to pick a picture of the part first.",
    "attributes": {
-    "plannerSelectable": true,
     "intents": [
-     "newParts",
-     "editDesign"
+     "newParts"
     ],
-    "operatesOn": "design",
-    "bestFor": [
-     "Adding one missing part by reusing a matching catalog part or authoring it when necessary."
-    ],
-    "sequenceHints": [
-     "Use the requested position during creation when available. Use connectTo only for a physical connector joint."
-    ],
-    "noteGuide": "For a requested location in a saved design, keep request.placement null. When data.placementInput names positionAfterCreation and the tool accepts position_parts_verify.review, include positionAfterCreation alongside request in the same answer. For “touching the right side of the pine board”, use \"positionAfterCreation\":{\"intent\":\"touching the right side of the pine board\",\"reference\":{\"description\":\"the pine board\"}}. Only the added part moves. Never combine this with connectTo or a second placement. Report any unverified placement or required turn. If either capability is missing, omit positionAfterCreation. After confirmed creation and save, offer to place it with crafti_position_parts. Wait for yes, then move only the new part relative to the original. Never add the part again."
+    "needsExistingDesign": "no",
+    "changeClass": [],
+    "operatesOn": "parts",
+    "plannerSelectable": true
    }
   },
   {

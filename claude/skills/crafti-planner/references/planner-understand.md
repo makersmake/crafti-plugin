@@ -1,4 +1,4 @@
-# The Planner flow's "understand" step (Crafti flows of 2026-12-15)
+# The Planner flow's "understand" step (Crafti flows of 2026-12-14)
 
 The app's own Planner text, kept for reference. Values the app fills in at run time are shown as ⟨name⟩; on this connection the facts come from the flow tools' results instead.
 

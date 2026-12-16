@@ -7,7 +7,7 @@ Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE a
 
 # answerOrWrite (`crafti_answer_or_write`)
 
-Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement.
+Answer general knowledge or write a document/static 2D artifact.
 
 ## Run
 
@@ -44,7 +44,7 @@ The first result shows the design (`data.evidence`: parts with `partId`, name, s
 
 Left out of `data.evidence`: `parts[].flowChanges` (each part's edit history). With many parts, `data.evidence.parts` and `labels` come as tables (crafti-shared-phases, "Data forms").
 
-Overview: Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement. Supply the scoped question or writing request and actual artifact metadata.
+Overview: Supply the scoped general question or document/static 2D request and actual artifact metadata. The classifier uses the available design context to guide the writer or general-question child. Other scene/app requests belong to customRequest.
 
 **Inputs** (`answer` fields):
 

@@ -1,4 +1,4 @@
-# The Planner flow's "plan" step (Crafti flows of 2026-12-15)
+# The Planner flow's "plan" step (Crafti flows of 2026-12-14)
 
 The app's own Planner text, kept for reference. Values the app fills in at run time are shown as ⟨name⟩; on this connection the facts come from the flow tools' results instead.
 
@@ -146,7 +146,7 @@ ENTITLEMENT (advisory)
 
 [only when ⟨steps.entitlement.output⟩ is given:] ⟨steps.entitlement.output⟩
 
-Explain denials. The free plan allows 5 saved designs. Use the reported limit. Existing designs remain editable. Adding a design needs Pro or space below the limit. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.
+If access is denied, say what this account cannot do. At the design limit, say there is no room for another design. Say the design is unchanged only if the final save result confirms it. Report any parts saved separately. Never delete or retry on your own.
 
 STEP INPUT BINDINGS
 

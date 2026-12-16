@@ -14,7 +14,7 @@ The actionable task is requestText only. If QUOTED CONTEXT contains responseLang
 AVAILABLE HANDOFFS (name, effect, purpose):
 Write a design artifact (writeArtifact): Writes or revises a private Markdown document or static drawing, checks diagrams in the app sandbox, makes at most one correction pass, and saves it on an owned design.
 generatePartsList (read): Show the current design’s parts list. Ask whether to open the sidebar only or also download a print-ready PDF with existing groups, thumbnails, names, cut lengths and quantities. PDFs are generated on demand and are never stored.
-newPart (create): Adds the requested part from the catalog or makes a new one. When this call owns placement, it can position the new part relative to an existing object in the same run.
+newPart (create): Adds the part you asked for, using a matching part from the catalog or making a new one when none fits. It may ask you to pick a picture of the part first.
 Set Camera Design View (read): Moves the whole-design camera to a named view, adjusts framing, zoom or orbit, or frames exact existing part IDs from the current bearing. Runs without questions, consent, gates or downloads.
 REQUEST: `data["inputs.requestText"]`
 QUOTED ARTIFACT INDEX: `data["inputs.artifactIndex"]`
