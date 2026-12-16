@@ -4,7 +4,7 @@ For each flow tool: what it is for, then its "Use for", "Not for", example and s
 
 ## crafti_answer_or_write
 
-Answer general knowledge or write a document/static 2D artifact.
+Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement.
 
 - Use for: General/technical knowledge about building, materials, engineering and the physical world.
 - Use for: Documents, reports, studies, static 2D drawings SAVED AS ARTIFACTS, and saved-artifact updates/references; never overlays drawn on the 3D design.
@@ -51,7 +51,7 @@ Joins one connection point of a part to one on another part, turning it first if
 
 ## crafti_custom_request
 
-Fulfill owner scene requests with scoped one-off scripts, saved controls, read-only answers, or an existing catalog Flow. Catalog fallback; use only when no dedicated flow handles the work.
+When no dedicated flow applies, handle owner scene actions, saved controls and catalog queries. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design.
 
 - Use for: Search and compare public parts catalog matches by words, category, connection type or size, and show results with Browse matches, Open part and Add to design actions. Read and answer questions about the currently selected parts, including their connection types.
 - Use for: On-screen labels, text dimensions and annotations on the 3D design, and saved configurator controls. Drawings shown on the design are not static 2D artifacts.
@@ -215,11 +215,13 @@ Builds the design you asked for from real parts, joined together, starting from 
 
 ## crafti_new_part
 
-Adds the part you asked for, using a matching part from the catalog or making a new one when none fits. It may ask you to pick a picture of the part first.
+Adds the requested part from the catalog or makes a new one. When this call owns placement, it can position the new part relative to an existing object in the same run.
 
+- Use for: Adding one missing part by reusing a matching catalog part or authoring it when necessary.
 - Use for: adding one part to a saved design, even if it must fit or attach to existing parts
 - Not for: a build of several joined parts → newEditDesign
 - Not for: 'Do you have X?' → customRequest (catalog lookup)
+- Sequence: Use the requested position during creation when available. Use connectTo only for a physical connector joint.
 
 ## crafti_position_parts
 
