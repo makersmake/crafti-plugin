@@ -2,14 +2,15 @@
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
-## Updating from 1.0.0
+## Updating to 1.0.4
 
-You can keep using 1.0.0. Update for sign-in help. Keep your working connection and start a new chat after updating.
+The previous release included Claude and Antigravity 1.0.3 and ChatGPT (Codex) 1.0.2. Those versions still work. Keep your working connection and start a new chat after updating.
 
 - **Claude** Upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
-- **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
+- **Claude Code** Auto-update is off by default for this marketplace. With it off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
 - **ChatGPT (Codex)** For a ZIP, choose Upload new version and select the new ChatGPT ZIP. Ask the plugin owner if needed. Imported workspace marketplaces normally sync daily. An admin can choose Sync now.
 - **Codex CLI** To refresh a GitHub marketplace now, run `codex plugin marketplace upgrade crafti` and start a new session.
+- **Antigravity** Quit the app and replace the installed crafti folder with the one from the new ZIP. Reopen the app.
 
 ## Install
 
