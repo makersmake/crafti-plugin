@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.5 (2026-12-16)
+
+In Claude and ChatGPT (Codex), new designs start with a quicker first preview. After you approve it, the design is finished in your chat and saves itself to your projects. Say never mind and nothing is saved. Crafti asks separately before it publishes custom parts.
+
+Make a copy of a whole design. Crafti refuses copies that can’t keep a private design’s sharing limits. Undo can also go back to an earlier change made in the chat.
+
+Free accounts can save five designs. If there’s no room, Crafti says so and keeps the finished design for a short time while you free a slot. A new design request stops an unfinished draft in another chat on your account.
+
+Version 1.0.4 was skipped. Keep your existing connection, update the plugin and start a new chat.
+
 ## 1.0.3 (2026-12-15)
 
 Use Gemini in Google Antigravity with Crafti. Unpack the ZIP, move the crafti folder into your plugins folder and sign in through Accounts. In Claude, sign in and return to your chat and say continue to resume a request. ChatGPT (Codex) stays at 1.0.2.

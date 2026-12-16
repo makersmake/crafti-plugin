@@ -3,7 +3,10 @@
   "mcpServers": {
     "crafti": {
       "type": "streamable-http",
-      "url": "https://mcp.crafti.com/mcp"
+      "url": "https://mcp.crafti.com/mcp",
+      "headers": {
+        "X-Crafti-Draft": "rows-v1"
+      }
     }
   }
 }
