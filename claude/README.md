@@ -33,7 +33,7 @@ Sign in with your Crafti account when asked. A free account works.
 
    **Personal account:** Next to crafti, choose Finish setup → Add… → Continue → Add → Connect. If you see Connect or Reconnect, choose that.
 
-   **Team or Enterprise account:** An owner first adds Crafti for the organization: choose Set up next to crafti. Then each person opens Customize → Connectors, finds crafti and chooses Connect.
+   **Team or Enterprise account:** An owner adds Crafti once for everyone: [Add Crafti to your organization ↗](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp), then Continue → Add. After that, each person opens Customize → Connectors, finds crafti and chooses Connect to sign in.
 
    Sign in to Crafti in your browser, or create an account, and choose Allow. If you see One last check, choose Connect and open desktop app → Allow. You're done when crafti no longer says 'Not connected'.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-12-15)
+
+Crafti now gives shorter sign-in steps for your app. Claude can link you or your team owner straight to setup. If you need a new chat, you can copy your request from the reply.
+
+Keep your existing connection. Update the marketplace plugin or upload the new ZIP for your app.
+
 ## 1.0.1 (2026-12-15)
 
 If Crafti tools are missing or need sign-in, every Skill now helps you connect in your app and gives you your original request to paste into a new chat.
