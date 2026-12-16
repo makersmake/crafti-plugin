@@ -2,9 +2,9 @@
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
-## Updating to 1.0.5
+## Updating to 1.0.6
 
-The previous release included Claude and Antigravity 1.0.3 and ChatGPT (Codex) 1.0.2. Those versions still work. Keep your working connection and start a new chat after updating.
+1.0.6 fixes adding Crafti in the Claude app, which refused 1.0.5's connection setting ("This header name isn't approved"). If you removed that setting by hand, everything already works. Antigravity stays on 1.0.5. Keep your working connection and start a new chat after updating.
 
 - **Claude** Upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
 - **Claude Code** Auto-update is off by default for this marketplace. With it off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
