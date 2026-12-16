@@ -4,7 +4,7 @@ Design 3D projects in chat. Change a saved design, get a parts list or see how t
 
 ## Updates
 
-For manual updates, quit Antigravity and replace the old crafti folder with the newly extracted one.
+This is the first release for Antigravity. For manual updates, quit Antigravity and replace the old crafti folder with the newly extracted one.
 
 ## Install
 

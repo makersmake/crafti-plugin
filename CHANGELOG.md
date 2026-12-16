@@ -1,11 +1,5 @@
 # Changelog
 
-## 1.0.4 (2026-12-16)
-
-Claude and ChatGPT (Codex) can show a first draft faster. Claude also gets shorter replies from Crafti.
-
-All three plugins, including Antigravity, explain the free plan’s limit of five saved designs. If a design hasn’t been saved, the plugin explains how to make room or upgrade.
-
 ## 1.0.3 (2026-12-15)
 
 Use Gemini in Google Antigravity with Crafti. Unpack the ZIP, move the crafti folder into your plugins folder and sign in through Accounts. In Claude, sign in and return to your chat and say continue to resume a request. ChatGPT (Codex) stays at 1.0.2.

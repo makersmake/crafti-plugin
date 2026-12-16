@@ -1,4 +1,4 @@
-# crafti-shared-phases: position_parts_verify.* phases
+# crafti-position-parts: position_parts_verify.* phases
 
 Phases of this Skill whose step texts are long. Each section is one phase id.
 
