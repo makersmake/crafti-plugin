@@ -2,7 +2,7 @@
 
 ## 1.0.6 (2026-12-16)
 
-Fixes adding Crafti in the Claude app and on claude.ai: 1.0.5 sent a connection setting that Claude refuses ("This header name isn't approved"). Nothing else changes. Claude only; ChatGPT (Codex) and Antigravity stay on 1.0.5.
+Fixes adding Crafti in the Claude app and on claude.ai: 1.0.5 sent a connection setting that Claude refuses ("This header name isn't approved"). Nothing else changes. Claude and ChatGPT (Codex); Antigravity stays on 1.0.5.
 
 ## 1.0.5 (2026-12-16)
 
