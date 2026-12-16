@@ -2,15 +2,14 @@
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
-## Updating to 1.0.6
+## Updates
 
-1.0.6 fixes adding Crafti in the Claude app, which refused 1.0.5's connection setting ("This header name isn't approved"). If you removed that setting by hand, everything already works. Antigravity stays on 1.0.5. Keep your working connection and start a new chat after updating.
+Keep your existing connection and start a new chat after updating.
 
-- **Claude** Upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
-- **Claude Code** Auto-update is off by default for this marketplace. With it off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
+- **Claude** Directory installs update automatically. For a ZIP, upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
+- **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
 - **ChatGPT (Codex)** For a ZIP, choose Upload new version and select the new ChatGPT ZIP. Ask the plugin owner if needed. Imported workspace marketplaces normally sync daily. An admin can choose Sync now.
 - **Codex CLI** To refresh a GitHub marketplace now, run `codex plugin marketplace upgrade crafti` and start a new session.
-- **Antigravity** Quit the app and replace the installed crafti folder with the one from the new ZIP. Reopen the app.
 
 ## Install
 
@@ -19,6 +18,8 @@ Design 3D projects in chat. Change a saved design, get a parts list or see how t
 Sign in with your Crafti account when asked. A free account works.
 
 ### Claude
+
+Install **Crafti** from the Claude directory and connect your Crafti account, or use ZIP / GitHub below.
 
 1. **Remove the old one (only if you have it)**
 
@@ -36,7 +37,7 @@ Sign in with your Crafti account when asked. A free account works.
 
    **Personal account:** Next to crafti, choose Finish setup → Add… → Continue → Add → Connect. If you see Connect or Reconnect, choose that.
 
-   **Team or Enterprise account:** An owner adds Crafti once for everyone: [Add Crafti to your organization ↗](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp), then Continue → Add. After that, each person opens Customize → Connectors, finds crafti and chooses Connect to sign in.
+   **Team or Enterprise account:** An owner adds Crafti once for the organization in **Admin settings → Connectors**. After that, each person opens **Customize → Connectors**, finds **Crafti**, and chooses **Connect** to sign in.
 
    Sign in to Crafti in your browser, or create an account, and choose Allow. If you see One last check, choose Connect and open desktop app → Allow. You're done when crafti no longer says 'Not connected'.
 
@@ -97,25 +98,24 @@ Use [Google Antigravity](https://antigravity.google/download) on a computer. You
 
 #### 1. Install Crafti
 
-[Download Crafti for Antigravity](https://crafti.com/downloads/crafti-plugin-antigravity.zip).
+[Download Crafti for Antigravity](https://crafti.com/downloads/crafti-plugin-antigravity.zip). Double-click the ZIP on Mac, or choose Extract All on Windows. Find the **crafti** folder that contains `mcp_config.json`.
 
-On Mac, double-click the ZIP. If the icons overlap, press **⌘2** for list view. In Finder, press **⌘N** for a second window, then **⌘⇧G** for **Go to Folder**. Paste this address and press Return.
+In Finder, choose **Go → Go to Folder** (⌘ Shift G). Copy this address, paste it and press Return.
 
 ```text
-~/.gemini/config/
+~/.gemini/config/plugins/
 ```
 
-- Windows: choose Extract All. Paste this address in File Explorer and press Enter. `%USERPROFILE%\.gemini\config\`
-- Linux: extract the ZIP. In Files, press Ctrl+L, paste the Mac address and press Enter.
-- If Go to Folder stays open, press **Esc**. Open Antigravity and sign in to Google. In Finder, press **⌘⇧G**, enter ~/.gemini/ and press Return. If config is missing, press **⌘⇧N**, type config and press Return. Open config.
+- **Windows** Paste `%USERPROFILE%\.gemini\config\plugins\` into the File Explorer address bar and press Enter.
+- **Linux** In Files, press Ctrl+L, paste `~/.gemini/config/plugins/` and press Enter.
 
-Inside config, open **plugins**. If it’s missing, make a new folder (**⌘⇧N** on Mac), type **plugins**, press Return and open it. Drag the whole **crafti** folder into **plugins**. Open Antigravity.
+If the folder is missing, open Antigravity once and sign in to Google. Try the address again. If needed, open `~/.gemini/` (Windows `%USERPROFILE%\.gemini\`), create `config` if missing, then create `plugins` inside it.
+
+Drag the entire **crafti** folder into **plugins**. Check that `plugins/crafti/mcp_config.json` exists. Open Antigravity. If it was already open, quit and reopen it.
 
 #### 2. Sign in to Crafti
 
-Open **Plugins**. **Marketplace** opens first. Choose **Installed → Crafti → Accounts**, then click **Sign in** next to crafti.
-
-Sign in to Crafti and choose **Allow**. On Google’s page, click **Copy to clipboard**. Switch back to Antigravity yourself. Click the **Paste code** field, press **⌘V** (Ctrl+V on Windows or Linux), then click **Submit**. Keep the code out of chat.
+Open **Plugins → Installed → Crafti → Accounts → crafti → Sign in**. Sign in to Crafti and choose **Allow**. On the Google page choose **Copy**. Return to **Accounts → Paste code → Submit**. Keep the code out of chat.
 
 #### 3. Try Crafti
 
@@ -148,6 +148,10 @@ Crafti does not check prices or stock. Check measurements, strength and local co
 
 ## Your data
 
-Crafti saves your requests and designs in your account. The plugin stores nothing. You can disconnect Crafti in your app settings.
+Requests, answers and pictures you share in chat are sent to Crafti to create or update your 3D designs. Crafti can list your saved designs and return design names, parts lists and previews in chat.
+
+Edits to a saved design save automatically over the selected design (copy a design first to keep the original). New custom parts you choose to publish can become visible to other Crafti users; Crafti asks for explicit permission before publishing parts.
+
+The plugin stores nothing locally. You can disconnect Crafti at any time in your app settings.
 
 [Privacy policy](https://crafti.com/privacy-policy) | [Terms](https://crafti.com/terms-of-use) | [Support](https://crafti.com/support) | [MIT license](LICENSE) | [Changes](CHANGELOG.md)

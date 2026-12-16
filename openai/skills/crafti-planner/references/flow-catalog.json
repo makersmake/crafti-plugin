@@ -401,7 +401,7 @@
     ],
     "needsExistingDesign": "yes",
     "operatesOn": "design",
-    "notFor": "Resizing or other design edits; assembly instructions (use generateAssemblyGuide); arbitrary subsets of a connected component; individual-part dimension inventories; interior clearance, hole size, material thickness, manufacturing dimensions or physical-fit claims; filtered parts lists, PDF without opening the sidebar, dimensions inside the PDF, persistent PDF links, historical states or per-call display-unit overrides. Visual 2D deliverables: printable cutting guides or templates, plywood sheet cutting/nesting layouts, floor plans, labelled elevations, or calculation diagrams; use howDoI to write a drawing artifact. Buying or ordering parts; live prices, shipping, tax, stock or labour; what one product costs in general or cheaper alternatives; Crafti credits or subscription prices; the cost of a design or change that does not exist yet (build or edit first).",
+    "notFor": "Resizing or other design edits; assembly instructions (use generateAssemblyGuide); arbitrary subsets of a connected component; individual-part dimension inventories; interior clearance, hole size, material thickness, manufacturing dimensions or physical-fit claims; filtered parts lists, PDF without opening the sidebar, dimensions inside the PDF, persistent PDF links, historical states or per-call display-unit overrides. Visual 2D deliverables: printable cutting guides or templates, plywood sheet cutting/nesting layouts, floor plans, labelled elevations, or calculation diagrams; use howDoI to write a drawing artifact. Buying or ordering parts; live prices, shipping, tax, stock or labour; what one product costs in general or cheaper alternatives; Crafti account limits; the cost of a design or change that does not exist yet (build or edit first).",
     "badExamples": [
      "Show me how to assemble this rack.",
      "Buy these parts for me.",
@@ -412,7 +412,7 @@
      "Make me a printable cutting guide for the plywood parts. → howDoI drawing",
      "Make a printable cutting layout for the plywood sheets in this design. → howDoI drawing",
      "How much is a 2x4 these days? → answerOrWrite",
-     "What does Pro cost? → howDoI"
+     "How do account limits work? → howDoI"
     ],
     "bestFor": [
      "Show the parts used in the current design.",
@@ -1182,11 +1182,11 @@
     "bestFor": [
      "Undo one recorded design action.",
      "Redo one previously undone design action when available.",
-     "Undo an AI request with action undoByInitiator, including an earlier request with a saved AI-request checkpoint. Live editor history also supports targeting one flow or step."
+     "Undo everything the last AI request (or one of its flows or steps) changed, with action undoByInitiator."
     ],
-    "notFor": "Targeted part edits, unrecorded settings, restoring arbitrary saved versions or manual snapshots, or saving.",
+    "notFor": "Targeted part edits, unrecorded settings, snapshot restoration or saving.",
     "dontUseIf": [
-     "Reverting render settings or camera movement, or restoring a saved version outside the AI-request checkpoints.",
+     "Reverting render settings, camera movement or persisted design versions.",
      "The request targets a specific part (\"only the left leg\") or a named history item that is not an AI request, flow or step."
     ],
     "goodExamples": [
@@ -1200,13 +1200,13 @@
      "Restore yesterday’s saved design."
     ],
     "sequenceHints": [
-     "Use one action per call. For the latest AI request, use undoByInitiator without a target. For an earlier whole AI request in a hosted chat, pass that tool result's runId as target.rootRunId. The flow asks before undoing later changes.",
+     "Use one action per call; the operation checks availability internally. For 'undo what you (the AI) did', use undoByInitiator with no target; it asks the user itself if a later change is in the way.",
      "A new recorded edit clears redo. Nothing available is an explained failure, not a mutation.",
      "Do not automatically retry unconfirmed outcomes or reverse them with the opposite action.",
      "Do not start a separate save after undo or redo.",
      "The flow owns a temporary editor-control lock during scene-dependent work and releases it after settlement on completion, Stop, failure or timeout. Camera navigation, assistant input and Stop remain available."
     ],
-    "noteGuide": "Use undoRedo for one recorded design-history action in the currently attached Crafty scene. In hosted chat use the selected saved design. One history group can contain multiple edits or parts; it does not necessarily correspond to one flow or user request. Only recorded changes are eligible: render settings, camera movement, saving/duplicating a design, or other unrecorded operations are not reverted by this flow. The flow cannot target a part. Its saved checkpoint support is limited to AI requests. Arbitrary saved versions and manual snapshots are outside its scope. To undo a whole AI request, use action \"undoByInitiator\". Omit target only for the latest AI request. In a hosted Crafti chat, pass the earlier tool result's runId as target.rootRunId for that whole request. A flowRunId or nodeId requires live editor history. Live history undo works on whole history groups. If later changes would also be undone, the flow asks first. Availability is checked inside the operation, so do not call another tool to inspect history first. New recorded edits discard redo. An empty stack returns an ordinary failure outcome with a clear nothing-to-undo/redo message, not a successful edit. Busy/local-editor restrictions also return a clear failure without changing history. Applied live history changes mark the design dirty. Use saveDesign later only when saving was requested. Selection may clear, matching the existing UI behavior. On an unconfirmed result, a change may have occurred: inspect the design and do not automatically retry or switch to the opposite action. Required exact lowercase string: \"undo\", \"redo\" or \"undoByInitiator\". Send only one action, e.g. {\"action\":\"undo\"} or {\"action\":\"redo\"}. No arrays, count, partIds, targetComponent, history ID or force option; includeLater only after the user explicitly agrees to the full undo. Before asking for that agreement for an earlier checkpoint, disclose that rolling back removes all later changes, including both AI and manual edits. Undo reverses one latest recorded group; redo reapplies one latest undone group if still available. Multiple requested actions require separate explicitly intended calls; never loop until a stack is empty. Read harnessReport.outcome together with processedResult.status: applied is success; unavailable/blocked/failed/unconfirmed are explained failures even when the reporting Flow completed normally."
+    "noteGuide": "Use undoRedo for one recorded design-history action in the currently attached Crafty scene. In hosted chat use the selected saved design. One history group can contain multiple edits or parts; it does not necessarily correspond to one flow or user request. Only recorded changes are eligible: render settings, camera movement, saving/duplicating a design, or other unrecorded operations are not reverted by this flow. This is not snapshot restoration and cannot target a part. To undo everything one AI request changed (or one of its flows or steps), use action \"undoByInitiator\" (optional target {rootRunId} | {flowRunId} | {flowRunId,nodeId}; omit target for the last AI request); it undoes only if those changes are the latest and fill whole history groups, otherwise it asks the user. Availability is checked inside the operation, so do not call another tool to inspect history first. New recorded edits discard redo. An empty stack returns an ordinary failure outcome with a clear nothing-to-undo/redo message, not a successful edit. Busy/local-editor restrictions also return a clear failure without changing history. Hosted chat saves applied changes automatically. Report the final save state and link only when confirmed. Selection may clear, matching the existing UI behavior. On an unconfirmed result, a change may have occurred: inspect the design and do not automatically retry or switch to the opposite action. Required exact lowercase string: \"undo\", \"redo\" or \"undoByInitiator\". Send only one action, e.g. {\"action\":\"undo\"} or {\"action\":\"redo\"}. No arrays, count, partIds, targetComponent, history ID or force option; includeLater only after the user explicitly says to undo both. Undo reverses one latest recorded group; redo reapplies one latest undone group if still available. Multiple requested actions require separate explicitly intended calls; never loop until a stack is empty. Read harnessReport.outcome together with processedResult.status: applied is success; unavailable/blocked/failed/unconfirmed are explained failures even when the reporting Flow completed normally."
    }
   },
   {

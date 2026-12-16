@@ -1,13 +1,15 @@
 {
   "name": "crafti",
   "displayName": "Crafti",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
   "author": {
     "name": "Safa Ventures, LLC",
     "url": "https://crafti.com"
   },
   "homepage": "https://crafti.com",
+  "repository": "https://github.com/makersmake/crafti-plugin",
+  "license": "MIT",
   "icon": "./assets/logo.png",
   "supportUrl": "https://crafti.com/support",
   "privacyPolicyUrl": "https://crafti.com/privacy-policy",

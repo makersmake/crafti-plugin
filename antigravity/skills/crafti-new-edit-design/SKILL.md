@@ -21,7 +21,7 @@ Give one short, truthful chat update in the person’s language at each point. A
 
 Read only the current phase’s answer shape. Read the matching concept guide once, on its own, never bundled with pages or other files. Reuse it for retries while in context. Recover missing text before answering.
 
-For new designs use `crafti_prepare_design` when it and `crafti_save_prepared_design` are listed. Follow **crafti-shared-phases** Private new designs. Keep concept review on. Omit targetComponent and originalDisposition. After approval Crafti saves the finished design by itself. Publishing custom parts needs separate consent. For saved redesigns or if either tool is missing at start, use the ordinary run below.
+For new designs use `crafti_prepare_design` when it and `crafti_save_prepared_design` are listed. Follow **crafti-shared-phases** Private new designs. Keep concept review on. Omit targetComponent and originalDisposition. At `draft_ready` check publication consent before saving. For saved redesigns or if either tool is missing at start, use the ordinary run below.
 
 ## Run
 

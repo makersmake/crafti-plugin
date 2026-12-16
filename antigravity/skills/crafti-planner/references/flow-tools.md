@@ -386,13 +386,13 @@ Undoes what the AI's last request changed, or undoes/redoes your last single cha
 
 - Use for: Undo one recorded design action.
 - Use for: Redo one previously undone design action when available.
-- Use for: Undo an AI request with action undoByInitiator, including an earlier request with a saved AI-request checkpoint. Live editor history also supports targeting one flow or step.
-- Not for: Reverting render settings or camera movement, or restoring a saved version outside the AI-request checkpoints.
+- Use for: Undo everything the last AI request (or one of its flows or steps) changed, with action undoByInitiator.
+- Not for: Reverting render settings, camera movement or persisted design versions.
 - Not for: The request targets a specific part ("only the left leg") or a named history item that is not an AI request, flow or step.
 - Example: Undo that.
 - Example: Redo my last undone action.
 - Example: Undo what you just did.
-- Sequence: Use one action per call. For the latest AI request, use undoByInitiator without a target. For an earlier whole AI request in a hosted chat, pass that tool result's runId as target.rootRunId. The flow asks before undoing later changes.
+- Sequence: Use one action per call; the operation checks availability internally. For 'undo what you (the AI) did', use undoByInitiator with no target; it asks the user itself if a later change is in the way.
 - Sequence: A new recorded edit clears redo. Nothing available is an explained failure, not a mutation.
 
 ## crafti_upload_background_image
