@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crafti",
-  "version": "1.0.6",
+  "version": "1.0.5",
   "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
   "author": {
     "name": "Safa Ventures, LLC",
