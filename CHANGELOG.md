@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 (2026-12-15)
+
+Use Gemini in Google Antigravity with Crafti. Unpack the ZIP, move the crafti folder into your plugins folder and sign in through Accounts. In Claude, sign in and return to your chat and say continue to resume a request. ChatGPT (Codex) stays at 1.0.2.
+
 ## 1.0.2 (2026-12-15)
 
 Crafti now gives shorter sign-in steps for your app. Claude can link you or your team owner straight to setup. If you need a new chat, you can copy your request from the reply.
