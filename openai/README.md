@@ -2,9 +2,9 @@
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
-## Updating from 1.0.0
+## Updates
 
-You can keep using 1.0.0. Update for sign-in help. Keep your working connection and start a new chat after updating.
+Keep your existing connection and start a new chat after updating.
 
 - **ChatGPT (Codex)** For a ZIP, choose Upload new version and select the new ChatGPT ZIP. Ask the plugin owner if needed. Imported workspace marketplaces normally sync daily. An admin can choose Sync now.
 - **Codex CLI** To refresh a GitHub marketplace now, run `codex plugin marketplace upgrade crafti` and start a new session.
@@ -59,6 +59,10 @@ Crafti does not check prices or stock. Check measurements, strength and local co
 
 ## Your data
 
-Crafti saves your requests and designs in your account. The plugin stores nothing. You can disconnect Crafti in your app settings.
+Requests, answers and pictures you share in chat are sent to Crafti to create or update your 3D designs. Crafti can list your saved designs and return design names, parts lists and previews in chat.
+
+Edits to a saved design save automatically over the selected design (copy a design first to keep the original). New custom parts you choose to publish can become visible to other Crafti users; Crafti asks for explicit permission before publishing parts.
+
+The plugin stores nothing locally. You can disconnect Crafti at any time in your app settings.
 
 [Privacy policy](https://crafti.com/privacy-policy) | [Terms](https://crafti.com/terms-of-use) | [Support](https://crafti.com/support) | [MIT license](LICENSE)

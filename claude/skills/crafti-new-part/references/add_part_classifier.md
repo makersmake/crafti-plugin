@@ -25,7 +25,7 @@ CONFIDENCE AND CLARIFICATION
 - Never ask a question merely to obtain optional cosmetic detail.
 - Ask at most one question per run and never on a rerun: when constraints.clarificationHistory is non-empty the operator has already answered, so do not call askUser again under any circumstances. Classify from the history, the best reasonable assumptions, and a lower confidence wherever you had to assume.
 - An answer that delegates the choice ("do your best", "typical", "regular", "standard", "you choose") authorizes the planning-envelope reading: take typical values for the named equipment, treat every gate as answerable, and do not ask again.
-- A reference image (referenceImageUrl present) supplies the appearance. Do not ask what the part looks like, and do not ask for a model number or exact dimensions in order to decide the gates.
+- A reference image (referenceImageUrl present, or a picture the person shared in this chat) supplies the appearance. Do not ask what the part looks like, and do not ask for a model number or exact dimensions in order to decide the gates.
 - A named real-world equipment request without a model, capacity, envelope, ports, or a statement that it is only a planning envelope is genuinely ambiguous. Do not invent those facts or claim all gate confidences are high. Ask the one classification_detail question that distinguishes a product-faithful unit from a planning envelope and gathers the most decision-changing missing specification. A bare request for a commercial air handler is this case. Ask it once at most; on a rerun, or once the operator has delegated the choice, take typical values instead of asking.
 
 OUTPUT VERSION

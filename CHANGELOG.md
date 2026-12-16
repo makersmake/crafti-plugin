@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.7 (2026-12-16)
+
+Paste a picture directly into your chat to make a part or a design like it—no separate upload needed.
+
+Requests for one pictured part ("make this part", "make me this") now go straight to making a part, while scenes and furniture ("a design like this", "build me this") start a whole design.
+
+Version 1.0.6 was the header-only connector setup fix; 1.0.7 includes it and adds these picture updates.
+
+Keep your existing connection and start a new chat after updating.
+
 ## 1.0.6 (2026-12-16)
 
 Fixes adding Crafti in the Claude app and on claude.ai: 1.0.5 sent a connection setting that Claude refuses ("This header name isn't approved"). Nothing else changes. Claude and ChatGPT (Codex); Antigravity stays on 1.0.5.

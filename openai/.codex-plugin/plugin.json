@@ -1,10 +1,17 @@
 {
   "name": "crafti",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
+  "repository": "https://github.com/makersmake/crafti-plugin",
+  "license": "MIT",
   "interface": {
     "displayName": "Crafti",
     "shortDescription": "Design and change 3D projects",
+    "defaultPrompt": [
+      "Design a simple step stool made from 2x4s.",
+      "Make my saved step stool 4 inches taller.",
+      "Show me the parts list for my saved step stool."
+    ],
     "logo": "./assets/logo.png",
     "logoDark": "./assets/logo-dark.png",
     "composerIcon": "./assets/logo.png",

@@ -51,11 +51,11 @@ Overview: Use undoRedo for one recorded design-history action in the currently a
 
 - Undo one recorded design action.
 - Redo one previously undone design action when available.
-- Undo an AI request with action undoByInitiator, including an earlier request with a saved AI-request checkpoint. Live editor history also supports targeting one flow or step.
+- Undo everything the last AI request (or one of its flows or steps) changed, with action undoByInitiator.
 
 **Binding hints**
 
-- Use one action per call. For the latest AI request, use undoByInitiator without a target. For an earlier whole AI request in a hosted chat, pass that tool result's runId as target.rootRunId. The flow asks before undoing later changes.
+- Use one action per call; the operation checks availability internally. For 'undo what you (the AI) did', use undoByInitiator with no target; it asks the user itself if a later change is in the way.
 - A new recorded edit clears redo. Nothing available is an explained failure, not a mutation.
 - Do not automatically retry unconfirmed outcomes or reverse them with the opposite action.
 - Do not start a separate save after undo or redo.

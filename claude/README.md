@@ -2,11 +2,11 @@
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
-## Updating from 1.0.0
+## Updates
 
-You can keep using 1.0.0. Update for sign-in help. Keep your working connection and start a new chat after updating.
+Keep your existing connection and start a new chat after updating.
 
-- **Claude** Upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
+- **Claude** Directory installs update automatically. For a ZIP, upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
 - **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
 
 ## Install
@@ -16,6 +16,8 @@ Choose ZIP or GitHub. If you download a ZIP, leave it zipped. Crafti needs both 
 Sign in with your Crafti account when asked. A free account works.
 
 ### Claude
+
+Install **Crafti** from the Claude directory and connect your Crafti account, or use ZIP / GitHub below.
 
 1. **Remove the old one (only if you have it)**
 
@@ -33,7 +35,7 @@ Sign in with your Crafti account when asked. A free account works.
 
    **Personal account:** Next to crafti, choose Finish setup → Add… → Continue → Add → Connect. If you see Connect or Reconnect, choose that.
 
-   **Team or Enterprise account:** An owner adds Crafti once for everyone: [Add Crafti to your organization ↗](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp), then Continue → Add. After that, each person opens Customize → Connectors, finds crafti and chooses Connect to sign in.
+   **Team or Enterprise account:** An owner adds Crafti once for the organization in **Admin settings → Connectors**. After that, each person opens **Customize → Connectors**, finds **Crafti**, and chooses **Connect** to sign in.
 
    Sign in to Crafti in your browser, or create an account, and choose Allow. If you see One last check, choose Connect and open desktop app → Allow. You're done when crafti no longer says 'Not connected'.
 
@@ -58,6 +60,10 @@ Crafti does not check prices or stock. Check measurements, strength and local co
 
 ## Your data
 
-Crafti saves your requests and designs in your account. The plugin stores nothing. You can disconnect Crafti in your app settings.
+Requests, answers and pictures you share in chat are sent to Crafti to create or update your 3D designs. Crafti can list your saved designs and return design names, parts lists and previews in chat.
+
+Edits to a saved design save automatically over the selected design (copy a design first to keep the original). New custom parts you choose to publish can become visible to other Crafti users; Crafti asks for explicit permission before publishing parts.
+
+The plugin stores nothing locally. You can disconnect Crafti at any time in your app settings.
 
 [Privacy policy](https://crafti.com/privacy-policy) | [Terms](https://crafti.com/terms-of-use) | [Support](https://crafti.com/support) | [MIT license](LICENSE)

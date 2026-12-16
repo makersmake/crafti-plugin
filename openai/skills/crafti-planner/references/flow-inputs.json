@@ -234,7 +234,7 @@
      "designDescription": "Optional few words saying what the design is, when you know it. Only used if the design was never saved: saveDesign then names the original from these words and a picture of it before the copy is made.",
      "name": "Use the title requested by the user; omit or use null otherwise. Do not invent a name. Blank strings and names over 140 characters are invalid. An explicit name is used directly without a copy suffix. Default: current scene title plus \" - copy\", or \"Untitled design - copy\". The generated default is bounded to the 140-character title limit."
     },
-    "overview": "Duplicate before edits when creating a variant that preserves the original. Later steps edit the new copy. The copy is already saved: append saveDesign only after further edits when persistence was requested. Do not add a leading save: a design that was never saved, or is still untitled, is saved (and named) first automatically through saveDesign, so the copy always comes from a saved, named original; a saved original's unsaved edits are not saved. This is not duplicateParts (copies within a design) or newEditDesign(targetComponent) (component revision). Creating and editing one independent variant is supported directly. Returning to the original after making a backup, or creating multiple sibling variants from the original, needs a separate switch-target capability; these flows cannot switch back. This flow affects the whole current scene and accepts no partIds or targetComponent. A signed-in user and a mounted, harness-bound scene are required; needsExistingDesign=no means a saved design URL is not required, not that a scene can be omitted. The harness binds the exact current scene and supplies the saved target URL when one exists. A missing URL is valid for a bound unsaved scene; it never authorizes opening an empty tab. No naming model call. Never retry an uncertain write: reconcile the known destination first. Initially nonempty unsaved scenes may already be baseline-saved by the existing pre-planner preparation; a fresh build after planning needs no extra baseline. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout. Explain denials. The free plan allows 5 saved designs. Use the reported limit. Existing designs remain editable. Adding a design needs Pro or space below the limit. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.",
+    "overview": "Duplicate before edits when creating a variant that preserves the original. Later steps edit the new copy. The copy is already saved: append saveDesign only after further edits when persistence was requested. Do not add a leading save: a design that was never saved, or is still untitled, is saved (and named) first automatically through saveDesign, so the copy always comes from a saved, named original; a saved original's unsaved edits are not saved. This is not duplicateParts (copies within a design) or newEditDesign(targetComponent) (component revision). Creating and editing one independent variant is supported directly. Returning to the original after making a backup, or creating multiple sibling variants from the original, needs a separate switch-target capability; these flows cannot switch back. This flow affects the whole current scene and accepts no partIds or targetComponent. A signed-in user and a mounted, harness-bound scene are required; needsExistingDesign=no means a saved design URL is not required, not that a scene can be omitted. The harness binds the exact current scene and supplies the saved target URL when one exists. A missing URL is valid for a bound unsaved scene; it never authorizes opening an empty tab. No naming model call. Never retry an uncertain write: reconcile the known destination first. Initially nonempty unsaved scenes may already be baseline-saved by the existing pre-planner preparation; a fresh build after planning needs no extra baseline. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout. Explain denials. This account has reached its limit of 5 saved designs. Saving more than 5 designs needs Crafti Pro. Use the reported limit. Existing designs remain editable. Making a design private or copying a private or view-only design needs Crafti Pro. Generating assembly instructions needs Crafti Pro. Uploading your own part file needs Crafti Pro and isn't available from the chat yet. When a person hits one of these limits, state the matching fact once plainly with no link, and never suggest buying or switching to Crafti Pro. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.",
     "schemaVersion": "flow.input-guide.v1"
    }
   },
@@ -309,7 +309,7 @@
      "force": "Leave at its default. The flow checks saved guide availability and asks the user directly; force does not bypass that choice.",
      "signInTimeoutMs": "Optional login wait in milliseconds (100000–600000; default 100000). Already signed-in users continue immediately."
     },
-    "overview": "Open or generate the Assembly Guide for the current saved design. When a saved guide exists, ask the user to view it or generate a new one before proceeding. Viewing reuses saved results, which may predate recent edits. Generation uses the same grouping, screenshots, save and viewer as the Assembly button. Completion includes a link to the saved PDF. Older guides get a PDF from their existing images without regenerating the guide. When signed out, opens Crafty’s Login / Sign Up modal once and continues automatically after authentication. No extra confirmation button is needed. Cancellation, timeout or unavailable sign-in stops before the operation; saved-design and ownership requirements still apply. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout. Explain denials. The free plan allows 5 saved designs. Use the reported limit. Existing designs remain editable. Adding a design needs Pro or space below the limit. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.",
+    "overview": "Open or generate the Assembly Guide for the current saved design. When a saved guide exists, ask the user to view it or generate a new one before proceeding. Viewing reuses saved results, which may predate recent edits. Generation uses the same grouping, screenshots, save and viewer as the Assembly button. Completion includes a link to the saved PDF. Older guides get a PDF from their existing images without regenerating the guide. When signed out, opens Crafty’s Login / Sign Up modal once and continues automatically after authentication. No extra confirmation button is needed. Cancellation, timeout or unavailable sign-in stops before the operation; saved-design and ownership requirements still apply. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout. Explain denials. This account has reached its limit of 5 saved designs. Saving more than 5 designs needs Crafti Pro. Use the reported limit. Existing designs remain editable. Making a design private or copying a private or view-only design needs Crafti Pro. Generating assembly instructions needs Crafti Pro. Uploading your own part file needs Crafti Pro and isn't available from the chat yet. When a person hits one of these limits, state the matching fact once plainly with no link, and never suggest buying or switching to Crafti Pro. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.",
     "schemaVersion": "flow.input-guide.v1"
    }
   },
@@ -379,7 +379,7 @@
      "overallDimensions": "Set true only when the person asks for the overall box size, width, height or depth of the whole current design. Otherwise set false or omit. A request to resize the design does not by itself request a measurement report, and a component-size question does not imply a whole-design measurement. This boolean contains no target size or unit conversion. The flow measures the requested current state.",
      "partsList": "Set true only when the person asks to view, list, print or download the current design's full parts list or bill of materials. Otherwise set false or omit. Include requests for part counts, a cut list or sizes of every part. A request for overall size alone needs no list. When the request itself asks for the parts list as a PDF (download, print or save it as a PDF), also set partsListPdf true. Otherwise leave partsListPdf false. Do not add downloadPdf or any output-mode input other than partsListPdf. Do not drop a requested filter, sidebar prohibition or condition merely to bind true; obtain acceptance of a supported alternative or evaluate the condition first.",
      "specificComponents": "Supply only the portion of the request asking for the current box sizes of one or more connected design components. Preserve names, spatial qualifiers, exclusions and quantifiers such as both or every connected component; incorporate settled clarification so the value is self-contained. The accepted value is a JSON string, not an object or an array; omit it or use null when no component measurements are requested. For example: What are the dimensions of the frame and the upper shelf? The flow uses part evidence to identify targets and asks only if ambiguity remains. Do not guess IDs, replace the text with an index, precompute dimensions, or require the planner to resolve an anchor. Individual inventory parts and arbitrary subsets of a connected assembly are not equivalent to components. Exclude unrelated edit, save, parts-list and overall requests. Do not invent a target when measurement scope is unknown. Text cannot enable other output branches or change display units.",
-     "cost": "Set true only when the person asks what the parts of the current design cost, in all or per store. Otherwise set false or omit. Not for buying, live prices, shipping or tax, credits or subscriptions, what one product costs in general, a design not built yet, or a change not made yet (edit first, then cost). It answers for the design as it is, once: never multiply it, never convert currencies. Prices are not added to the parts-list sidebar or PDF by this.",
+     "cost": "Set true only when the person asks what the parts of the current design cost, in all or per store. Otherwise set false or omit. Not for buying, live prices, shipping or tax, account limits, what one product costs in general, a design not built yet, or a change not made yet (edit first, then cost). It answers for the design as it is, once: never multiply it, never convert currencies. Prices are not added to the parts-list sidebar or PDF by this.",
      "language": "The person's language as a primary code; only when cost is true.",
      "partsListPdf": "Set true only when the request itself asks for the full parts list as a PDF: to download, print or save it as a PDF. The person downloads it in Crafti. Otherwise set false or omit; a request only to view or list the parts is not a PDF request.",
      "costSomeParts": "Leave false. A cost of only some parts (without, excluding or only a group) is planned as customRequest, not this flow. Only if such a request is sent here anyway, set true with cost: the card then says plainly that the estimate is the whole design's total."
@@ -678,11 +678,11 @@
     },
     "referenceImageChoice": {
      "required": false,
-     "description": "Optional, default true. When the catalog has no candidate and the request came with no picture, generate a few reference pictures and ask which one matches before authoring; a free-text answer describing what is different regenerates the pictures (up to 3 more rounds). The pick becomes the reference image (Meshy and the OpenSCAD author use it). Set false for unattended runs."
+     "description": "Optional, default true. When the person shared a picture in this chat, set referenceImageChoice to false (no generated look-alike pictures to choose from), describe the part from their picture in request.intent, author the shape from it, and never ask to upload. Otherwise leave it on for a person-driven run: when the catalog has no candidate and no reference image was supplied, the flow generates three reference pictures and asks which one matches."
     },
     "referenceImageUpload": {
      "required": false,
-     "description": "Optional, default true. When the reference-picture question is shown (referenceImageChoice), also let the person upload their own picture (PNG or JPEG up to 5 MB) instead of picking a generated one; the upload becomes the reference image exactly as a pick would. Set false to offer only the generated pictures."
+     "description": "Optional boolean, default true. Never ask the person to upload a picture they already shared in chat; set referenceImageChoice to false instead."
     },
     "request": {
      "required": true,
@@ -718,8 +718,8 @@
      "forceParametric": "Optional, default false. Set it only when the caller has decided the object must be one parametric part (the planner's feasibility switch). Authoring then goes through the parametric builder whatever the classifier decides, and Part Importer never runs.",
      "persistenceCheck": "Test setting, default false. When true the creator saves the design after a confirmed creation and re-opens it in a fresh tab to prove the part survives a reload (the designReferences check), and replays the identical creation once to prove no duplicate (noDuplicateOnReplay). Leave false in product use: saving is the user's action.",
      "referenceImage": "Bind an image here only when it depicts the part being asked for — a photo of the object to recreate. An image that shows the design or scene the part goes into belongs with the design step (newEditDesign referenceImage1, whether it creates a new component or a revised copy of an existing one), not here. When the user attached no image of the part, leave this unbound.",
-     "referenceImageChoice": "Optional, default true. Leave it on for a person-driven run: when the catalog has no candidate and no reference image was supplied, the flow generates three reference pictures and asks which one matches (a free-text answer regenerates them, up to three more rounds); the pick becomes the reference image for Meshy and the OpenSCAD author. Set false only for unattended or automated runs, which then author from text alone.",
-     "referenceImageUpload": "Optional boolean, default true: the reference-picture question also offers \"upload your own picture\". Leave it out unless the person must choose only among generated pictures.",
+     "referenceImageChoice": "Optional, default true. When the person shared a picture in this chat, set referenceImageChoice to false (no generated look-alike pictures to choose from), describe the part from their picture in request.intent, author the shape from it, and never ask to upload. Otherwise leave it on for a person-driven run: when the catalog has no candidate and no reference image was supplied, the flow generates three reference pictures and asks which one matches.",
+     "referenceImageUpload": "Optional boolean, default true. Never ask the person to upload a picture they already shared in chat; set referenceImageChoice to false instead.",
      "request": "Describe one missing part. Put what it is in request.intent and its stated measurable properties in request.constraints. When the person names the part, set desiredName. Put where it goes in positionAfterCreation or the separately planned positionParts step. Use connectTo for a physical joint.",
      "signInTimeoutMs": "How long ensure_signed_in waits for a human to complete the Crafty login popup when nobody is signed in, in milliseconds (100000 to 600000, default 100000). Catalog reuse proceeds signed out; every authoring route stops with sign_in_required when the wait expires.",
      "skipCatalogSearch": "Optional, default false. Bypass library search and candidate reuse.",
@@ -964,7 +964,7 @@
      "name": "Use the title requested by the user; omit or use null otherwise. Do not invent a name. Blank strings and names over 140 characters are invalid. On an owned design this renames the design without changing its ID. For an unsaved scene it names the new owned design. Omission/null preserves the current scene title, with Untitled design as the fallback.",
      "proposedName": "Optional short name for the design (2 to 6 words, at most 60 characters, in the person's language, naming the object itself: \"Wooden Picnic Table\"). Used only when the design has no title of its own and no name is requested: a usable one skips the AI naming step; an empty, generic or overlong one falls back to it. Never renames a titled design."
     },
-    "overview": "Use for an explicit save, save-and-rename, or saving completed requested edits. An owned saved design keeps its ID, including when name renames it. An unsaved scene is saved as a new owned design and becomes the active target for later steps. Use duplicateDesign when the user explicitly wants Save As to preserve an owned original. Do not add saves automatically to every edit request. Earlier edits must be verified complete; stop or replan after partial, mocked-only or failed creation before saving. This flow affects the whole current scene and accepts no partIds or targetComponent. A signed-in user and a mounted, harness-bound scene are required; needsExistingDesign=no means a saved design URL is not required, not that a scene can be omitted. The harness binds the exact current scene and supplies the saved target URL when one exists. A missing URL is valid for a bound unsaved scene; it never authorizes opening an empty tab. No naming model call. Never retry an uncertain write: reconcile the known destination first. Initially nonempty unsaved scenes may already be baseline-saved by the existing pre-planner preparation; a fresh build after planning needs no extra baseline. A design with no title of its own (never saved, or saved as \"Untitled design\") gets a short proposed name: the caller's proposedName when it passes the naming checks, otherwise one proposed from a picture of it, its part names and designDescription; a requested name always wins and a titled design keeps its name. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout. Explain denials. The free plan allows 5 saved designs. Use the reported limit. Existing designs remain editable. Adding a design needs Pro or space below the limit. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.",
+    "overview": "Use for an explicit save, save-and-rename, or saving completed requested edits. An owned saved design keeps its ID, including when name renames it. An unsaved scene is saved as a new owned design and becomes the active target for later steps. Use duplicateDesign when the user explicitly wants Save As to preserve an owned original. Do not add saves automatically to every edit request. Earlier edits must be verified complete; stop or replan after partial, mocked-only or failed creation before saving. This flow affects the whole current scene and accepts no partIds or targetComponent. A signed-in user and a mounted, harness-bound scene are required; needsExistingDesign=no means a saved design URL is not required, not that a scene can be omitted. The harness binds the exact current scene and supplies the saved target URL when one exists. A missing URL is valid for a bound unsaved scene; it never authorizes opening an empty tab. No naming model call. Never retry an uncertain write: reconcile the known destination first. Initially nonempty unsaved scenes may already be baseline-saved by the existing pre-planner preparation; a fresh build after planning needs no extra baseline. A design with no title of its own (never saved, or saved as \"Untitled design\") gets a short proposed name: the caller's proposedName when it passes the naming checks, otherwise one proposed from a picture of it, its part names and designDescription; a requested name always wins and a titled design keeps its name. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout. Explain denials. This account has reached its limit of 5 saved designs. Saving more than 5 designs needs Crafti Pro. Use the reported limit. Existing designs remain editable. Making a design private or copying a private or view-only design needs Crafti Pro. Generating assembly instructions needs Crafti Pro. Uploading your own part file needs Crafti Pro and isn't available from the chat yet. When a person hits one of these limits, state the matching fact once plainly with no link, and never suggest buying or switching to Crafti Pro. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.",
     "schemaVersion": "flow.input-guide.v1"
    }
   },
@@ -1147,95 +1147,23 @@
    "catalogId": "undoRedo",
    "inputs": {
     "action": {
-     "description": "undoByInitiator, undo or redo. Use undoByInitiator whenever the person refers to something the AI did (\"undo that\", \"undo what you did\", \"undo those copies\") right after an AI request; use undo/redo only for one plain Undo/Redo-button step.",
-     "kind": "string",
      "required": true,
-     "schema": {
-      "enum": [
-       "undo",
-       "redo",
-       "undoByInitiator"
-      ],
-      "type": "string"
-     }
+     "description": "undoByInitiator, undo or redo. Use undoByInitiator whenever the person refers to something the AI did (\"undo that\", \"undo what you did\", \"undo those copies\") right after an AI request; use undo/redo only for one plain Undo/Redo-button step."
     },
     "includeLater": {
-     "default": false,
-     "description": "Only with undoByInitiator, and only after the person explicitly said to undo both: also undo the later changes that were in the way.",
-     "kind": "boolean",
-     "required": false
+     "required": false,
+     "description": "Only with undoByInitiator, and only after the person explicitly said to undo both: also undo the later changes that were in the way."
     },
     "target": {
-     "default": null,
-     "description": "Only with undoByInitiator: which AI change to undo. Omit it to undo the last AI request.",
-     "kind": "json",
      "required": false,
-     "schema": {
-      "anyOf": [
-       {
-        "type": "null"
-       },
-       {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-         "rootRunId": {
-          "type": "string",
-          "minLength": 1
-         }
-        },
-        "required": [
-         "rootRunId"
-        ]
-       },
-       {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-         "rootRunId": {
-          "type": "string",
-          "minLength": 1
-         },
-         "flowRunId": {
-          "type": "string",
-          "minLength": 1
-         }
-        },
-        "required": [
-         "flowRunId"
-        ]
-       },
-       {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-         "rootRunId": {
-          "type": "string",
-          "minLength": 1
-         },
-         "flowRunId": {
-          "type": "string",
-          "minLength": 1
-         },
-         "nodeId": {
-          "type": "string",
-          "minLength": 1
-         }
-        },
-        "required": [
-         "flowRunId",
-         "nodeId"
-        ]
-       }
-      ]
-     }
+     "description": "Only with undoByInitiator: which AI change to undo. Omit it to undo the last AI request."
     }
    },
    "inputGuide": {
     "guidance": {
-     "action": "Required exact string: \"undoByInitiator\", \"undo\" or \"redo\". Choose undoByInitiator when the person wants to reverse what the AI (you) just did: \"undo that\", \"undo what you did\", \"undo those copies\", \"take that back\". One AI request can make several Undo steps (e.g. 3 copies = 3 steps); undoByInitiator reverses the whole request at once, while undo reverses only one step and would leave part of it. Use undo/redo only when the person explicitly asks for one Undo/Redo-button step, or for their own manual change. Send only one action, e.g. {\"action\":\"undoByInitiator\"}, {\"action\":\"undo\"} or {\"action\":\"redo\"}. No arrays, count, partIds, targetComponent, history ID or force option. Never loop until a stack is empty. Read harnessReport.outcome together with processedResult.status: applied is success; unavailable/blocked/failed/unconfirmed/needsChoice are explained outcomes even when the reporting Flow completed normally. undoByInitiator undoes the last AI request by default using ordinary Undo steps; if something else changed after it, the flow asks the person and does nothing on its own. If the last successful operation on this design was an undo and the person asks to undo again without specifying a change, explain that undoing the most recent save may reverse the previous undo. Ask whether they want to reapply that change or undo a specific earlier change. Wait for their answer.",
-     "includeLater": "Only with undoByInitiator. Before sending includeLater: true for an earlier checkpoint, tell the person that rolling back removes all later changes, including both AI and manual edits. Set it only after the person explicitly agrees to the full undo.",
-     "target": "Only with undoByInitiator. Optional {rootRunId} for a whole AI request, {flowRunId} for one Flow run, or {flowRunId,nodeId} for one step. In a hosted Crafti chat, use the earlier tool result's runId as rootRunId for that whole request. A flowRunId or nodeId needs live editor history. Omit the target only for the latest AI request. Never invent ids or substitute the latest request for an earlier one."
+     "action": "Required exact string: \"undoByInitiator\", \"undo\" or \"redo\". Choose undoByInitiator when the person wants to reverse what the AI (you) just did: \"undo that\", \"undo what you did\", \"undo those copies\", \"take that back\". One AI request can make several Undo steps (e.g. 3 copies = 3 steps); undoByInitiator reverses the whole request at once, while undo reverses only one step and would leave part of it. Use undo/redo only when the person explicitly asks for one Undo/Redo-button step, or for their own manual change. Send only one action, e.g. {\"action\":\"undoByInitiator\"}, {\"action\":\"undo\"} or {\"action\":\"redo\"}. No arrays, count, partIds, targetComponent, history ID or force option. Never loop until a stack is empty. Read harnessReport.outcome together with processedResult.status: applied is success; unavailable/blocked/failed/unconfirmed/needsChoice are explained outcomes even when the reporting Flow completed normally. undoByInitiator undoes the last AI request by default using ordinary Undo steps; if something else changed after it, the flow asks the person and does nothing on its own.",
+     "includeLater": "Only with undoByInitiator, and only after the person explicitly said to undo both. Never set it on your own.",
+     "target": "Only with undoByInitiator. Optional {rootRunId} for a whole AI request, {flowRunId} for one Flow run, or {flowRunId,nodeId} for one step. Omit to undo the last AI request. Never invent ids."
     },
     "overview": "Use undoRedo for one recorded design-history action in the currently attached Crafty scene. In hosted chat use the selected saved design. One history group can contain multiple edits or parts; it does not necessarily correspond to one flow or user request. Only recorded changes are eligible: render settings, camera movement, saving/duplicating a design, or other unrecorded operations are not reverted by this flow. It cannot target a part. undoByInitiator also works after a reload, on another device or from a chat: when the page has no history of that AI request, the design's saved checkpoint of it (kept with each AI change's save, last 5) is restored instead, only while the design is unchanged since that save; otherwise the person is asked. undoByInitiator can undo one AI request, Flow run or step when it is the latest change; otherwise the person is asked. Availability is checked inside the operation, so do not call another tool to inspect history first. New recorded edits discard redo. An empty stack returns an ordinary failure outcome with a clear nothing-to-undo/redo message, not a successful edit. Busy/local-editor restrictions also return a clear failure without changing history. Hosted chat saves applied changes automatically. Report the final save state and link only when confirmed. Selection may clear, matching the existing UI behavior. On an unconfirmed result, a change may have occurred: inspect the design and do not automatically retry or switch to the opposite action. While this flow works in the editor, covered user controls are temporarily locked; camera navigation, assistant input and Stop remain available. Controls are released after the work settles on completion, Stop, failure or timeout.",
     "schemaVersion": "flow.input-guide.v1"

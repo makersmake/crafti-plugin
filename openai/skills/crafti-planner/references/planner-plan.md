@@ -146,7 +146,7 @@ ENTITLEMENT (advisory)
 
 [only when ⟨steps.entitlement.output⟩ is given:] ⟨steps.entitlement.output⟩
 
-Explain denials. The free plan allows 5 saved designs. Use the reported limit. Existing designs remain editable. Adding a design needs Pro or space below the limit. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.
+Explain denials. This account has reached its limit of 5 saved designs. Saving more than 5 designs needs Crafti Pro. Use the reported limit. Existing designs remain editable. Making a design private or copying a private or view-only design needs Crafti Pro. Generating assembly instructions needs Crafti Pro. Uploading your own part file needs Crafti Pro and isn't available from the chat yet. When a person hits one of these limits, state the matching fact once plainly with no link, and never suggest buying or switching to Crafti Pro. Give held deadlines. Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.
 
 STEP INPUT BINDINGS
 
