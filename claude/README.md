@@ -39,7 +39,7 @@ Sign in with your Crafti account when asked. A free account works.
 
 5. **Try it**
 
-   Start a NEW chat. A chat opened before you signed in doesn’t get Crafti’s tools. Ask “Use Crafti to design a garden bench.”
+   If you already asked for something, return to your chat and say continue. After a fresh install, you can start a new chat and ask “Use Crafti to design a garden bench.”
 
 For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti** and click **Add**. Continue with step 4 above.
 

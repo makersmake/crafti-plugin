@@ -13,7 +13,7 @@ You can keep using 1.0.0. Update for sign-in help. Keep your working connection 
 
 ## Install
 
-Choose ZIP or GitHub. If you download a ZIP, leave it zipped. Crafti needs both the connector and the Skills in the plugin.
+**Claude and ChatGPT only** Choose ZIP or GitHub. If you download a ZIP, leave it zipped. Crafti needs both the connector and the Skills in the plugin.
 
 Sign in with your Crafti account when asked. A free account works.
 
@@ -41,7 +41,7 @@ Sign in with your Crafti account when asked. A free account works.
 
 5. **Try it**
 
-   Start a NEW chat. A chat opened before you signed in doesn’t get Crafti’s tools. Ask “Use Crafti to design a garden bench.”
+   If you already asked for something, return to your chat and say continue. After a fresh install, you can start a new chat and ask “Use Crafti to design a garden bench.”
 
 For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti** and click **Add**. Continue with step 4 above.
 
@@ -88,9 +88,56 @@ codex plugin marketplace add makersmake/crafti-plugin
 
 Open Codex, type `/plugins`, install **Crafti** and start a new session.
 
-### Other apps
+### Gemini in Google Antigravity
 
-Gemini and Antigravity are coming soon.
+**Crafti works in Antigravity, not in the regular Gemini app or website.**
+
+Use [Google Antigravity](https://antigravity.google/download) on a computer. You can install Crafti without a terminal.
+
+#### 1. Install Crafti
+
+[Download Crafti for Antigravity](https://crafti.com/downloads/crafti-plugin-antigravity.zip).
+
+On Mac, double-click the ZIP. If the icons overlap, press **⌘2** for list view. In Finder, press **⌘N** for a second window, then **⌘⇧G** for **Go to Folder**. Paste this address and press Return.
+
+```text
+~/.gemini/config/
+```
+
+- Windows: choose Extract All. Paste this address in File Explorer and press Enter. `%USERPROFILE%\.gemini\config\`
+- Linux: extract the ZIP. In Files, press Ctrl+L, paste the Mac address and press Enter.
+- If Go to Folder stays open, press **Esc**. Open Antigravity and sign in to Google. In Finder, press **⌘⇧G**, enter ~/.gemini/ and press Return. If config is missing, press **⌘⇧N**, type config and press Return. Open config.
+
+Inside config, open **plugins**. If it’s missing, make a new folder (**⌘⇧N** on Mac), type **plugins**, press Return and open it. Drag the whole **crafti** folder into **plugins**. Open Antigravity.
+
+#### 2. Sign in to Crafti
+
+Open **Plugins**. **Marketplace** opens first. Choose **Installed → Crafti → Accounts**, then click **Sign in** next to crafti.
+
+Sign in to Crafti and choose **Allow**. On Google’s page, click **Copy to clipboard**. Switch back to Antigravity yourself. Click the **Paste code** field, press **⌘V** (Ctrl+V on Windows or Linux), then click **Submit**. Keep the code out of chat.
+
+#### 3. Try Crafti
+
+Start a new conversation and ask “Design a simple step stool made from 2x4s.”
+
+<details>
+<summary>Optional CLI and GitHub installation</summary>
+
+With the Antigravity CLI installed, choose one command instead of moving the folder. For the ZIP, use the full path to the extracted folder containing `mcp_config.json`.
+
+```sh
+agy plugin install "/absolute/path/to/crafti"
+```
+
+Or install from GitHub.
+
+```sh
+agy plugin install https://github.com/makersmake/crafti-plugin/tree/main/antigravity
+```
+
+Continue with step 2 in the app. In the CLI, start `agy`, open `/plugin` → **Installed → crafti**, press Enter and choose **Sign in**. Choose **Allow**, copy the code and paste it at the sign-in prompt. Keep it out of chat. Check `/mcp` for `crafti_crafti [Authed]` and start a new conversation.
+
+</details>
 
 ## What you can do
 
