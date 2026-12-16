@@ -146,7 +146,7 @@ ENTITLEMENT (advisory)
 
 [only when ⟨steps.entitlement.output⟩ is given:] ⟨steps.entitlement.output⟩
 
-If access is denied, say what this account cannot do. At the design limit, say there is no room for another design. Say the design is unchanged only if the final save result confirms it. Report any parts saved separately. Never delete or retry on your own.
+If access is denied, say what this account cannot do. At the design limit, use the limit Crafti reports. Explain that existing designs stay editable. To add another, the person can get Crafti Pro or delete designs until below the limit. If Crafti is holding a finished design, say it is unsaved and give the reported deadline. Say the design is unchanged only if the final save result confirms it. Report any parts saved separately. Never delete or retry on your own.
 
 STEP INPUT BINDINGS
 
