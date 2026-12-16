@@ -1,13 +1,13 @@
 ---
 name: crafti-answer-or-write
-description: Answer a building question, or write a plan, drawing, cut layout or calculation. Has each phase's task, criteria and answer format for the crafti_answer_or_write tool. Use whenever a crafti_answer_or_write result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
+description: Answer a building question, or write a plan, drawing, cut layout or calculation. Has each phase's task, criteria and answer format for the crafti_answer_or_write tool. Use whenever a crafti_answer_or_write result names a phase, or a result of another Crafti tool names one of this Skill's phases. Use crafti-planner for routing when this task needs it.
 ---
 
 Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE action/link. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
 
 # answerOrWrite (`crafti_answer_or_write`)
 
-Answer general knowledge or write a document/static 2D artifact.
+Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement.
 
 ## Run
 
@@ -44,7 +44,7 @@ The first result shows the design (`data.evidence`: parts with `partId`, name, s
 
 Left out of `data.evidence`: `parts[].flowChanges` (each part's edit history). With many parts, `data.evidence.parts` and `labels` come as tables (crafti-shared-phases, "Data forms").
 
-Overview: Supply the scoped general question or document/static 2D request and actual artifact metadata. The classifier uses the available design context to guide the writer or general-question child. Other scene/app requests belong to customRequest.
+Overview: Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement. Supply the scoped question or writing request and actual artifact metadata.
 
 **Inputs** (`answer` fields):
 

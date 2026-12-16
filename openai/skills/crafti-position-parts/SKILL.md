@@ -1,6 +1,6 @@
 ---
 name: crafti-position-parts
-description: Place parts next to or on top of others without turning them. Has each phase's task, criteria and answer format for the crafti_position_parts tool. Use whenever a crafti_position_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
+description: Place parts next to or on top of others without turning them. Has each phase's task, criteria and answer format for the crafti_position_parts tool. Use whenever a crafti_position_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. Use crafti-planner for routing when this task needs it.
 ---
 
 Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE action/link. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
@@ -33,7 +33,7 @@ Phases of this tool: `position_parts.choose_inputs`, `position_parts.ask_spot`, 
 
 Phases described in other Skills (one section each, shared by the tools that reach them):
 
-- **crafti-shared-phases**: `resolve_part.resolve`, `resolve_part.ask_target`
+- **crafti-shared-phases**: `resolve_part.resolve`, `resolve_part.ask_target`, `position_parts_verify.read_request`, `position_parts_verify.plan_review`, `position_parts_verify.review`
 - **crafti-rotate-parts**: `rotate_parts_verify.review`
 
 ## position_parts.choose_inputs
@@ -90,12 +90,6 @@ Overview: Provide required intent plus moving and reference objects, each with a
 ```json
 {"type":"object","additionalProperties":false,"required":["intent","moving","reference"],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["intent","movingParts","referenceParts"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Optional bounded clarification for an unresolved intent or described target"},"contactParts":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":["object","null"],"description":"Optional; leave it unset unless the request means the moving object to rest in, stand in, fill around or join objects other than the reference (for example a pl"},"intent":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string","description":"Required complete placement goal in plain language, including direction, distance, alignment and keep constraints"},"moving":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object","description":"Object or subset to move together"},"preview":{"type":"boolean","description":"Optional, false by default"},"reference":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object","description":"Fixed object or subset to place it relative to"},"referenceTurn":{"enum":["ask","yes","no"],"type":"string","description":"Optional; leave it unset"}}}
 ```
-
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `position_parts_verify.read_request`, `position_parts_verify.plan_review`, `position_parts_verify.review`: read `references/position_parts_verify.md`.
 
 ## position_parts.ask_spot
 
