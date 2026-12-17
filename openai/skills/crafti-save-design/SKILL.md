@@ -3,9 +3,9 @@ name: crafti-save-design
 description: Standalone crafti_save_design only. Skip for inline design runs and private saves.
 ---
 
-For smallReplies use only MCP and inline instructions. Never open guides, files or shell. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. Send only the exact review and consent fields to crafti_save_prepared_design. The file guides below apply only without smallReplies.
+For smallReplies, follow the tool’s inline MCP instructions directly. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply when smallReplies is not used.
 
-Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE action/link. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
+Crafti missing or signed out? Stop and give ONE plain sentence with ONE sign-in step. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
 
 # saveDesign (`crafti_save_design`)
 

@@ -3,19 +3,15 @@ name: crafti-shared-phases
 description: Steps all Crafti tools share, such as asking you a question and finishing. Has the phases question, working and done, and the phases that several tools reach (write_design_artifact.*, answer_general_question.*, how_do_i_articles.*, resolve_part.*, visual_target.*, position_parts_verify.*, design_feasibility.*, select_texture.*). Use with any Crafti tool result whose phase is listed here.
 ---
 
-Crafti missing or signed out? STOP. No substitutes/replay. State status. Give one path. CLI: `/plugin` → Installed → crafti → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
+Crafti missing or signed out? Stop and state the connection status, then guide the person to sign in. Give one path. CLI: `/plugin` → Installed → crafti → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
 
 # Crafti shared phases
 
 Every Crafti flow tool result is JSON with `runId`, `phase`, `phaseId`, `data` and `missing`. Continue the run by calling the SAME tool with `runId`, `phase`, `phaseId` and `answer` (the phase's shape, declared in the tool's input schema). Find the phase id below or in that flow's own Skill; do the task of that section with the result's `data`.
 
-## Private new designs
+## New designs
 
-For new designs use `crafti_prepare_design` if it and `crafti_save_prepared_design` are listed. Otherwise, or for saved redesigns, use `crafti_new_edit_design`.
-
-Draft rules take priority. Start with only `request` and optional `images`. A new request can stop unfinished work in another chat on this account. Start again only for a new request from the person. If busy, follow the reply and check any pending save first. Never restart the same task, switch tools, target saved work, upload later, use catalogSeen or send ahead answers. Keep concept review on. Relay all questions. To stop or decline, cease calls and let the draft expire. Never send cancel or unavailable. Continue with runId, phase, phaseId and answer. Use page instead of answer for pages, attempt for working. On a stale page poll the same run with phase working and no page.
-
-At `draft_ready` show the unsaved preview, warnings, title, newDesignId, publishParts and expiry. If publishParts is positive, explain that others may see the parts even if saving fails. In that case ask for explicit publication permission separately from concept approval. If declined, stop. Save once via `crafti_save_prepared_design` with exactly `data.review` plus `consentToPublish` (true only with permission for a positive count, false for zero). Link only if `data.design.saveState` is saved. If unsure poll phase done and check projects and library. Never retry automatically.
+For new designs and saved redesigns, use `crafti_new_edit_design`. Keep concept review on, relay all questions, and link a design only once `data.design.saveState` is saved.
 
 ## question
 
@@ -68,9 +64,9 @@ Read the file of a phase when a result names it.
 
 ## Crafti Pro limits
 
-- Saved-design limit: This account has reached its limit of 5 saved designs. Saving more than 5 designs needs [Crafti Pro](https://crafti.com/tutorials/get-pro). Use the reported limit; existing designs remain editable.
-- Private designs and copies: Making a design private or copying a private or view-only design needs [Crafti Pro](https://crafti.com/tutorials/get-pro).
-- Assembly instructions: Generating assembly instructions needs [Crafti Pro](https://crafti.com/tutorials/get-pro).
-- Custom part upload: Uploading your own part file needs [Crafti Pro](https://crafti.com/tutorials/get-pro) and isn't available from the chat yet.
+- Saved-design limit: This account has reached its limit of 5 saved designs. Saving more than 5 designs needs [Crafti Pro](https://crafti.com/#pricing-pro). Use the reported limit; existing designs remain editable.
+- Private designs and copies: Making a design private or copying a private or view-only design needs [Crafti Pro](https://crafti.com/#pricing-pro).
+- Assembly instructions: Generating assembly instructions needs [Crafti Pro](https://crafti.com/#pricing-pro).
+- Custom part upload: Uploading your own part file needs [Crafti Pro](https://crafti.com/#pricing-pro) and isn't available from the chat yet.
 
-When a person hits one of these limits, state the matching fact once plainly with the [Crafti Pro](https://crafti.com/tutorials/get-pro) link (never a checkout link).
+When a person hits one of these limits, state the matching fact once plainly with the [Crafti Pro](https://crafti.com/#pricing-pro) link (never a checkout link).

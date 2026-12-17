@@ -3,7 +3,7 @@ name: crafti-position-parts
 description: Place parts next to or on top of others without turning them. Has each phase's task, criteria and answer format for the crafti_position_parts tool. Use whenever a crafti_position_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. Use crafti-planner for routing when this task needs it.
 ---
 
-Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE action/link. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
+Crafti missing or signed out? Stop and give ONE plain sentence with ONE sign-in step. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
 
 # positionParts (`crafti_position_parts`)
 
@@ -38,7 +38,7 @@ Phases described in other Skills (one section each, shared by the tools that rea
 
 ## position_parts.choose_inputs
 
-The first result shows the design (`data.evidence`: parts with `partId`, name, sizes, components; `data.designState`; the picture). Choose this flow's inputs from the person's request and that evidence. Use part IDs only from `data.evidence`. When several parts fit the request about equally, do not choose and do not ask the person yourself: send `clarification` with the candidates, and the flow asks its own question with its pictures.
+The first result shows the design (`data.evidence`: parts with `partId`, name, sizes, components; `data.designState`; the picture). Choose this flow's inputs from the person's request and that evidence. Use part IDs only from `data.evidence`. When the person did not say which part moves or which is the reference, or more than one part plausibly fits (symmetric pairs, "these two", e.g. "line up the tops of these two shelves"), do not choose and do not ask the person yourself: omit moving.partIds and reference.partIds (do not send null) and send `clarification` with the candidates (`unresolvedFields`: `["movingParts","referenceParts"]`) so the flow asks with its pictures. Only fill IDs the person clearly named.
 
 Left out of `data.evidence`: `parts[].flowChanges` (each part's edit history). With many parts, `data.evidence.parts` and `labels` come as tables (crafti-shared-phases, "Data forms").
 

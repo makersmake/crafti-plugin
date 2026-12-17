@@ -3,7 +3,7 @@ name: crafti-how-do-i
 description: Get help with building something or with using the Crafti editor. Has each phase's task, criteria and answer format for the crafti_how_do_i tool. Use whenever a crafti_how_do_i result names a phase, or a result of another Crafti tool names one of this Skill's phases. Use crafti-planner for routing when this task needs it.
 ---
 
-Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE action/link. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
+Crafti missing or signed out? Stop and give ONE plain sentence with ONE sign-in step. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
 
 # How Do I (`crafti_how_do_i`)
 

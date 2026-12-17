@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crafti",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
   "author": {
     "name": "Safa Ventures, LLC",
@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "Crafti",
         "shortDescription": "Design and change 3D projects",
-        "longDescription": "Design 3D woodworking, DIY and custom projects directly in chat. Start a new design from a description or a picture, edit a saved Crafti project, generate parts lists and cut dimensions, or create assembly guides. Crafti connects to your Crafti account over OAuth: requests, answers and shared pictures are sent to Crafti to generate previews and edits; edits save automatically over the selected design (copy first to keep the original); and custom parts are only published with your explicit permission.",
+        "longDescription": "Design 3D woodworking, DIY and custom projects directly in chat. Start a new design from a description or a picture, edit a saved Crafti project, generate parts lists and cut dimensions, or create assembly guides. Crafti connects to your Crafti account over OAuth: requests, answers and shared pictures are sent to Crafti to generate previews and edits; edits save automatically over the selected design (copy first to keep the original); and new custom parts saved to your Crafti library can be visible to other Crafti users, even when used in a private design.",
         "developerName": "Safa Ventures, LLC",
         "category": "Productivity",
         "capabilities": [
