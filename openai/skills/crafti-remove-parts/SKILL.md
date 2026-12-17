@@ -3,7 +3,7 @@ name: crafti-remove-parts
 description: Remove parts from a design. Has each phase's task, criteria and answer format for the crafti_remove_parts tool. Use whenever a crafti_remove_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. Use crafti-planner for routing when this task needs it.
 ---
 
-Crafti missing/signed out? STOP. No substitute/replay. ONE plain sentence, ONE action/link. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
+Crafti missing or signed out? Stop and give ONE plain sentence with ONE sign-in step. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
 
 # removeParts (`crafti_remove_parts`)
 

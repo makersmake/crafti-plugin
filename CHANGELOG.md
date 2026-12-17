@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.8 (2026-12-17)
+
+Directory submission polish across Claude, ChatGPT / Codex, and Antigravity.
+
+- Clarifies custom-part visibility across all READMEs and OpenAI metadata: custom parts saved to your Crafti parts library can be visible to other Crafti users, even in a private design.
+- Updates OpenAI setup notes for ChatGPT desktop and the Codex app.
+- Simplifies Skill routing and removes hidden draft-tool references and negative tool-restriction wording.
+- Updates the background-image Skill to explain plainly that background pictures are set in the Crafti web app.
+- Fixes ambiguous part selection in position, move, rotate, connect, and resize Skills so Crafti asks with its pictures when more than one part fits instead of picking silently.
+- Keeps all 1.0.7 updates (headerless MCP connector, pasted-picture routing, and consistent Crafti Pro limit wording).
+
+Keep your existing connection and start a new chat after updating.
+
 ## 1.0.7 (2026-12-16)
 
 Paste a picture directly into your chat to make a part or a design like it—no separate upload needed.

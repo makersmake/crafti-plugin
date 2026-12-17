@@ -3,7 +3,7 @@ name: crafti-new-edit-design
 description: Create a new 3D design, or redesign one you have. Has each phase's task, criteria and answer format for the crafti_new_edit_design tool. Use whenever a crafti_new_edit_design result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Crafti missing or signed out? STOP. No substitutes/replay. State status. Give one path. CLI: `/plugin` → Installed → crafti → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
+Crafti missing or signed out? Stop and state the connection status, then guide the person to sign in. Give one path. CLI: `/plugin` → Installed → crafti → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
 
 # newEditDesign (`crafti_new_edit_design`)
 
@@ -21,13 +21,13 @@ Give one short, truthful chat update in the person’s language at each point. A
 
 Read only the current phase’s answer shape. Read the matching concept guide once, on its own, never bundled with pages or other files. Reuse it for retries while in context. Recover missing text before answering.
 
-For new designs use `crafti_prepare_design` when it and `crafti_save_prepared_design` are listed. Follow **crafti-shared-phases** Private new designs. Keep concept review on. Omit targetComponent and originalDisposition. At `draft_ready` check publication consent before saving. For saved redesigns or if either tool is missing at start, use the ordinary run below.
+For new designs and saved redesigns, use `crafti_new_edit_design` with the phases below. Keep concept review on.
 
 ## Run
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call the starting tool again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url` only for a confirmed save.
 
-If offered, send `smallReplies: true` on every call. Read all MCP pages before answering, echoing `pageSet`. Never use shell or result files. Echo `catalogSeen` while retained. For missing evidence send `catalogSeen: "refresh"` without answering. Use its own `pageSet`, then drop both. “Same evidence as” copies all fields except the candidate ID.
+If offered, send `smallReplies: true` on every call. Read all MCP pages before answering, echoing `pageSet`. Work directly from the MCP responses. Echo `catalogSeen` while retained. For missing evidence send `catalogSeen: "refresh"` without answering. Use its own `pageSet`, then drop both. “Same evidence as” copies all fields except the candidate ID.
 
 ## Core rules
 
