@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.10 (2026-12-17)
+
+Upload your own 3D parts, and undo works the same in every app.
+
+- Upload your own 3D part file (GLB, OBJ, ZIP, STL or STEP) and use it in your designs. Only you see uploaded parts in your library; anyone you share a design with can see the parts in it. Uploading your own parts needs Crafti Pro.
+- "Undo", "redo", "go back" and "revert my last change" now always use Crafti's own undo, also in the Codex app, instead of trying to rebuild the earlier state with other edits.
+- Includes all 1.0.9 updates (resize up to 1,000 parts in one request).
+
+Keep your existing connection and start a new chat after updating.
+
 ## 1.0.9 (2026-12-17)
 
 Resize many parts at once in larger designs.

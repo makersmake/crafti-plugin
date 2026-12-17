@@ -150,7 +150,7 @@ Crafti does not check prices or stock. Check measurements, strength and local co
 
 Requests, answers and pictures you share in chat are sent to Crafti to create or update your 3D designs. Crafti can list your saved designs and return design names, parts lists and previews in chat.
 
-Edits to a saved design save automatically over the selected design (copy a design first to keep the original). New custom parts saved to your Crafti parts library can be visible to other Crafti users, even when used in a private design.
+Edits to a saved design save automatically over the selected design (copy a design first to keep the original). New custom parts saved to your Crafti parts library can be visible to other Crafti users, even when used in a private design. Only you see uploaded 3D parts in your library; anyone you share a design with can see the parts in it.
 
 The plugin stores nothing locally. You can disconnect Crafti at any time in your app settings.
 
