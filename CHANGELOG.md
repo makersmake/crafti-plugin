@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.9 (2026-12-17)
+
+Resize many parts at once in larger designs.
+
+- Setting exact sizes now works on up to 1,000 existing parts in one request (was 200), so a resize across a big design happens in one step.
+- Keeps all 1.0.8 updates (clearer directory texts, Crafti asks with pictures when more than one part fits, and the headerless connector setup).
+
+Keep your existing connection and start a new chat after updating.
+
 ## 1.0.8 (2026-12-17)
 
 Directory submission polish across Claude, ChatGPT / Codex, and Antigravity.
