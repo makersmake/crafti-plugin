@@ -1,7 +1,7 @@
 {
   "name": "crafti-3d-design",
   "displayName": "Crafti 3D Design",
-  "version": "1.0.14",
+  "version": "1.0.16",
   "description": "Design your plumbing, electrical, woodworking or any construction project using real parts.",
   "author": {
     "name": "Safa Ventures, LLC",
@@ -24,7 +24,6 @@
     "maker",
     "home improvement"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://crafti.com/help/control-crafti-from-claude-chatgpt-gemini",
   "supportUrl": "https://crafti.com/support",
   "privacyPolicyUrl": "https://crafti.com/privacy-policy",
