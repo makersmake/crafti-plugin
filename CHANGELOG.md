@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.18 (2026-12-18)
+
+Claude only: all instructions are in the plugin's Skills again, in fewer words, and the plugin has its icon back.
+
+ChatGPT, Codex and Antigravity stay at 1.0.14. After updating, start a new chat.
+
 ## 1.0.17 (2026-12-18)
 
 Claude only: a shorter README inside the plugin. Install and update steps are in the README of this repository and on crafti.com.
