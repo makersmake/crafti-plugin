@@ -34,13 +34,9 @@ New designs and saved redesigns: use `crafti_new_edit_design`. Keep concept revi
 
 ## Choosing inputs (`*.choose_inputs`)
 
-The first result shows the design (`data.evidence`: parts with `partId`, name, sizes, components; `data.designState`; the picture). Choose the flow's inputs from the person's request and that evidence. Use part IDs only from `data.evidence`; each must still exist. It leaves out `parts[].flowChanges` (each part's edit history).
+The first result shows the design (`data.evidence`: parts with `partId`, name, sizes, components; `data.designState`; the picture). Choose the flow's inputs from the person's request and that evidence. Use part IDs only from `data.evidence`. It leaves out `parts[].flowChanges` (each part's edit history).
 
-- The fields of this step, their forms and limits are in the tool's `answer` field description, not in the Skills. If it lists none, go by `data.answerFormat.schema`. Fill only fields named there; the design is already bound, so never send its URL (`startingDesignUrl`).
-- connectParts, makeCut, moveParts: parts created earlier in the same plan are described, not given IDs.
-- A how-to, another kind of change, or a request the tool's description says it does not cover: the routing table in crafti-planner.
-
-When several parts fit the request about equally, do not choose and do not ask the person yourself: where the tool has `clarification`, send it with the candidates, and the flow asks its own question with its pictures. Omit only the unresolved inputs (do not send null) and bind everything known. Explicit part IDs cannot be changed by it. Canceled or unresolved answers change nothing. Exact requests need none and keep their defaults.
+When several parts fit the request about equally, do not choose and do not ask the person yourself: where the tool has `clarification`, send it with the candidates, and the flow asks its own question with its pictures. Exact requests need none.
 
 ## question
 
@@ -104,12 +100,13 @@ The run ended.
 A phase `x.y` is in the Skill named after `x` (`save_design.propose_name`: crafti-save-design), or in the file for `x`:
 
 - `connect_parts_plan`: `crafti-connect-parts/references/connect_parts_plan.md`
-- `custom_request`, `custom_request_action`: `crafti-custom-request/references/custom_request.md`
+- `custom_request`: `crafti-custom-request/references/custom_request.md`; from `feasibility` on also `custom_request-2.md`
+- `custom_request_action`: `crafti-custom-request/references/custom_request-3.md`
 - `geometric_edit_review`: `crafti-geometric-edit/references/geometric_edit_review.md`
 - `get_parts_list_dimensions`: `crafti-get-parts-list-dimensions/references/get_parts_list_dimensions.md`
 - `cut_plan`: `crafti-make-cut/references/cut_plan.md`
-- `new_edit_design`, `new_edit_design_cid_repair`: `crafti-new-edit-design/references/build.md`
-- `create_reference_design`, `create_reference_design_concept_round`, `create_reference_design_finished_round`: `crafti-new-edit-design/references/reference_design.md`
+- `new_edit_design`, `new_edit_design_cid_repair`: `crafti-new-edit-design/references/build.md`, `build-2.md`, `build-3.md`; crafti-new-edit-design says which
+- `create_reference_design`, `create_reference_design_concept_round`, `create_reference_design_finished_round`: `crafti-new-edit-design/references/reference_design.md`, then `reference_design-2.md`
 - `add_part_classifier`: `crafti-new-part/references/add_part_classifier.md`
 - `add_part_library_search`: `crafti-new-part/references/add_part_library_search.md`
 - `add_part_openscad_builder`: `crafti-new-part/references/add_part_openscad_builder.md`
@@ -127,9 +124,9 @@ A phase `x.y` is in the Skill named after `x` (`save_design.propose_name`: craft
 
 ## When a flow can't make the change
 
-`data.failure.flowAdvice` in a `done` result reports, as facts, that the flow could not make this change (`why`, the flow's own words) and sometimes the flow it suggests instead (`suggestedFlow`, a flow id: the tool's name without `crafti_`, in camelCase).
+`data.failure.flowAdvice` in a `done` result reports, as facts, that the flow could not make this change (`why`, the flow's own words) and sometimes the flow it suggests instead (`suggestedFlow`, a flow id in `crafti-planner/references/flow-tools.md`).
 
-- Tell the person plainly what could not be done. Then offer the suggestion as an optional next step, in plain words ("Crafti suggests a new design at the new size instead. Shall I start that?"): use that flow's tool; with only `why`, take the flow whose purpose covers what `why` names.
+- Tell the person plainly what could not be done. Then offer the suggestion as an optional next step, in plain words ("Crafti suggests a new design at the new size instead. Shall I start that?"): look `suggestedFlow` up there and use its tool; with only `why`, take the flow whose purpose covers what `why` names.
 - When that flow has no tool here, say this connection cannot do it yet and offer nothing.
 - Call the suggested flow's tool ONLY after the person agrees, as a new first call with their words; never on your own, and never retry the flow that failed.
 

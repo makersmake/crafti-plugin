@@ -5,15 +5,28 @@ description: Cut a board or tube, such as an angled end or a notch. Has each pha
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
-
 # makeCut (`crafti_make_cut`)
+
+Cuts one board, piece of lumber or tube the way you ask, like an angled end or a notch. It asks which face or end when that's unclear and can show you a preview first. For holes in plain round pipe, it can ask to make a separate custom part.
 
 ## make_cut.choose_inputs
 
-- One part per run: "make all four legs angled" is four runs, or newEditDesign when building.
-- Cut after the part exists and is placed and turned, when the request refers to its final orientation.
-- A trim to length is a size change: setDimensions or geometricEdit. Never pass faces, coordinates, sizes, depths or angles you computed.
+Overview: Surgical: makes the cut(s) the person asks for on ONE existing segmented tube (lumber, a board, an extrusion, or a segmented pipe such as galvanized pipe), when the request is that specific. Plain tubes such as PVC pipe can't be cut in place; for a specific hole pattern in one existing plain round pipe, the flow can ask permission to create a separate custom pipe and place it beside the original. The flow reads the part's faces, plans the outline, asks which face, end or edge when unclear (highlighted, numbered faces), previews before cutting when it had to assume anything, and verifies the result. Not for building or designing (newEditDesign), size or length changes (a cut does not change the part's length; a trim to length is a size change: setPartDimensions / geometricEdit), adding ordinary stock parts (newPart), joining (connectParts), moving (positionParts) or turning (rotateParts), or parts that are not lumber, boards or tubes.
+
+**Inputs** (`answer` fields):
+
+- `clarification`: Optional scene-linked clarification {requestText, scope:{affectedPartIds (candidate parts to cut), referencePartIds: []}, unresolvedFields (intent, part)}. Candidate IDs are possibilities, not a command. An explicit part.partId cannot be changed.
+- `intent` (required): The cut in the person's own words, with every size, distance, angle, count and face, end or edge they gave ("drill two 10 mm bolt holes 5 cm in from each end"). Never pass faces, coordinates, sizes, depths or angles computed by the planner.
+- `part` (required): {description, partId?}: the ONE existing lumber, board or tube part to cut. description is always required (the report and any question use it). partId only from part evidence; it is authoritative and never re-resolved. Without it the flow finds the part and asks, with the candidates highlighted, when two match.
+
+**Binding hints**
+
+- Cut after the part exists and is placed and turned, when the intent refers to its final orientation ("the underside", "the side facing the wall").
+
+**Bad examples**
+
+- "Make all four legs angled" as one step → four steps, or newEditDesign when building
+- "Shorten the leg by 5 cm" → setPartDimensions
 
 **Answer ahead (optional).** This phase's call may also carry the answer of phase `cut_plan.keep`: add `ahead` = `{"cut_plan.keep": <that phase's answer>}` (its "Answer shape", at the end of this Skill). That phase reads `data["inputs.intent"]` and `data["steps.read.output.partLine"]`, which Crafti fills from the inputs you choose here and the design shown. Send it only when what you already have answers that phase as well as its own data would; otherwise send this phase's answer alone. Crafti checks it against that answer shape when the run gets there and uses it then (a later result says `"ahead": {"<phase>": "used"}`); if it does not fit, that phase comes back as usual (`"not used: …"`) and nothing is lost.
 

@@ -5,9 +5,9 @@ description: Get help with building something or with using the Crafti editor. H
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
-
 # How Do I (`crafti_how_do_i`)
+
+Answers questions, finds tutorial articles, or hands scoped editor actions to the editor request flow.
 
 ## Rules of this tool
 
@@ -16,10 +16,42 @@ What it covers and the fields of its first step: the tool's own description and 
 
 ## how_do_i.choose_inputs
 
-- In a plan of several steps, `requestText` is this step's task only; a direct run keeps the person's verbatim request. `note` is the plan entry's note, verbatim.
-- It is the last step of a mixed request: exist, use, answer. When the question echoes the work's risk, the work step carries the constraint; this step only answers.
-- When nothing else applies it is the only step, with `noMatchingFlow` true: never leave a request unrouted and never answer on your own that something is not available. `routingReason` then names the closest flows and why each falls short.
-- Work in the model ("add the tank", "build it for me too", "5 cm shorter"): the flow that does it, with howDoI after it only for the learning half.
+Overview: Supply the scoped request and current tutorial index. The flow routes editor actions, tutorial questions, design measurements, general answers, and saved artifact work.
+
+**Inputs** (`answer` fields):
+
+- `artifactId`: Optional existing artifact the person explicitly references, for a source read or update. The id alone never authorizes revision; the classifier distinguishes new/update/reference.
+- `closest`: Optional with noMatchingFlow: up to three nearby capabilities in plain words. Omit if none apply.
+- `noMatchingFlow`: Set true when no catalog flow does what the person asks Crafty to do, asks whether it can do, or asks about: this step then answers it (the app may still do it by hand, and a tutorial says how) or tells the person we don't have it yet and records the request for the team. Leave it out for an ordinary how-do-I question.
+- `note`: Optional planner steer. Pass the plan entry's note verbatim when the run comes from a planner sequence; omit it for a direct question.
+- `requestText` (required): The actionable task for this step. In multi-step plans the finalizer supplies this step's note only; direct/single-step runs retain the user's verbatim request.
+- `routingReason`: Planner only: one short English sentence on why this goes to howDoI and not a work flow. For noMatchingFlow: why no catalog flow does it, naming the closest flows considered and why each falls short; for a how-to question: why it is a question rather than work. Never the person's words.
+
+**Best for**
+
+- a full project when the user wants to learn the workflow, not receive the design
+- doing something by hand in the app that a tutorial may cover (exporting, sharing, accounts, a feature): returns the guides that help, each with its one-line gist, or says no guide exists yet and how to reach us
+- a general or technical question about building, making, materials or the physical world, not about using the app ('How do I glue wood to metal?'): answers directly with the depth the question needs, reading the open design when the question is about it
+- a requested written study/specification/comparison or static 2D drawing: writes a saved artifact. Drawings: printable cutting guides/templates, plywood sheet nesting or cutting layouts, dimensioned floor plans, labelled elevations, calculation/airflow diagrams; a parts list is not a substitute. Pass artifactId only when the person explicitly requests an update/reference or names the saved title; otherwise create new
+
+**Binding hints**
+
+- in the 3-intent ceiling it is the last step: exist → use → answer
+- when the question echoes the work's risk, the work step's note carries the constraint; this step only answers
+- when nothing else in the catalog applies it is the only step, with noMatchingFlow true carrying the request: never leave a request unrouted and never answer on your own that something is not available
+
+**Good examples**
+
+- How do I design an 80/20 aluminum cart, repeat its profiles at exact intervals with Nx, add compatible connectors and wheels, and generate a parts list and assembly guide?
+- Can I export my design to SketchUp?
+- How many supply vents and what air handler would a 5-ton HVAC system need?
+- Draw a basic 2D floor plan for a 12x16 ft shed with a door, two windows and the workbench along the back wall, with dimensions.
+
+**Bad examples**
+
+- 'Please add a 1200-litre conical bottom roto tank.' → newPart
+- 'I want a trellis with evenly spaced vertical slats — build it for me too' → newEditDesign first, howDoI after
+- 'Also make all four legs on my workbench 5 cm shorter.' → geometricEdit
 
 ## how_do_i.classify
 

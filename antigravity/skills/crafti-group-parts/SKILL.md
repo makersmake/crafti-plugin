@@ -5,11 +5,21 @@ description: Put parts into a named group in the parts list. Has each phase's ta
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
-
 # groupParts (`crafti_group_parts`)
+
+Puts the parts you pick into a named group in your parts list.
 
 ## group_parts.choose_inputs
 
-- The colour of the parts themselves: colorParts.
+Overview: Create one named persistent parts-list group with the app’s existing grouping hook. Choose exactly one selector: targetComponent (every current member of one geometry component) or partIds (only the listed scene instances). The harness supplies the existing startingDesignUrl. Part identities, positions, dimensions and connections are retained. Selected parts move out of previous groups; emptied groups are removed.
+
+**Inputs** (`answer` fields):
+
+- `groupColor`: Optional six-digit #RRGGBB indicator color, or null (default) for the app’s normal bright color. Does not change part colors; use colorParts separately for that.
+- `groupName` (required): A new, nonempty name of up to 80 printable characters, trimmed and distinct from existing group names ignoring case. It is not a temporary script group or new geometric component.
+- `partIds`: 1–200 distinct full committed scene IDs that still exist, not catalog IDs, role names, temporary IDs or group IDs.
+- `targetComponent`: A current anchorPartId, full member scene ID or unique suffix of at least four characters, not a named parts-list group or component index. Resolve fresh complete geometry membership at execution time. Ambiguous, stale, truncated or missing evidence fails.
+
+**Binding hints**
+
 - Inspect partial or uncertain results before another run; no automatic retry or explicit save.

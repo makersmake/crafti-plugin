@@ -5,9 +5,7 @@ description: Upload the person's own 3D model file (GLB, OBJ, ZIP, STL, STEP) to
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
-
-Only for the person's own 3D model file. For a part described in words or from a photo, use `crafti_new_part`.
+Use `crafti_upload_part` only when the person has their own 3D model file (`.glb`, `.obj`, `.zip`, `.stl`, `.step`, `.stp`) and wants it in Crafti. For a part described in words or from a photo, use `crafti_new_part`.
 
 ## Run
 
@@ -18,7 +16,7 @@ Phases of this tool: `upload_custom_part.choose_inputs`, `question`, `working`, 
 
 ## upload_custom_part.choose_inputs
 
-Crafti does this step itself. The part name goes in `partName` and the file's units in `sourceUnits`, both in the first call and only when the person said them; never guess units.
+Crafti does this step itself. The part name goes in `partName` and the file's units in `sourceUnits`, both in the first call and only when the person said them; never guess units. `partName`: up to 120 characters. `sourceUnits`: `mm`, `cm`, `m`, `in` or `ft`.
 
 - If this phase comes back anyway, send only the inputs as a plain object: `{}` or `{"partName":"Wall Bracket","sourceUnits":"mm"}`.
 - If Crafti says uploading is unavailable, stop: say uploading isn't available right now and nothing was uploaded. Never try another tool.

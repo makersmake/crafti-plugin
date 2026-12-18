@@ -14,7 +14,7 @@ There is no planner tool: this Skill is the Planner. Each Crafti tool runs ONE f
 ## Routing
 
 1. Decide what the person selected: the outcome, the target (which saved design, which parts) and the scope. Proceed when they are clear. A request phrased as a question can still ask for work; a question that only wants information changes nothing.
-2. Prefer the dedicated flow tool whose own description covers the requested work; what it does not cover goes to the tool named under "Between the tools". The catch-all tools (custom request, how do I) only take what no dedicated tool covers.
+2. Prefer the dedicated flow tool whose purpose (below) covers the requested work; use its "Not for" lines to rule it out. The catch-all tools (custom request, how do I) only take what no dedicated tool covers.
 3. Pictured part ("make this part", "make me this") → `crafti_new_part`; scene/furniture ("a design like this", "build me this"), new designs and saved redesigns → `crafti_new_edit_design`. Use chat pictures; no upload. Set smallReplies=true only if offered. A new design needs no saved design: don't list designs or ask which one, even for an unsaved draft. Moving, turning, joining, resizing or recoloring parts a design already has is not a redesign, even together: run the tool for each. Never force such work into a tool that does not cover it.
 4. Ask the person yourself only when two or more materially different readings remain about WHICH tool fits (a different kind of change), or when the request leaves open how much to change or make: undo the whole last change or fix only the unwanted part; one piece alone, or as part of the larger design discussed earlier; a 3D design or a 2D drawing, when a sketch or plan comes with only a title. One short question with two or three concrete choices, then start the matching tool.
    - Never ask yourself which part, end, face, side or amount is meant, and never decide it yourself: the flows ask that with their own pictures. When the parts are ambiguous, give the flow the candidates (its `clarification` input, or the parts in words). Relay a flow's `question` (crafti-shared-phases) and never pick an option for the person.
@@ -42,7 +42,7 @@ There is no planner tool: this Skill is the Planner. Each Crafti tool runs ONE f
 
 ## Which design
 
-Two read-only tools help; they start no run and change nothing: `crafti_list_designs` and `crafti_parts_list`. Their descriptions say what they return. The designs card shows the same `label`, so the person sees what you say.
+Two read-only tools help; they start no run and change nothing: `crafti_list_designs` (the person's saved designs, newest first: `designs` with `n`, `label`, `title`, `detail` when titles repeat, `designId`, `updatedAt`; `more` true when the list goes on, with `nextCursor`) and `crafti_parts_list` (a saved design's parts preview). The designs card shows the same `label` (number, title, detail), so the person sees what you say.
 
 1. The person gave a make.crafti.com link or a design ID, or an earlier run of this conversation returned the design: use it. Don't list.
 2. Otherwise, when the request is about a saved design, call `crafti_list_designs` before the flow tool (not for something new). When the person named the design in words ("my stool", "the picnic table"), set `query` to those words ("stool"); a part name ("seat", "leg") is not a design name: leave `query` out.
@@ -86,53 +86,34 @@ Two read-only tools help; they start no run and change nothing: `crafti_list_des
 - Moving, turning, placing or joining parts belongs to Crafti's own Move Parts, Rotate Parts, Position Parts and Connect Parts flows. When the tool exists on this connection, run it as a step of its own, after the part exists and before changes of its look. Never imitate placing or joining with a cut or a color.
 - When no such tool exists, say where the part should go or what it should join in plain words inside the `request` of the flow that makes or changes it ("the hole is for a 10 mm bolt joining the leg to the side rail"), and tell the person that placing or joining it is not available here yet.
 
-# Between the tools
+# The flow tools
 
-What each tool is for, with examples, is in its own description. Load a tool before ruling it in or out. This list only says which one takes over. Flow ids in results (`suggestedFlow`) and in the Skills are the tool names without `crafti_`, in camelCase: `geometricEdit` is `crafti_geometric_edit`.
+One line each. `references/flow-tools.md` has each tool in full with its flow id: "Use for" / "Not for" lines, examples and sequence hints. Read it before choosing between tools whose purposes both seem to fit, and to look up a flow id that a result names.
 
-| Not here | But there |
-|---|---|
-| `crafti_answer_or_write`: measurements or part costs of the design | `crafti_get_parts_list_dimensions` |
-| `crafti_answer_or_write`: labels, highlights, text dimensions or drawings shown on the 3D design; configurator controls; questions about selected parts; scene actions, app usage or unavailable features no dedicated flow covers | `crafti_custom_request` |
-| `crafti_color_parts`: a material or finish (oak, brushed steel) | `crafti_texture_parts`; a bare color word goes the other way |
-| `crafti_color_parts`: only seeing past parts from a viewpoint | `crafti_set_camera_design_view` |
-| `crafti_connect_parts`: an assembly, or many joints that must fit together | `crafti_new_edit_design` |
-| `crafti_connect_parts`: near, beside or on top, no joint | `crafti_position_parts` |
-| `crafti_connect_parts`: a new part joined in one step | `crafti_new_part` (`connectTo`) |
-| `crafti_custom_request`: anything a dedicated flow covers as a whole | that flow. Otherwise try it before any tutorial, including "how do I" phrasing |
-| `crafti_duplicate_design`: copies within one design | `crafti_duplicate_parts` |
-| `crafti_duplicate_parts`: several copies in a row or scattered | `crafti_repeat_pattern`; one copy with a given shift goes the other way |
-| `crafti_duplicate_parts`, `crafti_repeat_pattern`, `crafti_swap_parts`, `crafti_geometric_edit`: members added, removed or rearranged | `crafti_new_edit_design` with `targetComponent` |
-| `crafti_generate_assembly_guide`: how a Crafti feature works | `crafti_how_do_i` |
-| `crafti_generate_assembly_guide`: no design yet | `crafti_new_edit_design` first |
-| `crafti_geometric_edit`: a move or spacing without a length change | `crafti_position_parts` |
-| `crafti_geometric_edit`: one part's size with nothing else following | `crafti_set_dimensions`; joints that should stay together go the other way |
-| `crafti_get_parts_list_dimensions`: assembly steps | `crafti_generate_assembly_guide` |
-| `crafti_how_do_i`: the model should change ("add the tank", "just do it for me") | `crafti_new_part` or the edit flow |
-| `crafti_how_do_i`: "Do you have …?" | `crafti_custom_request`; `crafti_new_part` only when they ask to add it |
-| `crafti_make_cut`: shorter or longer | `crafti_set_dimensions` or `crafti_geometric_edit` |
-| `crafti_make_cut`: building with angled or notched members | `crafti_new_edit_design`, which picks pre-cut stock |
-| `crafti_move_parts`: a place relative to another object | `crafti_position_parts`; no other object as the reference goes the other way |
-| `crafti_move_parts`: resizing; joining | `crafti_geometric_edit` or `crafti_set_dimensions`; `crafti_connect_parts` |
-| `crafti_rotate_parts`: moving or placing; reconnecting opened joints | `crafti_move_parts` or `crafti_position_parts`; `crafti_connect_parts` |
-| `crafti_move_parts`, `crafti_position_parts`: turning, tilting, standing up | `crafti_rotate_parts` first |
-| `crafti_new_edit_design`: only moving, turning, joining, resizing or recoloring, also several at once | the tool for each change |
-| `crafti_new_edit_design`: one added part, even if it must fit or attach | `crafti_new_part`; several joined parts go the other way |
-| `crafti_new_edit_design`: a 2D drawing, cut file or written plan | `crafti_answer_or_write` |
-| `crafti_remove_parts`: something built or reshaped in its place | `crafti_new_edit_design`; another catalog type: `crafti_swap_parts` |
-| `crafti_save_design`: a separate copy that keeps the original | `crafti_duplicate_design` |
-| `crafti_set_dimensions`: a fitting's size | `crafti_swap_parts` |
-| `crafti_set_render_options`: part finishes; the camera | `crafti_texture_parts`; `crafti_set_camera_design_view` |
-| `crafti_swap_parts`: only length, place or direction; parts to delete | `crafti_geometric_edit`, `crafti_position_parts`, `crafti_rotate_parts`; `crafti_remove_parts` |
-
-Order when one request needs several:
-
-- `crafti_duplicate_design` before the edits of a variant; later steps use the copy.
-- Resize before copying or adding to the resized part. Swap before resizing the new type.
-- Turn before moving or placing. Turn before joining when the turn sets up the joint, after it to spin the joined part.
-- Measure before edits for the original size, after them for the new one. Never add an unasked measurement to a resize.
-- `crafti_remove_parts` for the original after a revised copy only when the person asked for it to go; never chained on its own.
-- `crafti_generate_assembly_guide` and `crafti_how_do_i` after the work. `crafti_save_design` only after the requested edits are verified complete.
-- One run for the whole selected set, never one per part; `crafti_connect_parts` (one joint) and `crafti_make_cut` (one part) are the exceptions.
-
-`crafti_upload_background_image`: background pictures are set in the Crafti web app, not from chat yet. Tell the person to open their design in Crafti.
+- `crafti_answer_or_write`: General questions and standalone artifacts: drawings, diagrams, floor plans, cut layouts, bills of materials, build plans, calculations and engineering checks. Works with or without a saved design. Not for: what the current design's parts cost → getPartsListDimensions; on-screen labels, highlights, text dimensions or other drawings shown on the 3D design, and saved configurator controls → customRequest; scene actions, app-usage instructions, unavailable features or the catch-all → customRequest when no dedicated catalog flow covers the result.
+- `crafti_color_parts`: Changes the color of the parts you pick, or makes them see-through or solid again. Not for: Applying a material or finish (oak, walnut, brushed steel, wood planks): use textureParts.
+- `crafti_connect_parts`: Joins one connection point of a part to one on another part, turning it first if it needs to. Not for: building or assembling a design, adding an assembly, or making many joints that must fit together (loops, shared members, sizes that depend on each other) → newEditDesign
+- `crafti_custom_request`: Other scene edits, 3D labels and part queries. Also looks up whether the parts catalog has a part or stock size. Not for: A dedicated color/move/duplicate/other catalog flow covers the whole task: use that specific flow.
+- `crafti_duplicate_design`: Saves the whole current design as a new copy and keeps working in the copy. Not for: copies of parts within the same design → duplicateParts.
+- `crafti_duplicate_parts`: Makes copies of the parts or group you pick, keeping how they're joined together. Not for: The result needs a rebuilt component with added, removed or rearranged members: use newEditDesign.
+- `crafti_generate_assembly_guide`: Opens the step-by-step illustrated assembly guide for your saved design, or makes a new one. Not for: The question is about using a Crafty feature, not about building the user's own design → howDoI.
+- `crafti_geometric_edit`: Resizes one or more dimensions of one connected component while keeping its parts joined. One connected component per run (two components with different sizes: two runs). Not for: moving, shifting, spacing or lining up a part without changing its length ('bring that plank in a bit', 'move the stool next to the table') → positionParts
+- `crafti_get_parts_list_dimensions`: Shows the parts list for your design and its overall size, or the size of one part of it. Counts parts in a saved design, including quantities by stock size. Use for: the dimensions of every part, or a cut list with sizes (this tool, not custom-request). Not for: The design contains no parts.
+- `crafti_group_parts`: Puts the parts you pick into a named group in your parts list. Not for: Clone the selected parts: use duplicateParts.
+- `crafti_how_do_i`: Answers how-to questions about building, assembling or finishing a project and about using the Crafti editor, finds tutorial articles, or hands scoped editor actions to the editor request flow. Not for: a 3D part/edit imperative ('add the tank', 'make it wider') wants the model changed → newPart or an edit flow; written studies and static 2D drawings belong here
+- `crafti_make_cut`: Cuts one board, piece of lumber or tube the way you ask, like an angled end or a notch. Not for: building a design that has angled or notched members ("make a picnic table with angled legs") → newEditDesign, which picks pre-cut stock
+- `crafti_move_parts`: Moves the parts you name by the distance and direction you give, from where they are now. Not for: the end position is given relative to another object ('beside the table', 'on the shelf', '30 cm to the right of the bench') → positionParts; resizing → geometricEdit or setDimensions; joining → connectParts
+- `crafti_new_edit_design`: Builds the design you asked for from real parts, joined together, starting from a reference it checks first. Not for: only moving, turning, joining, resizing or recoloring parts the design already has, also several such changes in one request → the tool for each change
+- `crafti_new_part`: Adds the requested part from the catalog or makes a new one. Use for: adding one part to a saved design, even if it must fit or attach to existing parts. Not for: a build of several joined parts → newEditDesign
+- `crafti_position_parts`: Places parts where you ask, like on the desk or next to the lamp, then checks from fresh pictures that they ended up there. Not for: changing a part's length or size ('longer', 'shorter', 'taller', 'wider by X') → geometricEdit
+- `crafti_remove_parts`: Removes the parts you pick from your design. Not for: the user wants the part gone AND something else built, added, or reshaped in its place — a revised copy of that component → newEditDesign
+- `crafti_repeat_pattern`: Makes copies of a part or group in a row in the direction you name, or scatters them at random. Not for: Only one copy with a specific world translation is needed, without span-plus-gap placement: use duplicateParts.
+- `crafti_rotate_parts`: Turns the parts you name to face the way you asked. Use for matching angles or making parts parallel. Not for: Moving without rotating → moveParts (a distance from where it is) or positionParts (relative to another object); reconnecting joints the turn opened → connectParts.
+- `crafti_save_design`: Save your own design in place or an unsaved design as new. Not for: The user explicitly wants Save As to preserve an owned original and continue in a separate copy.
+- `crafti_set_camera_design_view`: Checks a temporary camera angle. Use to show a saved design. It makes no render. Not for: Changing geometry or creating a presentation render.
+- `crafti_set_dimensions`: Sets exact sizes for the parts you name, like a board's length or width. Not for: a length change the joined parts should follow, keeping joints together ('make the legs 5 cm shorter' on a connected frame) → geometricEdit
+- `crafti_set_render_options`: Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. Not for: Creating an AI Fancy Render or uploading a background.
+- `crafti_swap_parts`: Replaces one kind of part in your design with another from the catalog, asking which ones when you only gave a number. Not for: the change only changes the length of parts the design already has → geometricEdit; it only moves them → positionParts; it only turns them → rotateParts
+- `crafti_texture_parts`: Gives the parts you pick a finish from the catalog, like oak or brushed steel, or removes one. Not for: A color named without a material (brown, blue, matte black): use colorParts.
+- `crafti_undo_redo`: Undoes what the AI's last request changed, or undoes/redoes your last single change to the design. Not for: Reverting render settings, camera movement or persisted design versions.
+- `crafti_upload_background_image`: Background pictures are set in the Crafti web app, not from chat yet. Tell the person to open their design in Crafti.

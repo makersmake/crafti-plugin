@@ -5,15 +5,44 @@ description: Answer a building question, or write a plan, drawing, cut layout or
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
-
 # answerOrWrite (`crafti_answer_or_write`)
+
+Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request, and for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement.
+
+## Rules of this tool
+
+- "Do you have …?" about a part, board or stock size is a catalog lookup: call `crafti_custom_request` at once, without a question; it adds nothing.
+- Part counts or quantities in a saved design, even for shopping: go directly to `crafti_get_parts_list_dimensions`, never to a calculation.
+- Unclear whether the person means doing it in the Crafti app or building the real thing: ask that first; either answer goes to the how-do-i tool, which covers the real build too.
 
 ## answer_or_write.choose_inputs
 
-- In a plan of several steps, `requestText` is this step's task only; a direct or single-step run keeps the person's verbatim request. `note` is the plan entry's note, verbatim.
-- An `artifactId` alone never authorizes a revision; the next phase tells new, update and reference apart.
-- A question about the app or a request another tool covers: the routing table in crafti-planner.
+Overview: Supply the scoped question or writing request and actual artifact metadata.
+
+**Inputs** (`answer` fields):
+
+- `artifactId`: Optional existing artifact explicitly referenced by the person, for a source read or update. This id alone never authorizes revision; the classifier distinguishes new/update/reference.
+- `noMatchingFlow`: Leave false; this is not the unmatched-work catch-all.
+- `note`: Optional planner steer. Pass the plan entry's note verbatim when the run comes from a planner sequence; omit it for a direct question.
+- `requestText` (required): The actionable task for this step. In multi-step plans the finalizer supplies this step's note only; direct/single-step runs keep the user's verbatim request.
+- `routingReason`: Optional short reason this knowledge/document/static 2D request belongs on the answer/writer side.
+
+**Good examples**
+
+- What air handler and vents does a five-ton HVAC system need?
+- Write a preliminary engineering study for this system.
+- Draw a printable cutting guide for these plywood parts.
+- Update the saved guide to use millimetres.
+- Where is the cut plan you made? / Download the saved build guide.
+
+**Bad examples**
+
+- How much would this design cost to build? → getPartsListDimensions
+- Make the legs red → the dedicated color flow.
+- How do I rotate a part? → customRequest (or a dedicated edit flow).
+- draw arrows showing how the legs attach → customRequest (missing-method decline).
+- label each part with its length; show the dimensions on the design → customRequest text labels.
+- → customRequest: make my design configurable; make the table length adjustable from 4 to 8 ft; How do I snap two compatible parts together?; Can I export my design to SketchUp?; How do I share my design with a friend?
 
 ## answer_or_write.classify
 

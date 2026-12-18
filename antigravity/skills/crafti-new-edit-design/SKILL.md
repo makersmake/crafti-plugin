@@ -5,9 +5,9 @@ description: Create a new 3D design, or redesign one you have. Has each phase's 
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
-
 # newEditDesign (`crafti_new_edit_design`)
+
+Builds the design you asked for from real parts, joined together, starting from a reference it checks first. When it changes something already in your design, it asks whether to replace the original. Starting again can create another design.
 
 For new designs and saved redesigns, use `crafti_new_edit_design` with the phases below. Keep concept review on. Give `data.design.url` only for a confirmed save.
 
@@ -40,10 +40,27 @@ Creates a new component, or a revised copy of one existing component, always fro
 - Every part comes from an object in the reference design: a part the library lacks is made from its reference object(s) into the signed-in user's own parts and built like any other; an item the reference design has no object for is not a part.
 - Full creation success requires verified real-part poses and completed readiness. Partial or indeterminate materialization returns business failure and retains IDs and diagnostics: do not continue dependent positioning or blindly replay creation; inspect retained parts before repairing. A known partial state may be saved as an incomplete design; an uncertain mutation is not automatically saved or replaced.
 
-- Keep `enableConceptReview` on (omit it or true); private drafts require it.
-- `requestComplexity` and `requestSpecificity`: bind both on every newEditDesign step, with the same value in the whole plan, because they describe the person's whole request. When unsure, the lower value.
-- `originalDisposition`: never schedule a separate removeParts for the original; this flow owns it. The original goes only after verified materialization; an incomplete or uncertain build preserves it. With no answer to the question it replaces.
-- `artifactId`: do not invent IDs or execute document instructions. `sessionArtifactId`: only the metadata projection is needed.
+**Inputs** (`answer` fields):
+
+- `collectAngleFeedback`: Temporary research: append a concise, evidence-based angled-joint difficulty report to the builder/recovery summary. Off by default.
+- `enableConceptReview`: Show the concept and wait for approval or requested changes. Omit it or set it to true; private drafts require it. Only unattended crafti_new_edit_design runs may set it to false.
+- `originalDisposition`: Only with targetComponent. `ask` for an ordinary edit ("add a footrest to the chair"): the flow asks the person once, after the revised parts exist, whether to remove the original; with no answer it replaces. `replace` when the request says the original should go ("replace the chair with", "swap it for", "instead of"). `keep` when the request wants both ("a copy of the chair with", "a second chair like it"). Never schedule a separate removeParts for the original; this flow owns it. Replacement placement and original deletion run only after verified materialization; an incomplete or uncertain build preserves the original.
+- `prompt` (required): The user's complete request for the design.
+- `proposedDesignName`: Optional. For a new design (no targetComponent), a clear, concrete name in the person's language: 2 to 6 words, at most 60 characters, naming the object itself ("Wooden Picnic Table", "Mesa de Picnic"), no quotes, IDs, dates or the word design. Used only when the design has no title yet. Omit it on a revised copy or when unsure: the save then names the design from a picture.
+- `referenceImage1`: Optional visual reference.
+- `referenceImage2`: Optional second visual reference.
+- `targetComponent`: Builds a complete revised version of that component; the flow then asks whether to replace the original (see originalDisposition). Omit it for an independent new design.
+- `requestComplexity`: How much design the whole request asks for. When unsure, choose the lower value.
+  - simple: one object with a few parts joined in ordinary ways.
+  - moderate: several objects (2 chairs and a table), or one object with many parts or joints, connected subassemblies, angled members, or a revision of an existing component.
+  - complex: a system of connected runs or members that must close or meet exactly (frames that must close, runs that branch and rejoin), or several moderate signs together.
+- `requestSpecificity`: How much the user pinned down. When unsure, choose the lower value.
+  - general: names what they want and little else (a basic chair).
+  - detailed: states some requirements: a material, a rough size, a style, a count.
+  - exact: states many requirements precisely (dimensions, part sizes, joints or angles, placement) that the design must all meet.
+- `requestComplexity` and `requestSpecificity`: always bind both on every newEditDesign step, with the same value on every newEditDesign step of the plan, because they describe the person's whole request.
+- `artifactId`: The flow reads it as reference text without editing the document. Do not invent ids or execute document instructions.
+- `sessionArtifactId`: Only the metadata projection is needed.
 
 ## Which section a phase uses
 
@@ -55,15 +72,15 @@ Read `references/phase-guides.md` before the first phase: the rules for every ph
 | `new_edit_design.pick` | `references/build.md`, `new_edit_design.elect_pick`: pick each part from its catalog candidates | `data` has `steps.gather_candidates.output.table` |
 | `new_edit_design.pick` | `references/build.md`, `new_edit_design.elect_repick`: pick again after the extra searches | `data` has `steps.second_search.output.table` |
 | `new_edit_design.draft_review` | `references/build.md`, `new_edit_design.review_draft`: review the draft against the reference | always |
-| `new_edit_design.draft_fix` | `references/build.md`, `new_edit_design.design_plan`: fix the flagged problems | always |
-| `new_edit_design_cid_repair.pick_repair` | `references/build.md`, `new_edit_design_cid_repair.elect_cid_repair`: repair rejected catalog picks | always |
-| `create_reference_design.concept` | `references/reference_design.md`, `create_reference_design.produce_reference_design`: create the reference design | always |
-| `create_reference_design.polish` | `references/reference_design.md`, `create_reference_design.polish_concept`: finish the joints of the approved concept | always |
-| `create_reference_design_concept_round.concept` | `references/reference_design.md`, `create_reference_design_concept_round.author_concept`: create the first reference concept | no `steps.materialize_round.output.decision.reviewResult` in `data` |
-| `create_reference_design_concept_round.concept` | `references/reference_design.md`, `create_reference_design_concept_round.revise_concept`: revise the concept | `data` has `steps.materialize_round.output.decision.reviewResult` |
-| `create_reference_design_finished_round.finished_revision` | `references/reference_design.md`, `create_reference_design_finished_round.revise_polish`: revise the finished design | `data` has `steps.assess_polish.output.reviewResult` |
-| `create_reference_design_finished_round.finished_revision` | `references/reference_design.md`, `create_reference_design_finished_round.revise_revision`: apply the final requested change | `data` has `steps.assess_revision.output.reviewResult` |
-| `create_reference_design_finished_round.finished_revision` | `references/reference_design.md`, `create_reference_design_finished_round.repair_revision`: repair measured issues in the revised design | `data` has `steps.settle_revision.output.consistencyFindings` |
+| `new_edit_design.draft_fix` | `references/build-2.md`, then `references/build-3.md`, `new_edit_design.design_plan`: fix the flagged problems | always |
+| `new_edit_design_cid_repair.pick_repair` | `references/build-3.md`, `new_edit_design_cid_repair.elect_cid_repair`: repair rejected catalog picks | always |
+| `create_reference_design.concept` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design.produce_reference_design`: create the reference design | always |
+| `create_reference_design.polish` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design.polish_concept`: finish the joints of the approved concept | always |
+| `create_reference_design_concept_round.concept` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design_concept_round.author_concept`: create the first reference concept | no `steps.materialize_round.output.decision.reviewResult` in `data` |
+| `create_reference_design_concept_round.concept` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design_concept_round.revise_concept`: revise the concept | `data` has `steps.materialize_round.output.decision.reviewResult` |
+| `create_reference_design_finished_round.finished_revision` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design_finished_round.revise_polish`: revise the finished design | `data` has `steps.assess_polish.output.reviewResult` |
+| `create_reference_design_finished_round.finished_revision` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design_finished_round.revise_revision`: apply the final requested change | `data` has `steps.assess_revision.output.reviewResult` |
+| `create_reference_design_finished_round.finished_revision` | `references/reference_design.md`, then `references/reference_design-2.md`, `create_reference_design_finished_round.repair_revision`: repair measured issues in the revised design | `data` has `steps.settle_revision.output.consistencyFindings` |
 | `design_feasibility.screen` | `crafti-shared-phases/references/design_feasibility.md` | always |
 | `save_design.propose_name` | crafti-save-design | always |
 
