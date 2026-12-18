@@ -1,8 +1,8 @@
 {
   "name": "crafti-3d-design",
   "displayName": "Crafti 3D Design",
-  "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
-  "version": "1.0.13",
+  "description": "Design your plumbing, electrical, woodworking or any construction project using real parts.",
+  "version": "1.0.14",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Design a simple step stool made from 2x4s.",
@@ -17,10 +17,17 @@
   "repository": "https://github.com/makersmake/crafti-plugin",
   "license": "MIT",
   "keywords": [
-    "crafti",
-    "3d design",
+    "3D design",
+    "DIY",
     "woodworking",
-    "diy",
-    "parts list"
+    "plumbing",
+    "electrical",
+    "furniture",
+    "construction",
+    "parts list",
+    "cut list",
+    "CAD",
+    "maker",
+    "home improvement"
   ]
 }

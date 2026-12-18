@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.14 (2026-12-18)
+
+New description and search keywords in the plugin listings.
+
+Nothing changes in how Crafti works. If you have 1.0.13, you don't need to update.
+
 ## 1.0.13 (2026-12-18)
 
 The plugin has a new name in every app: **Crafti 3D Design**.
