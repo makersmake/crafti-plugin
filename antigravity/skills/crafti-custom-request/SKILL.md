@@ -13,6 +13,8 @@ When no dedicated flow applies, handle owner scene actions, saved controls and c
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_custom_request` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -77,18 +79,12 @@ Overview: Use customRequest for persistent labels, annotations or drawings on or
 - Can I export my design to SketchUp?
 - How do I share my design with a friend?
 
-**Answer shape**:
+## Phases whose task comes with the result
 
-```json
-{"type":"object","additionalProperties":false,"required":["requestText"],"properties":{"requestText":{"type":"string","minLength":1,"maxLength":10000,"description":""},"language":{"description":""},"summary":{"description":""},"tags":{"type":"array","items":{"type":"string"},"maxItems":3,"description":""},"artifactId":{"type":["string","null"],"description":""},"context":{"type":"object","description":""}}}
-```
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `custom_request_action.write`, `custom_request_action.repair`, `custom_request_action.confirm`: read `references/custom_request_action.md`.
-- `custom_request.understand`, `custom_request.feasibility`, `custom_request.confirm_app`, `custom_request.reply`: read `references/custom_request.md`.
+- `custom_request_action.write`, `custom_request_action.repair`, `custom_request_action.confirm`
+- `custom_request.understand`, `custom_request.feasibility`, `custom_request.confirm_app`, `custom_request.reply`
 
 ## generate_parts_list.choose_output
 

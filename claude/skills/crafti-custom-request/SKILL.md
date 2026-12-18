@@ -3,9 +3,7 @@ name: crafti-custom-request
 description: Make a change no other Crafti tool covers, or look up a part in the catalog. Has each phase's task, criteria and answer format for the crafti_custom_request tool. Use whenever a crafti_custom_request result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # customRequest (`crafti_custom_request`)
 
@@ -14,6 +12,8 @@ When no dedicated flow applies, handle owner scene actions, saved controls and c
 ## Run
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_custom_request` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -79,18 +79,12 @@ Overview: Use customRequest for persistent labels, annotations or drawings on or
 - Can I export my design to SketchUp?
 - How do I share my design with a friend?
 
-**Answer shape**:
+## Phases whose task comes with the result
 
-```json
-{"type":"object","additionalProperties":false,"required":["requestText"],"properties":{"requestText":{"type":"string","minLength":1,"maxLength":10000,"description":""},"language":{"description":""},"summary":{"description":""},"tags":{"type":"array","items":{"type":"string"},"maxItems":3,"description":""},"artifactId":{"type":["string","null"],"description":""},"context":{"type":"object","description":""}}}
-```
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `custom_request_action.write`, `custom_request_action.repair`, `custom_request_action.confirm`: read `references/custom_request_action.md`.
-- `custom_request.understand`, `custom_request.feasibility`, `custom_request.confirm_app`, `custom_request.reply`: read `references/custom_request.md`.
+- `custom_request_action.write`, `custom_request_action.repair`, `custom_request_action.confirm`
+- `custom_request.understand`, `custom_request.feasibility`, `custom_request.confirm_app`, `custom_request.reply`
 
 ## generate_parts_list.choose_output
 

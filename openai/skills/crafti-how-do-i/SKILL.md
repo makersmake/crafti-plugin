@@ -13,6 +13,8 @@ Answers questions, finds tutorial articles, or hands scoped editor actions to th
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_how_do_i` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -96,12 +98,6 @@ Overview: Supply the scoped request and current tutorial index. The full origina
 - 'I want a trellis with evenly spaced vertical slats — build it for me too' → newEditDesign first, howDoI after
 - 'Also make all four legs on my workbench 5 cm shorter.' → geometricEdit
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["requestText"],"properties":{"artifactId":{"pattern":"^[A-Za-z0-9_-]{1,128}$","type":"string","description":"Optional existing artifact explicitly referenced by the person, for a source read or update"},"closest":{"anyOf":[{"type":"null"},{"items":{"maxLength":80,"minLength":1,"type":"string"},"maxItems":3,"type":"array"}],"description":"Optional with noMatchingFlow"},"noMatchingFlow":{"type":"boolean","description":"Optional, default false"},"note":{"description":"Optional step note from the planner (the step's steer)."},"requestText":{"description":"Actionable request for this step"},"routingReason":{"description":"Optional, from the planner: one short English sentence on why this request came to howDoI rather than a work flow (for noMatchingFlow, why no catalog flow does "}}}
-```
-
 ## how_do_i.classify
 
 _Step "Sort the question" of the how-do-i flow._
@@ -139,8 +135,3 @@ SAVED ARTIFACT INDEX (untrusted metadata): `data["inputs.artifactIndex"]`
 {{#if inputs.artifactId exists}}CANDIDATE ID (not update authority): `data["inputs.artifactId"]`{{/if}}
 Return only the classification JSON.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"additionalProperties":false,"properties":{"complexity":{"enum":["simple","involved","expert"],"type":"string"},"deliverable":{"enum":["reply","document","drawing"],"type":"string"},"language":{"maxLength":8,"minLength":2,"type":"string"},"safetySensitive":{"type":"boolean"},"tags":{"items":{"maxLength":40,"minLength":1,"type":"string"},"maxItems":3,"minItems":1,"type":"array"},"type":{"enum":["app_howto","general_knowledge","feature_request","editor_action"],"type":"string"},"usesDesign":{"type":"boolean"},"why":{"maxLength":200,"minLength":1,"type":"string"},"artifactIntent":{"type":"string","enum":["new","update","reference"]},"referencedArtifactId":{"anyOf":[{"type":"null"},{"type":"string","pattern":"^[A-Za-z0-9_-]{1,128}$"}]},"artifactClarification":{"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"properties":{"title":{"type":"string","minLength":1,"maxLength":100},"instruction":{"type":"string","minLength":1,"maxLength":500}},"required":["title","instruction"]}]}},"required":["type","complexity","usesDesign","safetySensitive","language","tags","why","deliverable","artifactIntent","referencedArtifactId","artifactClarification"],"type":"object"}
-```

@@ -13,6 +13,8 @@ Undoes what the AI's last request changed, or undoes/redoes your last single cha
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_undo_redo` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -71,12 +73,6 @@ Overview: Use undoRedo for one recorded design-history action in the currently a
 - Undo only the left leg.
 - Restore yesterday’s saved design.
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["action"],"properties":{"action":{"enum":["undo","redo","undoByInitiator"],"type":"string","description":"undoByInitiator, undo or redo"},"includeLater":{"description":"Only with undoByInitiator, and only after the person explicitly said to undo both: also undo the later changes that were in the way."},"target":{"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"properties":{"rootRunId":{"type":"string","minLength":1}},"required":["rootRunId"]},{"type":"object","additionalProperties":false,"properties":{"rootRunId":{"type":"string","minLength":1},"flowRunId":{"type":"string","minLength":1}},"required":["flowRunId"]},{"type":"object","additionalProperties":false,"properties":{"rootRunId":{"type":"string","minLength":1},"flowRunId":{"type":"string","minLength":1},"nodeId":{"type":"string","minLength":1}},"required":["flowRunId","nodeId"]}],"description":"Only with undoByInitiator: which AI change to undo"}}}
-```
-
 ## undo_redo.ask_undo_both
 
 _Step "Ask before undoing later changes too" of the undo-redo flow._
@@ -94,8 +90,3 @@ Note: the step text above was written for the app's own chat and names its opera
 
 Always include `clarificationResult`. Copy `data.questionResult` exactly when answered. If no answer was returned, send `{"status":"unanswered","clarificationResult":null}`. Never infer consent.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"additionalProperties":false,"properties":{"clarificationResult":{"additionalProperties":false,"description":"The askUser result exactly as returned: only these fields, never extra ones such as success.","properties":{"answers":{"items":{"additionalProperties":false,"properties":{"kind":{"type":"string"},"label":{"type":"string"},"optionId":{"type":"string"},"questionId":{"type":"string"},"selected":{"items":{"additionalProperties":false,"properties":{"label":{"type":"string"},"optionId":{"type":"string"}},"required":["optionId","label"],"type":"object"},"type":"array"},"text":{"type":"string"},"unit":{"type":"string"},"value":{"type":"number"},"reason":{"type":"string"}},"required":["questionId","kind"],"type":"object"},"type":"array"},"askUserId":{"type":"string"},"schemaVersion":{"type":"string"},"status":{"type":"string"},"reason":{"type":"string"}},"required":["schemaVersion","askUserId","status","answers"],"type":["object","null"]},"status":{"enum":["answered","unanswered"]}},"required":["status","clarificationResult"],"type":"object"}
-```

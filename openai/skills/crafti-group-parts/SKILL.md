@@ -13,6 +13,8 @@ Puts the parts you pick into a named group in your parts list. Edits save to the
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_group_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -67,10 +69,4 @@ Overview: Choose exactly one selector: targetComponent applies to every current 
 - Clone the selected parts: use duplicateParts.
 - Make parts blue: use colorParts.
 - Merge geometry, connect parts, rename or delete an existing group.
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["groupName"],"properties":{"groupColor":{"pattern":"^#[0-9a-fA-F]{6}$","type":["string","null"],"description":"Optional #RRGGBB group indicator color"},"groupName":{"maxLength":80,"minLength":1,"pattern":"^(?!.*[\\u0000-\\u001f\\u007f])(?=.*\\S).+$","type":"string","description":"New group name, 1–80 printable characters"},"partIds":{"items":{"maxLength":512,"minLength":1,"pattern":"^(?!__temp_)[^/\\s]+$","type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"1–200 distinct full committed scene IDs to change"},"targetComponent":{"maxLength":512,"type":"string","description":"One member/anchor scene ID or unique suffix of at least four characters identifying the component"}}}
-```
 

@@ -5,8 +5,6 @@ Every result is JSON with `runId`, `phase`,
 
 ## Data forms
 
-- A value `{"inSkill":"<file>#<key>","sha256":"…"}` is fixed reference data: read that key in that file of this Skill.
-- A list entry `{"inSkill":"<file>","sha256":"…","rows":N}` stands for the N rows of that file, at that place in the list; `{"rows":[…]}` are rows sent as they are.
 - `{"columns":[…],"rows":[[…],…]}` is a list of records with the same fields: each row one record, values in column order; a dotted column is a nested field.
 - A result with `page` and `pages` is one page of the phase's data: fetch every page (same call with `page`) before you answer; a value `{"part":j,"of":m,"value":…}` continues on the next pages and the parts join in order (text end to end, rows and items in order, objects key by key); parts with `json` instead of `value` are pieces of one JSON text.
 
@@ -26,25 +24,25 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: new-edit-design/classify_joint_overlay
 - kind: check
-- guide: `references/guides/new-edit-design/joint-review.md`
+- guide: in the result
 
 ### pick
 
 - steps: new-edit-design/elect_pick, new-edit-design/elect_repick
 - kind: reasoning
-- guide: `references/guides/new-edit-design/elect-pick.md`, `references/guides/new-edit-design/elect-repick.md`
+- guide: in the result
 
 ### draft_review
 
 - steps: new-edit-design/review_draft
 - kind: check
-- guide: `references/guides/new-edit-design/review-draft.md`
+- guide: in the result
 
 ### draft_fix
 
 - steps: new-edit-design/design_plan
 - kind: check
-- guide: `references/guides/new-edit-design/design-plan.md`
+- guide: in the result
 
 ### replace
 
@@ -55,13 +53,13 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: create-reference-design/produce_reference_design, create-reference-design-concept-round/author_concept, create-reference-design-concept-round/revise_concept
 - kind: check
-- guide: `references/guides/create-reference-design/produce_reference_design.md`, `references/guides/create-reference-design-concept-round/author_concept.md`, `references/guides/create-reference-design-concept-round/revise_concept.md`
+- guide: in the result
 
 ### polish
 
 - steps: create-reference-design/polish_concept
 - kind: check
-- guide: `references/guides/create-reference-design/polish_concept.md`
+- guide: in the result
 
 ### concept_review
 
@@ -82,7 +80,7 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: create-reference-design-finished-round/revise_polish, create-reference-design-finished-round/revise_revision, create-reference-design-finished-round/repair_revision
 - kind: check
-- guide: `references/guides/create-reference-design-finished-round/revise_polish.md`, `references/guides/create-reference-design-finished-round/revise_revision.md`, `references/guides/create-reference-design-finished-round/repair_revision.md`
+- guide: in the result
 
 ### revision_review
 
@@ -101,8 +99,4 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: new-edit-design-cid-repair/elect_cid_repair
 - kind: reasoning
-- guide: `references/guides/new-edit-design-cid-repair/elect-cid-repair.md`
-
-## Fixed reference data
-
-- `data["steps.gather_candidates.output.catalogPrompt"]`: `references/static/` (4 fixed keys, 16 row files of relevantCategoryInventory).
+- guide: in the result

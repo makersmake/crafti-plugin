@@ -13,6 +13,8 @@ Turns the parts you name to face the way you asked. It then checks the result fr
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_rotate_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -82,15 +84,9 @@ Overview: Supply rotation intent and the parts to turn (described in words, with
 - Claiming a figure is seated after orientation verification alone.
 - Leaving parts out, or folding the turn into the creation step's intent, for a part an earlier step makes: describe it in parts instead.
 
-**Answer shape**:
+## Phases whose task comes with the result
 
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["intent","parts","referenceParts"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Worker clarification is supported"},"intent":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string","description":"Self-contained final orientation goal, exact requested relative angles and keep constraints"},"parts":{"anyOf":[{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object"},{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true},{"type":"null"}],"description":"{description, partIds?}: what turns, in words (\"the tee\", \"both stools\", \"the chair's seat\")"},"preview":{"type":"boolean","description":"Plans and previews; no mutation or verified-intent claim."},"referenceParts":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"Fixed reference IDs for an orientation relationship"},"rigidGroup":{"type":"boolean","description":"Optional"}}}
-```
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `rotate_parts_verify.review`: read `references/rotate_parts_verify.md`.
+- `rotate_parts_verify.review`
 

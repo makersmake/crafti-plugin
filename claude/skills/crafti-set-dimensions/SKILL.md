@@ -3,9 +3,7 @@ name: crafti-set-dimensions
 description: Set exact sizes for parts, such as a board's length or width. Has each phase's task, criteria and answer format for the crafti_set_dimensions tool. Use whenever a crafti_set_dimensions result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # setDimensions (`crafti_set_dimensions`)
 
@@ -14,6 +12,8 @@ Sets exact sizes for the parts you name, like a board's length or width. It can 
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_set_dimensions` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -82,12 +82,6 @@ Overview: Sets the width, height or depth of specific existing parts, in metres,
 - The same part listed twice → give each part once with all its sizes
 - 'Make the table legs 5 cm shorter and keep the frame joined' → geometricEdit (the design follows)
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"parts":{"anyOf":[{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["partId","dimensions"],"properties":{"partId":{"type":"string","minLength":1,"maxLength":256},"dimensions":{"type":"object","additionalProperties":false,"minProperties":1,"properties":{"width":{"anyOf":[{"type":"number","exclusiveMinimum":0},{"type":"object","additionalProperties":false,"required":["add"],"properties":{"add":{"type":"number"}}}]},"height":{"anyOf":[{"type":"number","exclusiveMinimum":0},{"type":"object","additionalProperties":false,"required":["add"],"properties":{"add":{"type":"number"}}}]},"depth":{"anyOf":[{"type":"number","exclusiveMinimum":0},{"type":"object","additionalProperties":false,"required":["add"],"properties":{"add":{"type":"number"}}}]}}}}}},{"type":"object","additionalProperties":false,"required":["description"],"properties":{"description":{"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},"partIds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":256}}}},{"type":"null"}],"description":"1-1000 existing parts, each once: {partId, dimensions: {width?, height?, depth?}} with at least one size"},"clarification":{"type":["object","null"],"additionalProperties":false,"required":["requestText","scope","unresolvedFields"],"properties":{"requestText":{"type":"string","minLength":1,"maxLength":4000},"scope":{"type":"object","additionalProperties":false,"required":["affectedPartIds","referencePartIds"],"properties":{"affectedPartIds":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1}},"referencePartIds":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1}}}},"unresolvedFields":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["parts"]}}},"description":"Worker clarification is supported"},"intent":{"type":"string","maxLength":4000,"description":"Optional, with a parts description: the size goal in the person's words when a size comes from another object or the parts are described ('make the water fill t"},"reference":{"anyOf":[{"type":"object","additionalProperties":false,"required":["description"],"properties":{"description":{"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},"partIds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":256}}}},{"type":"null"}],"description":"Optional, with intent: {description, partIds?}: the object the sizes come from (the whole object, contents included); partIds only from part evidence, or partsF"}}}
-```
-
 ## set_dimensions_plan.plan
 
 _Step "Read which sizes the request takes" of the set-dimensions-plan flow._
@@ -115,8 +109,3 @@ Note: the step text above was written for the app's own chat and names its opera
 
 `clarificationResult` is the person's answer copied exactly; Crafti fills it itself when you asked nothing in this step, and accepts the answer without it then.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"type":"object","additionalProperties":false,"required":["relation","axes","shares","stated","crossSection","reason","clarificationResult","automaticChoice"],"properties":{"relation":{"type":"string","enum":["inside","outside","stated","unresolved"]},"axes":{"type":"array","items":{"type":"string","enum":["x","y","z"]}},"shares":{"type":["object","null"],"additionalProperties":false,"properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}}},"stated":{"type":["object","null"],"additionalProperties":false,"properties":{"width":{"anyOf":[{"type":"number"},{"type":"object","additionalProperties":false,"required":["add"],"properties":{"add":{"type":"number"}}}]},"height":{"anyOf":[{"type":"number"},{"type":"object","additionalProperties":false,"required":["add"],"properties":{"add":{"type":"number"}}}]},"depth":{"anyOf":[{"type":"number"},{"type":"object","additionalProperties":false,"required":["add"],"properties":{"add":{"type":"number"}}}]}}},"crossSection":{"type":"boolean"},"reason":{"type":"string"},"clarificationResult":{"type":["object","null"],"properties":{"schemaVersion":{"const":"flow.ask-user-result.v1"},"askUserId":{"type":"string"},"status":{"enum":["answered","unavailable"],"type":"string"},"answers":{"type":"array","items":{"additionalProperties":false,"properties":{"kind":{"type":"string"},"label":{"type":"string"},"optionId":{"type":"string"},"questionId":{"type":"string"},"selected":{"items":{"additionalProperties":false,"properties":{"label":{"type":"string"},"optionId":{"type":"string"}},"required":["optionId","label"],"type":"object"},"type":"array"},"text":{"type":"string"},"unit":{"type":"string"},"value":{"type":"number"},"reason":{"type":"string"}},"required":["questionId","kind"],"type":"object"}},"reason":{"type":"string"}},"required":["schemaVersion","askUserId","status","answers"],"additionalProperties":false},"automaticChoice":{"type":["string","null"]}}}
-```

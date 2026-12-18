@@ -1,5 +1,0 @@
-# create_reference_design_finished_round.review_revision answer
-
-```json
-{"additionalProperties":false,"properties":{"reviewResult":{"additionalProperties":false,"properties":{"answers":{"items":{"additionalProperties":false,"properties":{"kind":{"enum":["option","custom","number","unavailable"],"type":"string"},"label":{"type":"string"},"optionId":{"type":"string"},"questionId":{"type":"string"},"text":{"type":"string"},"unit":{"type":"string"},"value":{"type":"number"},"reason":{"type":"string"}},"required":["questionId","kind"],"type":"object"},"maxItems":3,"minItems":1,"type":"array"},"askUserId":{"type":"string"},"schemaVersion":{"enum":["flow.ask-user-result.v1"],"type":"string"},"status":{"enum":["answered","unavailable"],"type":"string"},"reason":{"type":"string"}},"required":["schemaVersion","askUserId","status","answers"],"type":["object","null"]},"interpretation":{"type":["object","null"],"additionalProperties":false,"properties":{"intent":{"enum":["approve","revision"],"type":"string"}},"required":["intent"]}},"required":["reviewResult"],"type":"object"}
-```

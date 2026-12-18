@@ -13,6 +13,8 @@ Resizes one or more dimensions of one connected component while keeping its part
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_geometric_edit` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -75,17 +77,11 @@ Overview: Resize one connected component by lengthening or shortening parts whil
 - binding edits, part ids or computed deltas -> bind only intent and targetComponent; the flow picks the part and value
 - splitting the overall dimensions of the same component across several steps
 
-**Answer shape**:
+## Phases whose task comes with the result
 
-```json
-{"type":"object","additionalProperties":false,"required":["intent","targetComponent"],"properties":{"intent":{"maxLength":4000,"minLength":1,"type":"string","description":"The person’s complete, self-contained request for the size change of this component, including every requested overall dimension, amount, unit and bound"},"targetComponent":{"maxLength":256,"minLength":1,"type":"string","description":"The component to change, as one part id: bind the anchorPartId part evidence lists for it (any part id inside it, or a unique id suffix of at least 4 characters"}}}
-```
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `geometric_edit_review.review`: read `references/geometric_edit_review.md`.
+- `geometric_edit_review.review`
 
 ## geometric_edit_dimension.ask
 

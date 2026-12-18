@@ -3,9 +3,7 @@ name: crafti-move-parts
 description: Move parts by a distance in a direction. Has each phase's task, criteria and answer format for the crafti_move_parts tool. Use whenever a crafti_move_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # moveParts (`crafti_move_parts`)
 
@@ -14,6 +12,8 @@ Moves the parts you name by the distance and direction you give, from where they
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_move_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -76,10 +76,4 @@ Overview: Moves existing parts by a distance in a direction from where they are 
 - "Put the plant 30 cm to the right of the bench" → positionParts (relative to the bench)
 - Converting the distance to metres or adding several moves into one → bind the person's own number and unit, one move per direction
 - Binding only one part of an object when the person means the whole object → list every part of it, or describe it and leave partIds out
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["moves","parts"],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["partIds"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Optional scene-linked clarification {requestText, scope:{affectedPartIds (candidate parts to move), referencePartIds: []}, unresolvedFields: [partIds]}"},"moves":{"items":{"additionalProperties":false,"properties":{"direction":{"enum":["right","left","up","down","front","back"]},"distance":{"exclusiveMinimum":0,"type":"number"},"unit":{"enum":["m","cm","mm","in","ft"]}},"required":["direction","distance","unit"],"type":"object"},"maxItems":6,"minItems":1,"type":"array","description":"Required 1 to 6 {direction, distance, unit}: the person's own number and unit (m, cm, mm, in, ft) and a fixed world direction (right, left, up, down, front, bac"},"parts":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object","description":"Required {description, partIds?}: what moves, in words (\"the plate\", \"both stools\", \"the chair's seat\")"}}}
-```
 

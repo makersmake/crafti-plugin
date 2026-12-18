@@ -11,7 +11,7 @@ Run Crafti design actions, previews and calculations directly through the Crafti
 
 # Crafti shared phases
 
-Every Crafti flow tool result is JSON with `runId`, `phase`, `phaseId`, `data` and `missing`. Continue the run by calling the SAME tool with `runId`, `phase`, `phaseId` and `answer` (the phase's shape, declared in the tool's input schema). Find the phase id below or in that flow's own Skill; do the task of that section with the result's `data`.
+Every Crafti flow tool result is JSON with `runId`, `phase`, `phaseId`, `data` and `missing`. Continue the run by calling the SAME tool with `runId`, `phase`, `phaseId` and `answer` (the phase's shape, in the result's `data.answerFormat.schema`). Find the phase id below or in that flow's own Skill and do the task of that section with the result's `data`. The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## New designs
 
@@ -27,7 +27,7 @@ Crafti is asking the person something. Relay THIS question to the person: `data.
 {"type":"object","additionalProperties":false,"required":["questions"],"properties":{"questions":{"type":"array","minItems":1,"maxItems":1,"items":{"type":"object","required":["id","question"],"properties":{"id":{"type":"string"},"question":{"type":"string"},"options":{"type":"array","items":{"type":"object","required":["id","label"],"properties":{"id":{"type":"string"},"label":{"type":"string"},"description":{"type":"string"},"sceneTargetIds":{"type":"array","items":{"type":"string"}},"image":{"type":"object"}}}},"sceneTargets":{"type":"array","items":{"type":"object","required":["id","partIds","color"],"properties":{"id":{"type":"string"},"partIds":{"type":"array","items":{"type":"string"}},"color":{"type":"string"},"number":{"type":"integer"},"connectors":{"type":"array"}}}},"checklist":{"type":"object","properties":{"checked":{"type":"array","items":{"type":"string"}},"minChecked":{"type":"integer"},"maxChecked":{"type":"integer"}}}}}}}}
 ```
 
-**Data forms.** In `data`, a long list of records may come as a table `{"columns":[…],"rows":[[…],…]}`: each row is one record with its values in column order, and a dotted column name is a nested field (`geometry.dimensions.depth`). A value `{"inSkill":"<skill>/references/<file>.md","sha256":"…"}` is fixed reference data (a catalog, a toolbox, a guide): read that reference file of that Skill when the phase needs it; when it also carries `added` and `removed` (lists of lines), the live value is that file's text with the `removed` lines taken out and the `added` lines put in. Fields a phase does not use may be left out; the Skill section of the phase says which.
+**Data forms.** In `data`, a long list of records may come as a table `{"columns":[…],"rows":[[…],…]}`: each row is one record with its values in column order, and a dotted column name is a nested field (`geometry.dimensions.depth`). Fields a phase does not use may be left out; the Skill section of the phase says which.
 
 **Pages.** A result with `page` and `pages` is one page of the phase's data: call again with the same `runId`, `phase` and `phaseId` and `page` 2, 3, … and read every page before you answer. Count the page already returned. Fetch only missing pages for this result, starting fresh for a new build. A value `{"part":j,"of":m,"value":…}` continues on the next pages: join its parts in order (text end to end, rows and items in order, objects key by key). Parts with `json` instead of `value` are pieces of one JSON text.
 
@@ -49,22 +49,22 @@ The run ended. Tell the person in plain words what THIS result reports (`data.st
 
 For part counts, a parts list, cut list or sizes of every part, read every page before replying. For more pages repeat the same tool with the same `runId`, `phase` "done" and `page` 2 through `pages`, without an answer. Show every `data.partsList.rows` entry in order with quantity (`count`), name and size (use `displayCut` for cuts). Keep stock names and marks. Give the full list link once using `data.partsList.url` and offer PDF download there using the file icon (`data.partsList.pdf`). If truncated, say the remaining rows are at that link. If unavailable, say so. Never invent missing sizes or claim a download. Say "Here are the parts" when supplied. Never claim a list, sidebar or button opened for the person. Use this run alone, without a separate preview call.
 
-## Phases in reference files
+## Phases whose task comes with the result
 
-Read the file of a phase when a result names it.
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-- `write_design_artifact.edit_scope_model`, `write_design_artifact.write_simple`, `write_design_artifact.write_involved`, `write_design_artifact.write_expert`, `write_design_artifact.fix`, `write_design_artifact.visual_review`, `write_design_artifact.visual_revision`, `write_design_artifact.visual_rereview`: read `references/write_design_artifact.md`.
-- `position_parts_verify.read_request`, `position_parts_verify.plan_review`, `position_parts_verify.review`: read `references/position_parts_verify.md`.
-- `answer_general_question.answer_simple`, `answer_general_question.answer_involved`, `answer_general_question.answer_expert`: read `references/answer_general_question.md`.
-- `how_do_i_articles.match`: read `references/how_do_i_articles.md`.
-- `design_feasibility.screen`: read `references/design_feasibility.md`.
-- `select_texture.choose_texture`: read `references/select_texture.md`.
-- `resolve_part.resolve`, `resolve_part.ask_target`: read `references/resolve_part.md`.
-- `visual_target.decide`: read `references/visual_target.md`.
+- `write_design_artifact.edit_scope_model`, `write_design_artifact.write_simple`, `write_design_artifact.write_involved`, `write_design_artifact.write_expert`, `write_design_artifact.fix`, `write_design_artifact.visual_review`, `write_design_artifact.visual_revision`, `write_design_artifact.visual_rereview`
+- `position_parts_verify.read_request`, `position_parts_verify.plan_review`, `position_parts_verify.review`
+- `answer_general_question.answer_simple`, `answer_general_question.answer_involved`, `answer_general_question.answer_expert`
+- `how_do_i_articles.match`
+- `design_feasibility.screen`
+- `select_texture.choose_texture`
+- `resolve_part.resolve`, `resolve_part.ask_target`
+- `visual_target.decide`
 
 ## When a flow can't make the change
 
-`data.failure.flowAdvice` in a `done` result reports, as facts, that the flow could not make this change (`why`, the flow's own words) and, when the flow names one, the flow it suggests instead (`suggestedFlow`, a flow id in `crafti-planner/references/flow-catalog.json`). Tell the person plainly what could not be done. Then offer the suggestion as an optional next step, in plain words ("Crafti suggests a new design at the new size instead. Shall I start that?"): look `suggestedFlow` up in the catalog and use its `tool`; with only `why`, take the catalog flow whose purpose covers what `why` names. When that flow has no tool here (`tool` null), say this connection cannot do it yet and offer nothing. Call the suggested flow's tool ONLY after the person agrees, as a new first call with their words; never call it on your own, and never retry the flow that failed. `data.failure.flowFailed` (`reason`, the flow's own words) says why a flow could not do its part although the run ended `succeeded` (a report line like "I couldn't make …"): tell the person that nothing was added or changed and that reason, in plain words.
+`data.failure.flowAdvice` in a `done` result reports, as facts, that the flow could not make this change (`why`, the flow's own words) and, when the flow names one, the flow it suggests instead (`suggestedFlow`, a flow id in `crafti-planner/references/flow-tools.md`). Tell the person plainly what could not be done. Then offer the suggestion as an optional next step, in plain words ("Crafti suggests a new design at the new size instead. Shall I start that?"): look `suggestedFlow` up there and use its tool; with only `why`, take the flow whose purpose covers what `why` names. When that flow has no tool here, say this connection cannot do it yet and offer nothing. Call the suggested flow's tool ONLY after the person agrees, as a new first call with their words; never call it on your own, and never retry the flow that failed. `data.failure.flowFailed` (`reason`, the flow's own words) says why a flow could not do its part although the run ended `succeeded` (a report line like "I couldn't make …"): tell the person that nothing was added or changed and that reason, in plain words.
 
 ## Crafti Pro limits
 

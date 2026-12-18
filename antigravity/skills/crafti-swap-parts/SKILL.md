@@ -13,6 +13,8 @@ Replaces one kind of part in your design with another from the catalog, asking w
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_swap_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -73,15 +75,9 @@ Overview: Give intent: the person's swap request in their own words. swapParts r
 - 'Take this credenza and add a third drawer in the center' → newEditDesign with targetComponent (a revised copy of that component)
 - 'Remove the back slats from the bench' → removeParts
 
-**Answer shape**:
+## Phases whose task comes with the result
 
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["partIds"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Deprecated: give intent instead"},"intent":{"maxLength":4000,"minLength":1,"type":"string","description":"The person's swap request in their own words, e.g"},"partIds":{"anyOf":[{"type":"null"},{"items":{"maxLength":512,"minLength":1,"pattern":"^[^/\\s]+$","type":"string"},"minItems":1,"type":"array","uniqueItems":true}],"description":"Optional"},"sourcePartId":{"maxLength":512,"minLength":1,"pattern":"^[^/\\s]+$","type":"string","description":"Optional"},"targetApiTypeId":{"maxLength":512,"minLength":1,"pattern":"^[^/\\s]+$","type":"string","description":"Optional"}}}
-```
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `swap_parts_plan.plan`, `swap_parts_plan.choose_parts`: read `references/swap_parts_plan.md`.
+- `swap_parts_plan.plan`, `swap_parts_plan.choose_parts`
 
