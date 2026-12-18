@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.11 (2026-12-17)
+
+Uploading your own 3D part starts more reliably.
+
+- When you ask to upload your own 3D part, your assistant now knows how to confirm the upload with Crafti, so you can get your upload link without failed attempts first. The part name and units you mention are passed along.
+- Includes all 1.0.10 updates (upload your own 3D parts, and undo that works the same in every app).
+
+Keep your existing connection and start a new chat after updating.
+
 ## 1.0.10 (2026-12-17)
 
 Upload your own 3D parts, and undo works the same in every app.

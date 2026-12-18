@@ -1,6 +1,6 @@
 {
   "name": "crafti",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.",
   "repository": "https://github.com/makersmake/crafti-plugin",
   "license": "MIT",
