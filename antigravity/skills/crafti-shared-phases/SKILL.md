@@ -3,7 +3,7 @@ name: crafti-shared-phases
 description: Steps all Crafti tools share, such as asking you a question and finishing. Has the phases question, working and done, and the phases that several tools reach (write_design_artifact.*, answer_general_question.*, how_do_i_articles.*, resolve_part.*, visual_target.*, position_parts_verify.*, design_feasibility.*, select_texture.*). Use with any Crafti tool result whose phase is listed here.
 ---
 
-Crafti missing or signed out? Stop and state the connection status, then guide the person to sign in. Give one path. CLI: `/plugin` → Installed → crafti → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
+Crafti missing or signed out? Stop and state the connection status, then guide the person to sign in. Give one path. CLI: `/plugin` → Installed → crafti-3d-design → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti 3D Design → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
 
 # Crafti shared phases
 

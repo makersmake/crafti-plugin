@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "crafti",
+      "name": "crafti-3d-design",
       "source": {
         "source": "local",
         "path": "./openai"

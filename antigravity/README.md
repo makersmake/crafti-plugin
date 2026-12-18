@@ -1,10 +1,14 @@
-# Crafti plugin
+# Crafti 3D Design plugin
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
 ## Updates
 
 For manual updates, quit Antigravity and replace the old crafti folder with the newly extracted one.
+
+The plugin used to be named Crafti and is now **Crafti 3D Design**. Quit Antigravity and replace the old crafti folder with the new one; the folder is still called crafti. Your saved designs stay in your Crafti account.
+
+If you installed with the CLI, run `agy plugin uninstall crafti` first, then the install command below.
 
 ## Install
 
@@ -33,7 +37,7 @@ Drag the entire **crafti** folder into **plugins**. Check that `plugins/crafti/m
 
 #### 2. Sign in to Crafti
 
-Open **Plugins → Installed → Crafti → Accounts → crafti → Sign in**. Sign in to Crafti and choose **Allow**. On the Google page choose **Copy**. Return to **Accounts → Paste code → Submit**. Keep the code out of chat.
+Open **Plugins → Installed → Crafti 3D Design → Accounts → crafti → Sign in**. Sign in to Crafti and choose **Allow**. On the Google page choose **Copy**. Return to **Accounts → Paste code → Submit**. Keep the code out of chat.
 
 #### 3. Try Crafti
 
@@ -54,7 +58,7 @@ Or install from GitHub.
 agy plugin install https://github.com/makersmake/crafti-plugin/tree/main/antigravity
 ```
 
-Continue with step 2 in the app. In the CLI, start `agy`, open `/plugin` → **Installed → crafti**, press Enter and choose **Sign in**. Choose **Allow**, copy the code and paste it at the sign-in prompt. Keep it out of chat. Check `/mcp` for `crafti_crafti [Authed]` and start a new conversation.
+Continue with step 2 in the app. In the CLI, start `agy`, open `/plugin` → **Installed → crafti-3d-design**, press Enter and choose **Sign in**. Choose **Allow**, copy the code and paste it at the sign-in prompt. Keep it out of chat. Check `/mcp` for `crafti-3d-design_crafti [Authed]` and start a new conversation.
 
 </details>
 
