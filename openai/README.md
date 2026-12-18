@@ -1,4 +1,4 @@
-# Crafti plugin
+# Crafti 3D Design plugin
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
@@ -6,6 +6,8 @@ Design 3D projects in chat. Change a saved design, get a parts list or see how t
 
 Keep your existing connection and start a new chat after updating.
 
+- **ChatGPT and the Codex app, from 1.0.12 or earlier** The plugin used to be named Crafti and is now **Crafti 3D Design**. If you have the old one, open Plugins and choose Uninstall for Crafti, then add Crafti 3D Design. Your saved designs stay in your Crafti account.
+- **Codex CLI, from 1.0.12 or earlier** Run `codex plugin marketplace upgrade crafti`, `codex plugin remove crafti@crafti` and `codex plugin add crafti-3d-design@crafti`. Start a new session.
 - **ChatGPT and Codex** Directory installs update automatically. For a ZIP, choose Upload new version and select the new ZIP. Imported workspace marketplaces normally sync daily; an admin can choose Sync now.
 - **Codex CLI** To refresh a GitHub marketplace now, run `codex plugin marketplace upgrade crafti` and start a new session.
 
@@ -17,11 +19,13 @@ Sign in with your Crafti account when asked. A free account works.
 
 ### ChatGPT and Codex
 
-Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Install **Crafti** from the plugin directory when available, or use ZIP / GitHub below.
+Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Install **Crafti 3D Design** from the plugin directory when available, or use ZIP / GitHub below.
 
 1. **Remove the old one (only if you have it)**
 
    Remove your old Crafti connector from connected apps. For an old plugin, open Plugins and choose Uninstall for Crafti. Reopen ChatGPT and check that the old entry is gone.
+
+   The plugin used to be named Crafti and is now **Crafti 3D Design**. If you have the old one, open Plugins and choose Uninstall for Crafti, then add Crafti 3D Design. Your saved designs stay in your Crafti account.
 
 2. **Download**
 
@@ -37,9 +41,9 @@ Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Insta
 
 5. **Try it**
 
-   Start a new chat in ChatGPT desktop or Codex and ask “@Crafti design a garden bench.”
+   Start a new chat in ChatGPT desktop or Codex. Type @Crafti, choose Crafti 3D Design and ask “Design a garden bench.”
 
-For GitHub, choose **Plugins > Add > Add a marketplace** in the sidebar, paste https://github.com/makersmake/crafti-plugin and install Crafti. In ChatGPT desktop, continue from step 4 above.
+For GitHub, choose **Plugins > Add > Add a marketplace** in the sidebar, paste https://github.com/makersmake/crafti-plugin and install Crafti 3D Design. In ChatGPT desktop, continue from step 4 above.
 
 Workspace admins can use **Admin Console > Plugins > Add > Import marketplace**. Paste https://github.com/makersmake/crafti-plugin in **Source**, leave **Path** blank and click **Import marketplace**.
 
@@ -49,7 +53,7 @@ For **Codex CLI**, run this command in a terminal.
 codex plugin marketplace add makersmake/crafti-plugin
 ```
 
-Open Codex, type `/plugins`, install **Crafti** and start a new session.
+Open Codex, type `/plugins`, install **Crafti 3D Design** and start a new session.
 
 ## What you can do
 

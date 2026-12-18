@@ -3,7 +3,7 @@ name: crafti-planner
 description: Start any Crafti project or change here. If Crafti is unavailable, stop. Read this Skill for sign-in. Pick the right tool to design, build, draw or plan something involving 3D designs, parts, edits, drawings, floor plans, cut files, written plans, guides or building questions. Run multiple changes in order. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
 ---
 
-Crafti missing or signed out? Stop and state the connection status, then guide the person to sign in. Give one path. CLI: `/plugin` → Installed → crafti → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
+Crafti missing or signed out? Stop and state the connection status, then guide the person to sign in. Give one path. CLI: `/plugin` → Installed → crafti-3d-design → Enter → Sign in → Allow → Copy → paste at sign-in prompt. App: Plugins → Installed → Crafti 3D Design → Accounts → crafti → Sign in → Allow → Copy → Accounts → Paste code → Submit. Never paste codes in chat. Ask for “continue”. For a new chat quote the request verbatim.
 
 # Crafti planner
 

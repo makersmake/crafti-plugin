@@ -2,12 +2,16 @@
 
 ## 1.0.13 (2026-12-18)
 
-The Claude plugin has a new name: **Crafti Design**.
+The plugin has a new name in every app: **Crafti 3D Design**.
 
-- Claude: the plugin is now called Crafti Design. If you have the old Crafti plugin, remove it and add Crafti Design. Your saved designs stay in your Crafti account.
-- Claude Code: run `claude plugin marketplace update crafti`, then `claude plugin install crafti-design@crafti`.
-- ChatGPT, Codex and Antigravity: nothing changes but the version number. You don't need to update.
-- Includes all 1.0.12 updates.
+If you have the old Crafti plugin, remove it and add Crafti 3D Design. Your saved designs stay in your Crafti account. You may need to sign in again.
+
+- Claude: in Plugins → Your plugins, remove Crafti, then add Crafti 3D Design.
+- Claude Code: run `claude plugin marketplace update crafti`, then `claude plugin install crafti-3d-design@crafti`.
+- ChatGPT and the Codex app: in Plugins, choose Uninstall for Crafti, then add Crafti 3D Design.
+- Codex CLI: run `codex plugin marketplace upgrade crafti`, `codex plugin remove crafti@crafti` and `codex plugin add crafti-3d-design@crafti`.
+- Antigravity: quit the app and replace the old crafti folder with the new one. If you used the CLI, run `agy plugin uninstall crafti` and install again.
+- Nothing else changes from 1.0.12.
 
 ## 1.0.12 (2026-12-18)
 

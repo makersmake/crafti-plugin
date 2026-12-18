@@ -1,4 +1,4 @@
-# Crafti plugin
+# Crafti 3D Design plugin
 
 Design 3D projects in chat. Change a saved design, get a parts list or see how to put it together.
 
@@ -6,10 +6,14 @@ Design 3D projects in chat. Change a saved design, get a parts list or see how t
 
 Keep your existing connection and start a new chat after updating.
 
-- **Claude, from 1.0.12 or earlier** The Claude plugin used to be named Crafti and is now **Crafti Design**. If you have the old one, remove it and add Crafti Design; your saved designs stay in your Crafti account.
-- **Claude Code, from 1.0.12 or earlier** Run `claude plugin marketplace update crafti`, then `claude plugin install crafti-design@crafti`. If `claude plugin list` still shows `crafti@crafti`, run `claude plugin uninstall crafti@crafti`. Start a new session and sign in with `/mcp` if asked.
+- **Claude, from 1.0.12 or earlier** The plugin used to be named Crafti and is now **Crafti 3D Design**. If you have the old one, remove it in Plugins → Your plugins (… → Remove → Delete), then add Crafti 3D Design. Your saved designs stay in your Crafti account.
+- **Claude Code, from 1.0.12 or earlier** Run `claude plugin marketplace update crafti`, then `claude plugin install crafti-3d-design@crafti`. If `claude plugin list` still shows `crafti@crafti`, run `claude plugin uninstall crafti@crafti`. Start a new session and sign in with `/mcp` if asked.
+- **ChatGPT and the Codex app, from 1.0.12 or earlier** The plugin used to be named Crafti and is now **Crafti 3D Design**. If you have the old one, open Plugins and choose Uninstall for Crafti, then add Crafti 3D Design. Your saved designs stay in your Crafti account.
+- **Codex CLI, from 1.0.12 or earlier** Run `codex plugin marketplace upgrade crafti`, `codex plugin remove crafti@crafti` and `codex plugin add crafti-3d-design@crafti`. Start a new session.
+- **Antigravity, from 1.0.12 or earlier** The plugin used to be named Crafti and is now **Crafti 3D Design**. Quit Antigravity and replace the old crafti folder with the new one; the folder is still called crafti. Your saved designs stay in your Crafti account.
+- **Antigravity CLI, from 1.0.12 or earlier** Run `agy plugin uninstall crafti`, then the install command below.
 - **Claude** Directory installs update automatically. For a ZIP, upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
-- **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti-design@crafti`. Restart or run `/reload-plugins`.
+- **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti-3d-design@crafti`. Restart or run `/reload-plugins`.
 - **ChatGPT and Codex** Directory installs update automatically. For a ZIP, choose Upload new version and select the new ZIP. Imported workspace marketplaces normally sync daily; an admin can choose Sync now.
 - **Codex CLI** To refresh a GitHub marketplace now, run `codex plugin marketplace upgrade crafti` and start a new session.
 
@@ -21,13 +25,13 @@ Sign in with your Crafti account when asked. A free account works.
 
 ### Claude
 
-Install **Crafti Design** from the Claude directory and connect your Crafti account, or use ZIP / GitHub below.
+Install **Crafti 3D Design** from the Claude directory and connect your Crafti account, or use ZIP / GitHub below.
 
 1. **Remove the old one (only if you have it)**
 
    Remove your old Crafti connector, even if expired. Disconnect alone leaves it listed. In Plugins → Your plugins, remove the old plugin with … → Remove → Delete.
 
-   The Claude plugin used to be named Crafti and is now **Crafti Design**. If you have the old one, remove it and add Crafti Design; your saved designs stay in your Crafti account.
+   The plugin used to be named Crafti and is now **Crafti 3D Design**. If you have the old one, remove it in Plugins → Your plugins (… → Remove → Delete), then add Crafti 3D Design. Your saved designs stay in your Crafti account.
 
 2. **Download**
 
@@ -49,22 +53,24 @@ Install **Crafti Design** from the Claude directory and connect your Crafti acco
 
    If you already asked for something, return to your chat and say continue. After a fresh install, you can start a new chat and ask “Use Crafti to design a garden bench.”
 
-For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti Design** and click **Add**. Continue with step 4 above.
+For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti 3D Design** and click **Add**. Continue with step 4 above.
 
 For **Claude Code**, run these commands in a terminal and start a new session.
 
 ```sh
 claude plugin marketplace add makersmake/crafti-plugin
-claude plugin install crafti-design@crafti
+claude plugin install crafti-3d-design@crafti
 ```
 
 ### ChatGPT and Codex
 
-Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Install **Crafti** from the plugin directory when available, or use ZIP / GitHub below.
+Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Install **Crafti 3D Design** from the plugin directory when available, or use ZIP / GitHub below.
 
 1. **Remove the old one (only if you have it)**
 
    Remove your old Crafti connector from connected apps. For an old plugin, open Plugins and choose Uninstall for Crafti. Reopen ChatGPT and check that the old entry is gone.
+
+   The plugin used to be named Crafti and is now **Crafti 3D Design**. If you have the old one, open Plugins and choose Uninstall for Crafti, then add Crafti 3D Design. Your saved designs stay in your Crafti account.
 
 2. **Download**
 
@@ -80,9 +86,9 @@ Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Insta
 
 5. **Try it**
 
-   Start a new chat in ChatGPT desktop or Codex and ask “@Crafti design a garden bench.”
+   Start a new chat in ChatGPT desktop or Codex. Type @Crafti, choose Crafti 3D Design and ask “Design a garden bench.”
 
-For GitHub, choose **Plugins > Add > Add a marketplace** in the sidebar, paste https://github.com/makersmake/crafti-plugin and install Crafti. In ChatGPT desktop, continue from step 4 above.
+For GitHub, choose **Plugins > Add > Add a marketplace** in the sidebar, paste https://github.com/makersmake/crafti-plugin and install Crafti 3D Design. In ChatGPT desktop, continue from step 4 above.
 
 Workspace admins can use **Admin Console > Plugins > Add > Import marketplace**. Paste https://github.com/makersmake/crafti-plugin in **Source**, leave **Path** blank and click **Import marketplace**.
 
@@ -92,7 +98,7 @@ For **Codex CLI**, run this command in a terminal.
 codex plugin marketplace add makersmake/crafti-plugin
 ```
 
-Open Codex, type `/plugins`, install **Crafti** and start a new session.
+Open Codex, type `/plugins`, install **Crafti 3D Design** and start a new session.
 
 ### Gemini in Google Antigravity
 
@@ -119,7 +125,7 @@ Drag the entire **crafti** folder into **plugins**. Check that `plugins/crafti/m
 
 #### 2. Sign in to Crafti
 
-Open **Plugins → Installed → Crafti → Accounts → crafti → Sign in**. Sign in to Crafti and choose **Allow**. On the Google page choose **Copy**. Return to **Accounts → Paste code → Submit**. Keep the code out of chat.
+Open **Plugins → Installed → Crafti 3D Design → Accounts → crafti → Sign in**. Sign in to Crafti and choose **Allow**. On the Google page choose **Copy**. Return to **Accounts → Paste code → Submit**. Keep the code out of chat.
 
 #### 3. Try Crafti
 
@@ -140,7 +146,7 @@ Or install from GitHub.
 agy plugin install https://github.com/makersmake/crafti-plugin/tree/main/antigravity
 ```
 
-Continue with step 2 in the app. In the CLI, start `agy`, open `/plugin` → **Installed → crafti**, press Enter and choose **Sign in**. Choose **Allow**, copy the code and paste it at the sign-in prompt. Keep it out of chat. Check `/mcp` for `crafti_crafti [Authed]` and start a new conversation.
+Continue with step 2 in the app. In the CLI, start `agy`, open `/plugin` → **Installed → crafti-3d-design**, press Enter and choose **Sign in**. Choose **Allow**, copy the code and paste it at the sign-in prompt. Keep it out of chat. Check `/mcp` for `crafti-3d-design_crafti [Authed]` and start a new conversation.
 
 </details>
 
