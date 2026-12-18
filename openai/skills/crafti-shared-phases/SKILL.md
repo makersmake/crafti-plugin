@@ -1,9 +1,9 @@
 ---
 name: crafti-shared-phases
-description: Shared questions, working and done for tools without smallReplies. Skip for inline design runs.
+description: Shared questions, working and done for every Crafti tool, also in design runs with smallReplies.
 ---
 
-For smallReplies, follow the tool’s inline MCP instructions directly. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply when smallReplies is not used.
+For smallReplies, follow the Skill’s own phase guide for each step. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply with and without smallReplies.
 
 If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 

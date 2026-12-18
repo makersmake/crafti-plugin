@@ -1,9 +1,9 @@
 ---
 name: crafti-planner
-description: One pictured part ("make this part", "make me this") → crafti_new_part (use chat picture, no upload, referenceImageChoice false). For 3D design tools offering smallReplies, follow the tool’s inline instructions directly. New whole designs (scene/furniture, "a design like this", "build me this") and redesigns use crafti_new_edit_design. Send smallReplies=true on every design call. Route other Crafti requests and help with sign-in.
+description: One pictured part ("make this part", "make me this") → crafti_new_part (use chat picture, no upload, referenceImageChoice false). For 3D design tools offering smallReplies, follow the phase guides in crafti-new-edit-design. New whole designs (scene/furniture, "a design like this", "build me this") and redesigns use crafti_new_edit_design. Send smallReplies=true on every design call. Route other Crafti requests and help with sign-in.
 ---
 
-For smallReplies, follow the tool’s inline MCP instructions directly. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply when smallReplies is not used.
+For smallReplies, follow the Skill’s own phase guide for each step. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply with and without smallReplies.
 
 Crafti missing or signed out? Stop and give ONE plain sentence with ONE sign-in step. CLI default: “To sign in to Crafti, type `/mcp login crafti` here.” Only if unsupported: run `codex mcp login crafti` in a terminal. ChatGPT desktop: In Settings → Plugins, find Crafti and choose Authenticate. Only if missing, reopen ChatGPT. Later: Log in → Allow, then say “continue”. New chat: quote exact request.
 

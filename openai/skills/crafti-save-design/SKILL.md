@@ -1,9 +1,9 @@
 ---
 name: crafti-save-design
-description: Standalone crafti_save_design only. Skip for inline design runs and private saves.
+description: crafti_save_design, and the save_design phases of design runs. Skip for private saves.
 ---
 
-For smallReplies, follow the tool’s inline MCP instructions directly. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply when smallReplies is not used.
+For smallReplies, follow the Skill’s own phase guide for each step. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply with and without smallReplies.
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 

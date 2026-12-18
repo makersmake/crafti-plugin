@@ -1,9 +1,9 @@
 ---
 name: crafti-new-edit-design
-description: Legacy 3D design phases only when smallReplies is absent. One pictured part ("make this part", "make me this") → crafti_new_part (use chat picture, no upload, referenceImageChoice false). For 3D design tools offering smallReplies, follow the tool’s inline instructions directly. New whole designs (scene/furniture, "a design like this", "build me this") and redesigns use crafti_new_edit_design. Send smallReplies=true on every design call.
+description: 3D design phases, with or without smallReplies. One pictured part ("make this part", "make me this") → crafti_new_part (use chat picture, no upload, referenceImageChoice false). For 3D design tools offering smallReplies, follow this Skill’s own phase guides. New whole designs (scene/furniture, "a design like this", "build me this") and redesigns use crafti_new_edit_design. Send smallReplies=true on every design call.
 ---
 
-For smallReplies, follow the tool’s inline MCP instructions directly. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply when smallReplies is not used.
+For smallReplies, follow the Skill’s own phase guide for each step. Read every page before answering or saving. Repeat runId, phase, phaseId if present and pageSet on page reads only. Omit pageSet on answers. For missing evidence use catalogSeen="refresh" without answer. The file guides below apply with and without smallReplies.
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
