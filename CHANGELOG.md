@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.17 (2026-12-18)
+
+Claude only: a shorter README inside the plugin. Install and update steps are in the README of this repository and on crafti.com.
+
+Nothing changes in how Crafti works. If you have 1.0.13 or later, you don't need to update. ChatGPT, Codex and Antigravity stay at 1.0.14.
+
 ## 1.0.16 (2026-12-18)
 
 Claude only: the plugin folder no longer contains an icon image.
