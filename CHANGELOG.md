@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.16 (2026-12-18)
+
+Claude only: the plugin folder no longer contains an icon image.
+
+Nothing changes in how Crafti works. If you have 1.0.13 or later, you don't need to update. ChatGPT, Codex and Antigravity stay at 1.0.14.
+
 ## 1.0.14 (2026-12-18)
 
 New description and search keywords in the plugin listings.
