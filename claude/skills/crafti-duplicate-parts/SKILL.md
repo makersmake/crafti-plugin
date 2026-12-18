@@ -3,9 +3,7 @@ name: crafti-duplicate-parts
 description: Copy parts or a group within a design. Has each phase's task, criteria and answer format for the crafti_duplicate_parts tool. Use whenever a crafti_duplicate_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # duplicateParts (`crafti_duplicate_parts`)
 
@@ -14,6 +12,8 @@ Makes copies of the parts or group you pick, keeping how they're joined together
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_duplicate_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -81,10 +81,4 @@ Overview: Choose exactly one selector: targetComponent copies all current member
 - Rebuild this chair with a wider seat and two extra slats: use newEditDesign.
 - Move the existing chair 1 metre to the right without making a copy: use positionParts.
 - Swap all pine legs for the cedar leg type: use swapParts.
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["offset","partIds","targetComponent"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Worker clarification is supported"},"offset":{"additionalProperties":false,"properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},"required":["x","y","z"],"type":"object","description":"Optional {x,y,z} world translation in metres, applied uniformly to the copies"},"partIds":{"items":{"maxLength":512,"minLength":1,"pattern":"^[^/\\s]+$","type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"Supply 1–200 distinct full committed scene IDs, not catalog IDs, labels, temporary IDs, or user-part document IDs"},"targetComponent":{"maxLength":256,"type":"string","description":"Use an anchorPartId from current component evidence, any member part ID, or a unique suffix of at least 4 characters"},"clearOf":{"anyOf":[{"type":"null"},{"additionalProperties":false,"properties":{"side":{"enum":["right","left","front","back"],"type":"string"}},"required":["side"],"type":"object"}],"description":"Optional {side: right|left|front|back} (fixed world sides: right +X, front +Z): the side the copies are going to"},"parts":{"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"properties":{"description":{"type":"string","minLength":1,"maxLength":2000},"partIds":{"type":"array","items":{"type":"string","minLength":1,"maxLength":512}}},"required":["description"]}],"description":"Optional {description, partIds?}: the parts to copy when an earlier entry of this plan makes them"}}}
-```
 

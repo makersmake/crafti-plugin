@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.12 (2026-12-18)
+
+A much smaller plugin.
+
+- The plugin is less than a quarter of its old size. Crafti now sends the detailed instructions for each step together with the step, so your assistant always has the current ones.
+- Includes all 1.0.11 updates.
+
+Keep your existing connection and start a new chat after updating.
+
 ## 1.0.11 (2026-12-17)
 
 Uploading your own 3D part starts more reliably.

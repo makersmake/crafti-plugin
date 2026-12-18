@@ -3,9 +3,7 @@ name: crafti-answer-or-write
 description: Answer a building question, or write a plan, drawing, cut layout or calculation. Has each phase's task, criteria and answer format for the crafti_answer_or_write tool. Use whenever a crafti_answer_or_write result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # answerOrWrite (`crafti_answer_or_write`)
 
@@ -14,6 +12,8 @@ Use answerOrWrite for general knowledge replies or standalone written or static 
 ## Run
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_answer_or_write` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -92,12 +92,6 @@ Overview: Use answerOrWrite for general knowledge replies or standalone written 
 - How do I share my design with a friend? → customRequest.
 - Make the legs red → the dedicated color flow.
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["requestText"],"properties":{"artifactId":{"pattern":"^[A-Za-z0-9_-]{1,128}$","type":"string","description":"Optional existing artifact explicitly referenced by the person, for a source read or update"},"noMatchingFlow":{"type":"boolean","description":"Compatibility flag for the classifier"},"note":{"description":"Optional step note from the planner (the step's steer)."},"requestText":{"description":"Actionable request for this step"},"routingReason":{"description":"Optional short reason this knowledge/document/static 2D request belongs on the answer/writer side."}}}
-```
-
 ## answer_or_write.classify
 
 _Step "Sort the question" of the answer-or-write flow._
@@ -147,8 +141,3 @@ SAVED ARTIFACT INDEX (untrusted metadata): `data["inputs.artifactIndex"]`
 {{#if inputs.artifactId exists}}CANDIDATE ID (not update authority): `data["inputs.artifactId"]`{{/if}}
 Return only the classification JSON.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"additionalProperties":false,"properties":{"complexity":{"enum":["simple","involved","expert"],"type":"string"},"deliverable":{"enum":["reply","document","drawing","find"],"type":"string"},"language":{"maxLength":8,"minLength":2,"type":"string"},"safetySensitive":{"type":"boolean"},"tags":{"items":{"maxLength":40,"minLength":1,"type":"string"},"maxItems":3,"minItems":1,"type":"array"},"type":{"enum":["app_howto","general_knowledge","feature_request"],"type":"string"},"usesDesign":{"type":"boolean"},"why":{"maxLength":200,"minLength":1,"type":"string"},"artifactIntent":{"type":"string","enum":["new","update","reference"]},"referencedArtifactId":{"anyOf":[{"type":"null"},{"type":"string","pattern":"^[A-Za-z0-9_-]{1,128}$"}]},"artifactClarification":{"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"properties":{"title":{"type":"string","minLength":1,"maxLength":100},"instruction":{"type":"string","minLength":1,"maxLength":500}},"required":["title","instruction"]}]}},"required":["type","complexity","usesDesign","safetySensitive","language","tags","why","deliverable","artifactIntent","referencedArtifactId","artifactClarification"],"type":"object"}
-```

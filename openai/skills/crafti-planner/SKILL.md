@@ -81,14 +81,12 @@ A change to the shopping list or lumber order (species, grade, cheaper stock) is
 
 ## Positions and connections
 
-- Moving, turning, placing or joining parts belongs to Crafti's own Move Parts, Rotate Parts, Position Parts and Connect Parts flows. `references/flow-catalog.json` lists each with its `tool`: when a tool exists on this connection, run it as a step of its own, after the part exists and before changes of its look. Never imitate placing or joining with a cut or a color.
-- When no such tool exists (`tool` null), say where the part should go or what it should join in plain words inside the `request` of the flow that makes or changes it (for example "the hole is for a 10 mm bolt joining the leg to the side rail"), and tell the person that placing or joining it is not available here yet.
+- Moving, turning, placing or joining parts belongs to Crafti's own Move Parts, Rotate Parts, Position Parts and Connect Parts flows. `references/flow-tools.md` lists each: when its tool exists on this connection, run it as a step of its own, after the part exists and before changes of its look. Never imitate placing or joining with a cut or a color.
+- When no such tool exists, say where the part should go or what it should join in plain words inside the `request` of the flow that makes or changes it (for example "the hole is for a 10 mm bolt joining the leg to the side rail"), and tell the person that placing or joining it is not available here yet.
 
-## Reference files
+## Reference file
 
-- `references/flow-tools.md`: each flow tool below in full: what it is for, its "Use for" / "Not for" lines, examples and sequence hints. Read it before choosing between tools whose one-line purposes both seem to fit.
-- `references/flow-catalog.json`: every Crafti flow's purpose, best-for / not-for lines and examples, with the flow tool that runs it here (`tool`, or null with `notAvailable`); `references/flow-inputs.json`: each flow's inputs and input guide. Read them when a request may fit a flow not listed below, or to fill a first call well.
-- `references/planner-understand.md`, `references/planner-plan.md`: the app Planner's own understand and plan steps, for detailed routing, clarification and binding rules.
+`references/flow-tools.md`: each flow tool below in full, with its flow id: what it is for, its "Use for" / "Not for" lines, examples and sequence hints. Read it before choosing between tools whose one-line purposes both seem to fit, and to look up a flow id that a result names.
 
 # The flow tools
 

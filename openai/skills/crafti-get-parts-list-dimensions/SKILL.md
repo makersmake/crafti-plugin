@@ -13,6 +13,8 @@ Shows the parts list for your design and its overall size, or the size of one pa
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_get_parts_list_dimensions` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -96,15 +98,9 @@ Overview: Return requested information about the current design: its parts list,
 - How much is a 2x4 these days? → answerOrWrite
 - How do account limits work? → howDoI
 
-**Answer shape**:
+## Phases whose task comes with the result
 
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"overallDimensions":{"description":"Request current whole-design box dimensions in completion UI."},"partsList":{"description":"Request the full parts list."},"specificComponents":{"maxLength":4000,"type":["string","null"],"description":"Component-size request text, preserving targets, exclusions and quantifiers; resolved inside the flow."},"cost":{"description":"Request an estimate of what the parts of the current design cost, in completion UI."},"language":{"maxLength":35,"type":"string","description":"The person's language as a primary code (en, es, tr; others read as English)"},"partsListPdf":{"description":"True only when the request itself asks for the full parts list as a PDF (download, print or save it)"},"costSomeParts":{"description":"True only with cost, if a cost of only some parts reaches this flow anyway (it belongs to customRequest)"}}}
-```
+The result that names one of these phases carries its full task in `data.answerFormat.guide`.
 
-## Phases in reference files
-
-Read the file of a phase when a result names it.
-
-- `get_parts_list_dimensions.resolve_components`, `get_parts_list_dimensions.choose_output`, `get_parts_list_dimensions.resolve_components_retry`: read `references/get_parts_list_dimensions.md`.
+- `get_parts_list_dimensions.resolve_components`, `get_parts_list_dimensions.choose_output`, `get_parts_list_dimensions.resolve_components_retry`
 

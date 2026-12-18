@@ -3,9 +3,7 @@ name: crafti-generate-assembly-guide
 description: Get the step-by-step assembly guide for a design. Has each phase's task, criteria and answer format for the crafti_generate_assembly_guide tool. Use whenever a crafti_generate_assembly_guide result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # generateAssemblyGuide (`crafti_generate_assembly_guide`)
 
@@ -14,6 +12,8 @@ Opens the step-by-step assembly guide for your saved design, or makes a new one.
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_generate_assembly_guide` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -73,12 +73,6 @@ Overview: Open or generate the Assembly Guide for the current saved design. When
 - 'Group these four parts as the base' → groupParts
 - 'Design a bench and show me how to use the ruler' → newEditDesign then howDoI
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"force":{"type":"boolean","description":"Legacy input retained for compatibility"}}}
-```
-
 ## generate_assembly_guide.choose_guide
 
 _Step "Choose current or new Assembly Guide" of the generate-assembly-guide flow._
@@ -91,8 +85,3 @@ Note: the step text above was written for the app's own chat and names its opera
 
 **Asking the person.** Send `answer` = `{"questions":[…]}` with the question this text describes. Crafti shows it (phase `question`) and writes this step's answer (`reviewResult`) from the person's reply itself: you do not send the step's answer.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"additionalProperties":false,"properties":{"reviewResult":{"additionalProperties":false,"properties":{"answers":{"items":{"additionalProperties":false,"properties":{"kind":{"enum":["option","custom","number","unavailable"],"type":"string"},"label":{"type":"string"},"optionId":{"type":"string"},"questionId":{"type":"string"},"text":{"type":"string"},"unit":{"type":"string"},"value":{"type":"number"},"reason":{"type":"string"}},"required":["questionId","kind"],"type":"object"},"maxItems":1,"minItems":1,"type":"array"},"askUserId":{"type":"string"},"schemaVersion":{"enum":["flow.ask-user-result.v1"],"type":"string"},"status":{"enum":["answered","unavailable"],"type":"string"},"reason":{"type":"string"}},"required":["schemaVersion","askUserId","status","answers"],"type":["object","null"]}},"required":["reviewResult"],"type":"object"}
-```

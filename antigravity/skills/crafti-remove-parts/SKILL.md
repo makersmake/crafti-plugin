@@ -13,6 +13,8 @@ Removes the parts you pick from your design. Your saved parts library isn't affe
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_remove_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -74,10 +76,4 @@ Overview: Provide the exact scene instances to remove from the current design. T
 - 'Take out the middle shelf and put a drawer there instead' → newEditDesign
 - 'Swap the 2x4 legs for 4x4 posts' → swapParts
 - 'How do I delete several parts at the same time?' → howDoI
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["partIds"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Worker clarification is supported"},"partIds":{"anyOf":[{"items":{"maxLength":512,"minLength":1,"pattern":"^[^/\\s]+$","type":"string"},"minItems":1,"type":"array","uniqueItems":true},{"type":"null"}],"description":"Use the committed scene part IDs reported by the current design evidence or listSceneParts, not catalog IDs, user-part document IDs, labels, or array positions"}}}
-```
 

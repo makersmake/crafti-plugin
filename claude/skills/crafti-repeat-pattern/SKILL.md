@@ -3,9 +3,7 @@ name: crafti-repeat-pattern
 description: Repeat a part or group in an even row, or scatter copies of it. Has each phase's task, criteria and answer format for the crafti_repeat_pattern tool. Use whenever a crafti_repeat_pattern result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # repeatPattern (`crafti_repeat_pattern`)
 
@@ -14,6 +12,8 @@ Makes copies of a part or group in a row in the direction you name, or scatters 
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_repeat_pattern` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -88,10 +88,4 @@ Overview: Choose exactly one targetComponent or partIds selector. Supply repeatC
 - Make just one copy at world offset {x:1,y:0,z:2}: use duplicateParts.
 - Move the original shelf two metres to the right: use positionParts.
 - Make a revised chair with a wider seat and another support: use newEditDesign.
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["direction","partIds","repeatCount","spacing","targetComponent"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Worker clarification is supported"},"direction":{"anyOf":[{"anyOf":[{"enum":["right","left","front","front-right","front-left","back","back-right","back-left","top","top-right","top-left","top-front","top-front-right","top-front-left","top-back","top-back-right","top-back-left","bottom","bottom-right","bottom-left","bottom-front","bottom-front-right","bottom-front-left","bottom-back","bottom-back-right","bottom-back-left"],"type":"string"},{"additionalProperties":false,"properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},"required":["x","y","z"],"type":"object"}]},{"type":"null"}],"description":"Use the WORLD guide: right +X (red), left -X; top +Y (green), bottom -Y; front +Z (blue), back -Z"},"partIds":{"items":{"maxLength":512,"minLength":1,"pattern":"^(?!__temp_)[^/\\s]+$","type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"Supply distinct full committed scene IDs, not catalog IDs, labels, temporary IDs, or user-part document IDs"},"repeatCount":{"anyOf":[{"minimum":1,"type":"integer"},{"type":"null"}],"description":"Required positive integer additional copies of the whole selected set"},"spacing":{"minimum":0,"type":["number","null"],"description":"Optional finite nonnegative gap in metres"},"targetComponent":{"maxLength":512,"type":"string","description":"Use an anchorPartId from current component evidence, any member part ID, or a unique suffix of at least 4 characters"},"arrangement":{"enum":["line","scatter"],"description":"line or scatter; see the input guide."},"scatter":{"type":["object","null"],"description":"Scatter only; see the input guide."},"parts":{"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"properties":{"description":{"type":"string","minLength":1,"maxLength":2000},"partIds":{"type":"array","items":{"type":"string","minLength":1,"maxLength":512}}},"required":["description"]}],"description":"Optional {description, partIds?}: the parts to copy when an earlier entry of this plan makes them"}}}
-```
 

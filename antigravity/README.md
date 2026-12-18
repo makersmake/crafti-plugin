@@ -70,6 +70,6 @@ Requests, answers and pictures you share in chat are sent to Crafti to create or
 
 Edits to a saved design save automatically over the selected design (copy a design first to keep the original). New custom parts saved to your Crafti parts library can be visible to other Crafti users, even when used in a private design. Only you see uploaded 3D parts in your library; anyone you share a design with can see the parts in it.
 
-The plugin stores nothing locally. You can disconnect Crafti at any time in your app settings.
+The plugin is a connector address and written guides. It has no scripts, hooks or commands, and reads nothing from your computer. You sign in to Crafti in your browser. The plugin stores nothing locally. You can disconnect Crafti at any time in your app settings.
 
 [Privacy policy](https://crafti.com/privacy-policy) | [Terms](https://crafti.com/terms-of-use) | [Support](https://crafti.com/support) | [MIT license](LICENSE)

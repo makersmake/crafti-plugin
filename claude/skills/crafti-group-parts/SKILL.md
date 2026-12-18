@@ -3,9 +3,7 @@ name: crafti-group-parts
 description: Put parts into a named group in the parts list. Has each phase's task, criteria and answer format for the crafti_group_parts tool. Use whenever a crafti_group_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # groupParts (`crafti_group_parts`)
 
@@ -14,6 +12,8 @@ Puts the parts you pick into a named group in your parts list. Edits save to the
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_group_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -69,10 +69,4 @@ Overview: Choose exactly one selector: targetComponent applies to every current 
 - Clone the selected parts: use duplicateParts.
 - Make parts blue: use colorParts.
 - Merge geometry, connect parts, rename or delete an existing group.
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["groupName"],"properties":{"groupColor":{"pattern":"^#[0-9a-fA-F]{6}$","type":["string","null"],"description":"Optional #RRGGBB group indicator color"},"groupName":{"maxLength":80,"minLength":1,"pattern":"^(?!.*[\\u0000-\\u001f\\u007f])(?=.*\\S).+$","type":"string","description":"New group name, 1–80 printable characters"},"partIds":{"items":{"maxLength":512,"minLength":1,"pattern":"^(?!__temp_)[^/\\s]+$","type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"1–200 distinct full committed scene IDs to change"},"targetComponent":{"maxLength":512,"type":"string","description":"One member/anchor scene ID or unique suffix of at least four characters identifying the component"}}}
-```
 

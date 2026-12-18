@@ -3,9 +3,7 @@ name: crafti-color-parts
 description: Change the color of parts, or make them see-through or solid. Has each phase's task, criteria and answer format for the crafti_color_parts tool. Use whenever a crafti_color_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # colorParts (`crafti_color_parts`)
 
@@ -14,6 +12,8 @@ Changes the color of the parts you pick, or makes them see-through or solid agai
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_color_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -85,10 +85,4 @@ Overview: Choose exactly one selector: targetComponent applies to every current 
 - Give the frame a light oak wood texture (a material: textureParts).
 - Change only a group’s indicator color or selection highlight.
 - Make the chair model red (a modelo takes no colour).
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["partIds","targetComponent"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Worker clarification is supported"},"color":{"maxLength":64,"type":"string","description":"Optional when opacity is given"},"opacity":{"maxLength":32,"type":"string","description":"Only on an explicit ask for see-through or solid again; never from a part's name or material"},"partIds":{"items":{"maxLength":512,"minLength":1,"pattern":"^(?!__temp_)[^/\\s]+$","type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"Supply 1–200 distinct full committed scene IDs, not catalog IDs, role names, temporary IDs or group IDs"},"targetComponent":{"maxLength":512,"type":"string","description":"Use a current anchorPartId, full member scene ID or unique suffix of at least four characters"},"visualReference":{"maxLength":2000,"type":"string","description":"Use only when the person names the target, or the color or finish, by what they see on the screen and it cannot be bound from evidence: \"the chair in the back, "}}}
-```
 

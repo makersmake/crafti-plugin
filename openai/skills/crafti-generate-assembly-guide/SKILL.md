@@ -13,6 +13,8 @@ Opens the step-by-step assembly guide for your saved design, or makes a new one.
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_generate_assembly_guide` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -71,12 +73,6 @@ Overview: Open or generate the Assembly Guide for the current saved design. When
 - 'Group these four parts as the base' → groupParts
 - 'Design a bench and show me how to use the ruler' → newEditDesign then howDoI
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"force":{"type":"boolean","description":"Legacy input retained for compatibility"}}}
-```
-
 ## generate_assembly_guide.choose_guide
 
 _Step "Choose current or new Assembly Guide" of the generate-assembly-guide flow._
@@ -89,8 +85,3 @@ Note: the step text above was written for the app's own chat and names its opera
 
 **Asking the person.** Send `answer` = `{"questions":[…]}` with the question this text describes. Crafti shows it (phase `question`) and writes this step's answer (`reviewResult`) from the person's reply itself: you do not send the step's answer.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"additionalProperties":false,"properties":{"reviewResult":{"additionalProperties":false,"properties":{"answers":{"items":{"additionalProperties":false,"properties":{"kind":{"enum":["option","custom","number","unavailable"],"type":"string"},"label":{"type":"string"},"optionId":{"type":"string"},"questionId":{"type":"string"},"text":{"type":"string"},"unit":{"type":"string"},"value":{"type":"number"},"reason":{"type":"string"}},"required":["questionId","kind"],"type":"object"},"maxItems":1,"minItems":1,"type":"array"},"askUserId":{"type":"string"},"schemaVersion":{"enum":["flow.ask-user-result.v1"],"type":"string"},"status":{"enum":["answered","unavailable"],"type":"string"},"reason":{"type":"string"}},"required":["schemaVersion","askUserId","status","answers"],"type":["object","null"]}},"required":["reviewResult"],"type":"object"}
-```

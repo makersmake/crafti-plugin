@@ -13,6 +13,8 @@ Changes the color of the parts you pick, or makes them see-through or solid agai
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_color_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -83,10 +85,4 @@ Overview: Choose exactly one selector: targetComponent applies to every current 
 - Give the frame a light oak wood texture (a material: textureParts).
 - Change only a group’s indicator color or selection highlight.
 - Make the chair model red (a modelo takes no colour).
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["partIds","targetComponent"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Worker clarification is supported"},"color":{"maxLength":64,"type":"string","description":"Optional when opacity is given"},"opacity":{"maxLength":32,"type":"string","description":"Only on an explicit ask for see-through or solid again; never from a part's name or material"},"partIds":{"items":{"maxLength":512,"minLength":1,"pattern":"^(?!__temp_)[^/\\s]+$","type":"string"},"minItems":0,"type":"array","uniqueItems":true,"description":"Supply 1–200 distinct full committed scene IDs, not catalog IDs, role names, temporary IDs or group IDs"},"targetComponent":{"maxLength":512,"type":"string","description":"Use a current anchorPartId, full member scene ID or unique suffix of at least four characters"},"visualReference":{"maxLength":2000,"type":"string","description":"Use only when the person names the target, or the color or finish, by what they see on the screen and it cannot be bound from evidence: \"the chair in the back, "}}}
-```
 

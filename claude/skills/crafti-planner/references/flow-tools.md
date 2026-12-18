@@ -1,8 +1,8 @@
 # Crafti flow tools: full routing lines
 
-For each flow tool: what it is for, then its "Use for", "Not for", example and sequence lines (from Crafti's flow catalog).
+For each flow tool: what it is for, then its "Use for", "Not for", example and sequence lines (from Crafti's flow catalog). Each heading has the tool and, in brackets, the flow id that results use (`suggestedFlow`).
 
-## crafti_answer_or_write
+## crafti_answer_or_write (answerOrWrite)
 
 Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement.
 
@@ -15,7 +15,7 @@ Use answerOrWrite for general knowledge replies or standalone written or static 
 - Sequence: One scoped knowledge/document/2D task per entry.
 - Sequence: Keep work dependencies in their requested order; this is never the generic unmatched-work catch-all.
 
-## crafti_color_parts
+## crafti_color_parts (colorParts)
 
 Changes the color of the parts you pick, or makes them see-through or solid again. Parts that can't take a color are left as they are and listed in the result.
 
@@ -32,7 +32,7 @@ Changes the color of the parts you pick, or makes them see-through or solid agai
 - Sequence: Bind the color and/or opacity as the person said them (a name or hex; see-through, half, solid, 70%); the flow converts them. Keep the person's word with a number: "30% opacity" and "30% transparent" are opposites, so never rewrite one as the other. The lowest opacity is 20%. Use one call for the whole selected set. Never mix targetComponent, partIds and visualReference: exactly one.
 - Sequence: Resolve component membership from current geometry, or bind exact scene instance IDs. All targets are preflighted before writes.
 
-## crafti_connect_parts
+## crafti_connect_parts (connectParts)
 
 Joins one connection point of a part to one on another part, turning it first if it needs to. Only the part you move changes; the rest of your design stays put.
 
@@ -49,7 +49,7 @@ Joins one connection point of a part to one on another part, turning it first if
 - Sequence: Surgical only: one specific joint per step. Several joints are several steps, each with its own parts (and connectors when known).
 - Sequence: Bind intent plus both described parts. Add partId only from part evidence and connector only from connector evidence (capturePartConnectors); never guess a connector number. Parts created earlier in the same plan are described, not given IDs.
 
-## crafti_custom_request
+## crafti_custom_request (customRequest)
 
 When no dedicated flow applies, handle owner scene actions, saved controls and catalog queries. Use customRequest for persistent labels, annotations or drawings on or around existing 3D objects, even when the content is a measurement. Use getPartsListDimensions for supported overall or connected-component measurements of the current design. Use customRequest for read-only questions about selected parts when no dedicated flow covers the request. Use answerOrWrite for general knowledge replies or standalone written or static 2D artifacts, including artifacts based on the design.
 
@@ -63,7 +63,7 @@ When no dedicated flow applies, handle owner scene actions, saved controls and c
 - Example: show the dimensions on the design
 - Sequence: The catch-all only when no dedicated catalog flow covers this non-general-knowledge/non-document/non-2D request; attempt the task before offering any tutorial.
 
-## crafti_duplicate_design
+## crafti_duplicate_design (duplicateDesign)
 
 Saves the whole current design as a new copy and keeps working in the copy. The original stays as it was.
 
@@ -73,7 +73,7 @@ Saves the whole current design as a new copy and keeps working in the copy. The 
 - Sequence: Duplicate before variant edits to preserve the source. A copy is saved already; only save again after subsequent requested edits.
 - Sequence: The copy becomes active for all later steps. There is no switch-back capability in these flows.
 
-## crafti_duplicate_parts
+## crafti_duplicate_parts (duplicateParts)
 
 Makes copies of the parts or group you pick, keeping how they're joined together. The copies start in the same spot unless you say where to put them.
 
@@ -90,7 +90,7 @@ Makes copies of the parts or group you pick, keeping how they're joined together
 - Sequence: One call creates one copy of the entire selected set; do not make a call per member of a component.
 - Sequence: Supply exactly one selector: targetComponent or partIds. Resolve source IDs from current scene evidence.
 
-## crafti_generate_assembly_guide
+## crafti_generate_assembly_guide (generateAssemblyGuide)
 
 Opens the step-by-step assembly guide for your saved design, or makes a new one. If a guide already exists, it asks whether to open it or make a fresh one.
 
@@ -106,7 +106,7 @@ Opens the step-by-step assembly guide for your saved design, or makes a new one.
 - Sequence: Always after any requested edits, so the guide shows the finished design.
 - Sequence: Use the signed-in person’s saved design. Wait for any requested save to finish.
 
-## crafti_geometric_edit
+## crafti_geometric_edit (geometricEdit)
 
 Resizes one or more dimensions of one connected component while keeping its parts joined. It asks when the intended dimension is unclear and measures the result.
 
@@ -123,7 +123,7 @@ Resizes one or more dimensions of one connected component while keeping its part
 - Sequence: widen-then-copy: runs before newEditDesign (revised copy) when the resized part is then duplicated ('twice as wide... add another')
 - Sequence: resize-first: frame resized before newEditDesign (revised copy) adds attachments (cold frame then hinged lid; 400mm then bracing)
 
-## crafti_get_parts_list_dimensions
+## crafti_get_parts_list_dimensions (getPartsListDimensions)
 
 Shows the parts list for your design and its overall size, or the size of one part of it. It can also estimate costs and link to the PDF option in Crafti.
 
@@ -141,7 +141,7 @@ Shows the parts list for your design and its overall size, or the size of one pa
 - Sequence: Combine independent requested outputs for the same scene state. partsList requests the list; component and overall measurements alone do not open UI.
 - Sequence: Measure before edits when explicitly asked for the original size, after edits when asked for resulting size. Never add an unsolicited measurement step to a resize.
 
-## crafti_group_parts
+## crafti_group_parts (groupParts)
 
 Puts the parts you pick into a named group in your parts list.
 
@@ -154,7 +154,7 @@ Puts the parts you pick into a named group in your parts list.
 - Sequence: Use one call for the whole selected set. Never mix targetComponent with partIds.
 - Sequence: Resolve component membership from current geometry, or bind exact scene instance IDs. Named persistent groups do not define geometry components.
 
-## crafti_how_do_i
+## crafti_how_do_i (howDoI)
 
 Answers questions, finds tutorial articles, or hands scoped editor actions to the editor request flow.
 
@@ -171,7 +171,7 @@ Answers questions, finds tutorial articles, or hands scoped editor actions to th
 - Sequence: always after the work steps in a mixed plan — work-then-answer is the canonical order
 - Sequence: never a prerequisite: even a question about the very operation being done does not gate it
 
-## crafti_make_cut
+## crafti_make_cut (makeCut)
 
 Cuts one board, piece of lumber or tube the way you ask, like an angled end or a notch. It asks which face or end when that's unclear and can show you a preview first. For holes in plain round pipe, it can ask to make a separate custom part.
 
@@ -187,7 +187,7 @@ Cuts one board, piece of lumber or tube the way you ask, like an angled end or a
 - Sequence: Surgical only: one part per step. The same cut on several parts means several steps, one per part.
 - Sequence: Bind intent plus a described part; the partId only from evidence. Parts created earlier in the same plan are described, not given IDs.
 
-## crafti_move_parts
+## crafti_move_parts (moveParts)
 
 Moves the parts you name by the distance and direction you give, from where they are now. It checks that each one got there.
 
@@ -204,7 +204,7 @@ Moves the parts you name by the distance and direction you give, from where they
 - Sequence: Bind parts {description, partIds?} and moves [{direction, distance, unit}]. Directions are fixed world directions (right, left, up, down, front, back), never the camera's. Parts created earlier in the same plan are described, not given IDs.
 - Sequence: One step per set of parts that moves by the same distance; several objects moving the same way go in one step.
 
-## crafti_new_edit_design
+## crafti_new_edit_design (newEditDesign)
 
 Builds the design you asked for from real parts, joined together, starting from a reference it checks first. When it changes something already in your design, it asks whether to replace the original.
 
@@ -213,7 +213,7 @@ Builds the design you asked for from real parts, joined together, starting from 
 - Not for: just adding one part to a saved design, even if it must fit or attach to existing parts → crafti_new_part
 - Not for: a 2D drawing, diagram, cut file or written plan with no 3D design asked for → answerOrWrite
 
-## crafti_new_part
+## crafti_new_part (newPart)
 
 Adds the requested part from the catalog or makes a new one. When this call owns placement, it can position the new part relative to an existing object in the same run.
 
@@ -223,7 +223,7 @@ Adds the requested part from the catalog or makes a new one. When this call owns
 - Not for: 'Do you have X?' → customRequest (catalog lookup)
 - Sequence: Use the requested position during creation when available. Use connectTo only for a physical connector joint.
 
-## crafti_position_parts
+## crafti_position_parts (positionParts)
 
 Places parts where you ask, like on the desk or next to the lamp, then checks from fresh pictures that they ended up there. It doesn't turn or resize parts.
 
@@ -240,7 +240,7 @@ Places parts where you ask, like on the desk or next to the lamp, then checks fr
 - Sequence: Bind intent plus moving and reference objects with descriptions. Add partIds only when already known. After creation, describe the new object in moving; never leave a checkpoint to patch IDs from the creation receipt. Run only after the creation succeeds.
 - Sequence: One step per rigid moving group. Moving and reference targets must resolve to disjoint parts; the entire moving group travels together.
 
-## crafti_remove_parts
+## crafti_remove_parts (removeParts)
 
 Removes the parts you pick from your design. Your saved parts library isn't affected.
 
@@ -257,7 +257,7 @@ Removes the parts you pick from your design. Your saved parts library isn't affe
 - Sequence: Runs after a newEditDesign revised copy ONLY when the user explicitly asks to remove the original component; never chained on its own.
 - Sequence: One step per design: every part to delete goes into one partIds array (1 to 200 ids), never a step per part.
 
-## crafti_repeat_pattern
+## crafti_repeat_pattern (repeatPattern)
 
 Makes copies of a part or group in a row in the direction you name, or scatters them at random. You choose how many copies and how far apart they are.
 
@@ -274,7 +274,7 @@ Makes copies of a part or group in a row in the direction you name, or scatters 
 - Sequence: One repeatPattern call contains the whole selected set and every additional repeat; do not create a step per part or per repeat.
 - Sequence: Line: choose a WORLD direction name (left/right/top/bottom/front/back or a diagonal such as front-right). The flow resolves the closest of six selected-box Nx directions from current geometry; no vector lookup is needed. These are not pixel directions or Nx dashed-line colors.
 
-## crafti_rotate_parts
+## crafti_rotate_parts (rotateParts)
 
 Turns the parts you name to face the way you asked. It then checks the result from a fresh view and corrects it if needed.
 
@@ -291,7 +291,7 @@ Turns the parts you name to face the way you asked. It then checks the result fr
 - Sequence: Provide intent and parts {description, partIds?}: partIds only from current part evidence, omitted for parts made earlier in the plan (the flow resolves the description from the current scene when the step runs). Use disjoint referenceParts IDs when the intent refers to a fixed object; omit for a self-contained WORLD goal.
 - Sequence: One step per component or set of parts that needs the same rigid rotation: describe the whole object (or list every member ID) in parts instead of scheduling one call per member. Default group-center keeps the set together. Each-center is allowed only for an explicit request to rotate every part independently.
 
-## crafti_save_design
+## crafti_save_design (saveDesign)
 
 Save your own design in place or an unsaved design as new.
 
@@ -302,7 +302,7 @@ Save your own design in place or an unsaved design as new.
 - Sequence: Save after requested edits are verified complete; stop or replan after partial, mocked-only, or failed creation.
 - Sequence: An owned saved design stays active with the same ID. Saving an unsaved scene creates and activates a new owned design; later steps use that target.
 
-## crafti_set_camera_design_view
+## crafti_set_camera_design_view (setCameraDesignView)
 
 Checks a temporary camera angle. Chat previews and the design link keep their usual views.
 
@@ -316,7 +316,7 @@ Checks a temporary camera angle. Chat previews and the design link keep their us
 - Sequence: Use on an existing nonempty scene, saved or unsaved. Resolve full part IDs and component anchorPartId from current evidence; do not invent them.
 - Sequence: For a relative zoom/orbit keep framing:"current". For refitting at the existing angle use view:"CURRENT". Fit mode without a view defaults to FRONT_RIGHT.
 
-## crafti_set_dimensions
+## crafti_set_dimensions (setDimensions)
 
 Sets exact sizes for the parts you name, like a board's length or width. It can also size a part to fit another one, like a shelf inside a cabinet.
 
@@ -333,7 +333,7 @@ Sets exact sizes for the parts you name, like a board's length or width. It can 
 - Sequence: One step for all the parts that change size together; list each part once with every size it needs.
 - Sequence: Part evidence gives each part's geometry.resizableAxes: send only those axes (an empty list means the part cannot be resized; for a fitting, swapParts instead).
 
-## crafti_set_render_options
+## crafti_set_render_options (setRenderOptions)
 
 Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. The parts stay as they are.
 
@@ -348,7 +348,7 @@ Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. T
 - Sequence: Apply after geometry changes when floorVerticalOffset:auto should align to the current parts.
 - Sequence: Check the final save result. Line art lasts only for this session.
 
-## crafti_swap_parts
+## crafti_swap_parts (swapParts)
 
 Replaces one kind of part in your design with another from the catalog, asking which ones when you only gave a number. The result says what was replaced with what.
 
@@ -365,7 +365,7 @@ Replaces one kind of part in your design with another from the catalog, asking w
 - Sequence: Pass intent with the person's own words for every swap; it is the only input needed. Do not look up catalog IDs, plan a newPart step for a catalog part, or choose instances for this flow: it searches the catalog and asks which instances itself.
 - Sequence: Bind sourcePartId, targetApiTypeId or partIds only when they are already exactly known; they are kept as given.
 
-## crafti_texture_parts
+## crafti_texture_parts (textureParts)
 
 Gives the parts you pick a finish from the catalog, like oak or brushed steel, or removes one. Parts that can't take a finish are left as they are and listed.
 
@@ -380,7 +380,7 @@ Gives the parts you pick a finish from the catalog, like oak or brushed steel, o
 - Sequence: Use one call for the entire selected part set. Never mix targetComponent, partIds and visualReference: exactly one.
 - Sequence: Supply textureDescription so the internal agent can choose a verified ID from the current snapshot; do not guess IDs.
 
-## crafti_undo_redo
+## crafti_undo_redo (undoRedo)
 
 Undoes what the AI's last request changed, or undoes/redoes your last single change to the design.
 
@@ -395,7 +395,7 @@ Undoes what the AI's last request changed, or undoes/redoes your last single cha
 - Sequence: Use one action per call; the operation checks availability internally. For 'undo what you (the AI) did', use undoByInitiator with no target; it asks the user itself if a later change is in the way.
 - Sequence: A new recorded edit clears redo. Nothing available is an explained failure, not a mutation.
 
-## crafti_upload_background_image
+## crafti_upload_background_image (uploadBackgroundImage)
 
 Set or replace the saved background. Upload the picture on the Crafti page when asked. The 3D parts stay as they are.
 

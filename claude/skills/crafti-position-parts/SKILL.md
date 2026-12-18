@@ -3,9 +3,7 @@ name: crafti-position-parts
 description: Place parts next to or on top of others without turning them. Has each phase's task, criteria and answer format for the crafti_position_parts tool. Use whenever a crafti_position_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type `/mcp` and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
-
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
 # positionParts (`crafti_position_parts`)
 
@@ -14,6 +12,8 @@ Places parts where you ask, like on the desk or next to the lamp, then checks fr
 ## Run
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_position_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
+
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
 
 ## Core rules
 
@@ -85,16 +85,37 @@ Overview: Provide required intent plus moving and reference objects, each with a
 - Referencing the whole object when moving one of its own parts → reference the neighbouring part(s) instead; the object's box already contains the moving part
 - 'Plug the elbow into the tee' → connectParts (a joint, not a placement)
 
-**Answer ahead (optional).** This phase's call may also carry the answer of phase `position_parts_verify.read_request`: add `ahead` = `{"position_parts_verify.read_request": <that phase's answer>}` (its "Answer shape"). Phase `position_parts_verify.read_request` reads `data["inputs.intent"]` and `data["inputs.settledClarifications"]`, which Crafti fills from the inputs you choose here and the design shown. Send it only when what you already have answers that phase as well as its own data would; otherwise send this phase's answer alone. Crafti checks it against that phase's own answer shape when the run gets there and uses it then (a later result says `"ahead": {"<phase>": "used"}`); if it does not fit, that phase comes back as usual (`"not used: …"`) and nothing is lost. The first call (with `request`) may carry the same `ahead`.
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["intent","moving","reference"],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["intent","movingParts","referenceParts"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Optional bounded clarification for an unresolved intent or described target"},"contactParts":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":["object","null"],"description":"Optional; leave it unset unless the request means the moving object to rest in, stand in, fill around or join objects other than the reference (for example a pl"},"intent":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string","description":"Required complete placement goal in plain language, including direction, distance, alignment and keep constraints"},"moving":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object","description":"Object or subset to move together"},"preview":{"type":"boolean","description":"Optional, false by default"},"reference":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object","description":"Fixed object or subset to place it relative to"},"referenceTurn":{"enum":["ask","yes","no"],"type":"string","description":"Optional; leave it unset"}}}
-```
+**Answer ahead (optional).** This phase's call may also carry the answer of phase `position_parts_verify.read_request`: add `ahead` = `{"position_parts_verify.read_request": <that phase's answer>}` (its "Answer shape", in its section at the end of this Skill). Phase `position_parts_verify.read_request` reads `data["inputs.intent"]` and `data["inputs.settledClarifications"]`, which Crafti fills from the inputs you choose here and the design shown. Send it only when what you already have answers that phase as well as its own data would; otherwise send this phase's answer alone. Crafti checks it against that phase's own answer shape when the run gets there and uses it then (a later result says `"ahead": {"<phase>": "used"}`); if it does not fit, that phase comes back as usual (`"not used: …"`) and nothing is lost. The first call (with `request`) may carry the same `ahead`.
 
 ## position_parts.ask_spot
 
 _Step "Ask about the taken spot" of the position-parts flow._
 
 Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+
+## position_parts_verify.read_request
+
+_Step "Read the placement request" of the position-parts-verify flow._
+
+_Its answer may already have come with phase `position_parts.choose_inputs` (`ahead`); then this phase does not come back._
+
+**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
+
+Read ONE placement request. You see only its words: you cannot see the objects, and you must not guess what they are, what shape they have or how they stand.
+REQUEST: `data["inputs.intent"]`
+ANSWERS THE PERSON ALREADY GAVE: `data["inputs.settledClarifications"]`
+
+Say whether the request is a plain side-by-side placement that measured boxes alone can carry out.
+relation is "beside" only when every clause fits: the moving object goes next to, beside or to one side of the fixed object (right, left, in front, behind, or any side); it does not go on, onto, in, into, under, over, above, below or between anything, or against a top or bottom; no turning, standing, lying, laying flat, upright, tilting or facing is asked of either object; any stated distance is the clear gap between the facing sides; alignment is at most which levels line up (bottoms, centres or tops) and at most one flush side along the other horizontal direction. "Clear of it", "not touching" or "with some space" is beside with no stated distance. Otherwise, or when unsure, relation is "other".
+side: the WORLD side of the fixed object the moving object goes to: right (+X), left (-X), front (+Z), back (-Z), or any when no side is stated.
+gapMeters: the stated clear gap in metres (0 for touching or against it side to side); null when no distance is stated.
+vertical: bottom unless the request says the centres or the tops line up.
+across: center unless the request names one flush side along the other horizontal direction: front or back when side is right or left; left or right when side is front or back.
+For relation "other" return side any, gapMeters null, vertical bottom, across center.
+reason: one short sentence.
+
+**Answer shape** (`answer` for this phase):
+
+```json
+{"additionalProperties":false,"properties":{"across":{"enum":["center","left","right","front","back"],"type":"string"},"gapMeters":{"type":["number","null"]},"reason":{"type":"string"},"relation":{"enum":["beside","other"],"type":"string"},"side":{"enum":["right","left","front","back","any"],"type":"string"},"vertical":{"enum":["bottom","center","top"],"type":"string"}},"required":["relation","side","gapMeters","vertical","across","reason"],"type":"object"}
+```

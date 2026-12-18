@@ -15,6 +15,8 @@ Save your own design in place or an unsaved design as new. Edits save to the sel
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_save_design` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -69,12 +71,6 @@ Overview: Use for an explicit save, save-and-rename, or saving completed request
 
 - Create an independent variation without changing the original.
 
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"designDescription":{"maxLength":200,"type":"string","description":"Optional few words saying what the design is (\"wooden dog house\")"},"name":{"anyOf":[{"maxLength":140,"minLength":1,"type":"string"},{"type":"null"}],"description":"Optional design title, trimmed to 1–140 characters"},"proposedName":{"maxLength":200,"type":"string","description":"Optional name the caller proposes for a design that has no title of its own (never saved, or saved as untitled)"}}}
-```
-
 ## save_design.propose_name
 
 _Step "Propose a name for a new design" of the save-design flow._
@@ -93,8 +89,3 @@ Its parts, as counts by catalog name: `data["steps.prepare_design.output.partSum
 
 The result's pictures are this step's pictures (steps.prepare_design.artifacts.thumbnail), in that order.
 
-**Answer shape** (`answer` for this phase):
-
-```json
-{"additionalProperties":false,"properties":{"name":{"anyOf":[{"maxLength":80,"minLength":1,"type":"string"},{"type":"null"}]}},"required":["name"],"type":"object"}
-```

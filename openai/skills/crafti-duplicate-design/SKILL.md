@@ -15,6 +15,8 @@ If the first result has `data.status` = `blocked`, give only `data.message` and 
 
 1. First call: `request` (the person's words), and `design` (ID or link) when the request is about a design. 2. Each result names the pending `phase`; do that phase's section and call `crafti_duplicate_design` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -69,10 +71,4 @@ Overview: Duplicate before edits when creating a variant that preserves the orig
 **Bad examples**
 
 - Duplicate only these two legs inside this design.
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":[],"properties":{"designDescription":{"maxLength":200,"type":"string","description":"Optional few words saying what the design is (\"wooden dog house\")"},"name":{"anyOf":[{"maxLength":140,"minLength":1,"type":"string"},{"type":"null"}],"description":"Optional design title, trimmed to 1–140 characters"}}}
-```
 

@@ -13,6 +13,8 @@ Moves the parts you name by the distance and direction you give, from where they
 
 1. First call: `request` (the person's words) and `design` (ID or link). 2. Each result names the pending `phase`; do that phase's section and call `crafti_move_parts` again with `runId`, `phase`, `phaseId` and `answer`. 3. Phases `question`, `working` and `done` are described in the **crafti-shared-phases** Skill: relay a `question` exactly as the flow asks it and never pick an option for the person; at `done`, report only what the result says and give `data.design.url`.
 
+The result of a phase carries the rest: `data.answerFormat.schema` is the shape its `answer` must fit, and `data.answerFormat.guide`, when present, is the phase's full task. Read every page of the result first, then follow both.
+
 ## Core rules
 
 - FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
@@ -74,10 +76,4 @@ Overview: Moves existing parts by a distance in a direction from where they are 
 - "Put the plant 30 cm to the right of the bench" → positionParts (relative to the bench)
 - Converting the distance to metres or adding several moves into one → bind the person's own number and unit, one move per direction
 - Binding only one part of an object when the person means the whole object → list every part of it, or describe it and leave partIds out
-
-**Answer shape**:
-
-```json
-{"type":"object","additionalProperties":false,"required":["moves","parts"],"properties":{"clarification":{"additionalProperties":false,"properties":{"requestText":{"maxLength":4000,"minLength":1,"type":"string"},"scope":{"additionalProperties":false,"properties":{"affectedPartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true},"referencePartIds":{"items":{"minLength":1,"type":"string"},"type":"array","uniqueItems":true}},"required":["affectedPartIds","referencePartIds"],"type":"object"},"unresolvedFields":{"items":{"enum":["partIds"]},"minItems":1,"type":"array","uniqueItems":true}},"required":["requestText","scope","unresolvedFields"],"type":["object","null"],"description":"Optional scene-linked clarification {requestText, scope:{affectedPartIds (candidate parts to move), referencePartIds: []}, unresolvedFields: [partIds]}"},"moves":{"items":{"additionalProperties":false,"properties":{"direction":{"enum":["right","left","up","down","front","back"]},"distance":{"exclusiveMinimum":0,"type":"number"},"unit":{"enum":["m","cm","mm","in","ft"]}},"required":["direction","distance","unit"],"type":"object"},"maxItems":6,"minItems":1,"type":"array","description":"Required 1 to 6 {direction, distance, unit}: the person's own number and unit (m, cm, mm, in, ft) and a fixed world direction (right, left, up, down, front, bac"},"parts":{"additionalProperties":false,"properties":{"description":{"maxLength":4000,"minLength":1,"pattern":"\\S","type":"string"},"partIds":{"items":{"maxLength":256,"minLength":1,"type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["description"],"type":"object","description":"Required {description, partIds?}: what moves, in words (\"the plate\", \"both stools\", \"the chair's seat\")"}}}
-```
 
