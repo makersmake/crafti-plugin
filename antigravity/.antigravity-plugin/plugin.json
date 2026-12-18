@@ -2,7 +2,7 @@
   "name": "crafti-3d-design",
   "displayName": "Crafti 3D Design",
   "description": "Design your plumbing, electrical, woodworking or any construction project using real parts.",
-  "version": "1.0.14",
+  "version": "1.0.18",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Design a simple step stool made from 2x4s.",

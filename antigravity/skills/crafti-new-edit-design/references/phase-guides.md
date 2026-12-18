@@ -24,25 +24,25 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: new-edit-design/classify_joint_overlay
 - kind: check
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### pick
 
 - steps: new-edit-design/elect_pick, new-edit-design/elect_repick
 - kind: reasoning
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### draft_review
 
 - steps: new-edit-design/review_draft
 - kind: check
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### draft_fix
 
 - steps: new-edit-design/design_plan
 - kind: check
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### replace
 
@@ -53,13 +53,13 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: create-reference-design/produce_reference_design, create-reference-design-concept-round/author_concept, create-reference-design-concept-round/revise_concept
 - kind: check
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### polish
 
 - steps: create-reference-design/polish_concept
 - kind: check
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### concept_review
 
@@ -80,7 +80,7 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: create-reference-design-finished-round/revise_polish, create-reference-design-finished-round/revise_revision, create-reference-design-finished-round/repair_revision
 - kind: check
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
 
 ### revision_review
 
@@ -99,4 +99,4 @@ A result whose `data.repair` is set is the same phase again: Crafti checked your
 
 - steps: new-edit-design-cid-repair/elect_cid_repair
 - kind: reasoning
-- guide: in the result
+- guide: `references/build.md` or `references/reference_design.md`, section of the step
