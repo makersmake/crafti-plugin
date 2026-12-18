@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.13 (2026-12-18)
+
+The Claude plugin has a new name: **Crafti Design**.
+
+- Claude: the plugin is now called Crafti Design. If you have the old Crafti plugin, remove it and add Crafti Design. Your saved designs stay in your Crafti account.
+- Claude Code: run `claude plugin marketplace update crafti`, then `claude plugin install crafti-design@crafti`.
+- ChatGPT, Codex and Antigravity: nothing changes but the version number. You don't need to update.
+- Includes all 1.0.12 updates.
+
 ## 1.0.12 (2026-12-18)
 
 A much smaller plugin.

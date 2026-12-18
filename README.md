@@ -6,8 +6,10 @@ Design 3D projects in chat. Change a saved design, get a parts list or see how t
 
 Keep your existing connection and start a new chat after updating.
 
+- **Claude, from 1.0.12 or earlier** The Claude plugin used to be named Crafti and is now **Crafti Design**. If you have the old one, remove it and add Crafti Design; your saved designs stay in your Crafti account.
+- **Claude Code, from 1.0.12 or earlier** Run `claude plugin marketplace update crafti`, then `claude plugin install crafti-design@crafti`. If `claude plugin list` still shows `crafti@crafti`, run `claude plugin uninstall crafti@crafti`. Start a new session and sign in with `/mcp` if asked.
 - **Claude** Directory installs update automatically. For a ZIP, upload the new Claude ZIP and choose Replace if prompted. For GitHub, check the marketplace for updates unless automatic sync is on.
-- **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti@crafti`. Restart or run `/reload-plugins`.
+- **Claude Code** With marketplace auto-update off, run `claude plugin marketplace update crafti`, then `claude plugin update crafti-design@crafti`. Restart or run `/reload-plugins`.
 - **ChatGPT and Codex** Directory installs update automatically. For a ZIP, choose Upload new version and select the new ZIP. Imported workspace marketplaces normally sync daily; an admin can choose Sync now.
 - **Codex CLI** To refresh a GitHub marketplace now, run `codex plugin marketplace upgrade crafti` and start a new session.
 
@@ -19,11 +21,13 @@ Sign in with your Crafti account when asked. A free account works.
 
 ### Claude
 
-Install **Crafti** from the Claude directory and connect your Crafti account, or use ZIP / GitHub below.
+Install **Crafti Design** from the Claude directory and connect your Crafti account, or use ZIP / GitHub below.
 
 1. **Remove the old one (only if you have it)**
 
    Remove your old Crafti connector, even if expired. Disconnect alone leaves it listed. In Plugins → Your plugins, remove the old plugin with … → Remove → Delete.
+
+   The Claude plugin used to be named Crafti and is now **Crafti Design**. If you have the old one, remove it and add Crafti Design; your saved designs stay in your Crafti account.
 
 2. **Download**
 
@@ -45,13 +49,13 @@ Install **Crafti** from the Claude directory and connect your Crafti account, or
 
    If you already asked for something, return to your chat and say continue. After a fresh install, you can start a new chat and ask “Use Crafti to design a garden bench.”
 
-For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti** and click **Add**. Continue with step 4 above.
+For GitHub, replace the ZIP steps with **Add marketplace > Add from a repository** under Plugins > Add. Paste https://github.com/makersmake/crafti-plugin. In **Discover**, select **Crafti Design** and click **Add**. Continue with step 4 above.
 
 For **Claude Code**, run these commands in a terminal and start a new session.
 
 ```sh
 claude plugin marketplace add makersmake/crafti-plugin
-claude plugin install crafti@crafti
+claude plugin install crafti-design@crafti
 ```
 
 ### ChatGPT and Codex
