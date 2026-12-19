@@ -23,8 +23,6 @@ What it covers and the fields of its first step: the tool's own description and 
 
 _Step "Ask before undoing later changes too"._
 
-**Task, criteria and answer format** (each `data[...]` is a value in the result's `data`):
-
 Something changed after the AI change the person asked to undo, so nothing more may be undone without asking.
 
 **The prepared question.** Crafti shows the person exactly one request itself (phase `question`): `data["steps.apply_history.output.askRequest"]`, verbatim (same question id, question, option ids and labels). Do not ask anything else or ask again. After their answer this phase comes back with `data.questionResult` (the askUser result); then send the step's answer.

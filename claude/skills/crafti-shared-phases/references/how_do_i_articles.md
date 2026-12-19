@@ -4,8 +4,6 @@
 
 _Step "Match request to tutorials" of the how-do-i-articles flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Match user's request to Crafty's tutorial library. Rank useful tutorials best first.
 - Evidence: each "gist", title, tags; shared tag or word with request is not enough.
 - Return only tutorials that directly teach requested capability or directly document its current limits or scope.

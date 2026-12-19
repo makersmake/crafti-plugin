@@ -22,8 +22,6 @@ What it covers and the fields of its first step: the tool's own description and 
 
 _Step "Propose a name for a new design"._
 
-**Task, criteria and answer format** (each `data[...]` is a value in the result's `data`):
-
 Name a design that has no title yet. Reply with a short, plain name a person would give it in their list of designs.
 
 - 2 to 6 words, at most 60 characters, title case.

@@ -1,12 +1,8 @@
 # swap_parts_plan
 
-Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there.
-
 ## swap_parts_plan.plan
 
 _Step "Choose the part types" of the swap-parts-plan flow._
-
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
 
 Work out ONE part swap in the current design from the request. You cannot change the design: you choose, parent swaps.
 REQUEST: `data["inputs.intent"]`
@@ -31,30 +27,16 @@ Decide:
    - partIds: whichSaidInRequest true → exactly those instance IDs, settled from the positions (x right, y up, z front, cm) and the labeled pictures; otherwise null. Never choose instances the request did not pick out.
 
 Return status resolved with sourceApiTypeId, targetApiTypeId, targetName, scope, count, whichSaidInRequest, partIds and a short plain reason.
-clarificationResult is the exact askUser result, or null when you did not ask.
-[T1:]
-clarificationResult must be the askUser result copied exactly: schemaVersion, askUserId, status and answers with the same values; never add fields (such as success) or change any value.
-[:T1]
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
 
-Note: the step text names the app's own operations (`searchPartsBatch`, `askUser`). On this connection a question to the person is sent as the `{"questions":[…]}` answer below (or Crafti shows a prepared question itself), a catalog search is the `{"search":{…}}` answer below; no other operation is available. Judge from `data` and the pictures; Crafti checks the answer after you send it.
-
-[T2:]
-**Asking the person.** Where a question is allowed, send `answer` = `{"questions":[…]}` (one question, 2–3 options). Crafti shows it and returns phase `question`; after the person's answer the same phase comes back with `data.questionResult`, and you then send the step's answer.
-[:T2]
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
 Left out of `data.searchResult` (not needed for the answer): `results[].result.hits[].axisGuide`, `results[].result.hits[].fixedAxes`, `results[].result.hits[].hasKnownCut`, `results[].result.semantic`, `results[].result.collection`. Long hit lists come as tables.
 
 **Searching the catalog.** Send `answer` = `{"search":{"queries":[{"id":"a","q":"…"},…]}}` with the phrasings asked for. Crafti runs the search and returns this phase again with `data.searchResult`; then send the step's answer, using only ids and names from that result.
 
-[T3:]
-`clarificationResult` is the person's answer copied exactly; Crafti fills it itself when you asked nothing in this step, and accepts the answer without it then.
-[:T3]
-
 ## swap_parts_plan.choose_parts
 
 _Step "Ask which parts" of the swap-parts-plan flow._
-
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
 
 The person asked: `data["inputs.intent"]`
 They want `data["steps.prepare_question.output.count"]` of the `data["steps.prepare_question.output.sourceName"]` parts replaced (count null = not stated), but did not say which. Ask, with the candidates highlighted in the scene.
@@ -73,10 +55,6 @@ After the answer:
 - Checklist answer: partIds = exactly the partIds of the chosen items' targets. Option: exactly that option's target partIds.
 - Typed answer: the candidate IDs it describes, using the positions; does not identify parts ("neither", "you choose", unclear) → status unresolved, partIds null.
 - askUser returns an error or no answer (question skipped, canceled, or answers are off in this run): final. Do not call askUser again and never write an answer yourself; return {"status": "unresolved", "reason": "The question about which parts to replace was not answered; nothing was swapped.", "partIds": null, "clarificationResult": null}.
-[T1]
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight), in that order.
 
-Note: the step text names the app's own operations (`askUser`). On this connection a question to the person is sent as the `{"questions":[…]}` answer below (or Crafti shows a prepared question itself); no other operation is available. Judge from `data` and the pictures; Crafti checks the answer after you send it.
-
-[T2]
-[T3]
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.

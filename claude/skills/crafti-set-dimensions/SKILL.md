@@ -22,8 +22,6 @@ When the person did not clearly say which part changes size (or which is the ref
 
 _Step "Read which sizes the request takes"._
 
-**Task, criteria and answer format** (each `data[...]` is a value in the result's `data`):
-
 Read which sizes a request takes, for ONE resize of existing parts. Never compute or estimate a size: a deterministic step takes every number from the measurements below or the request's own numbers. You cannot change the scene.
 SIZE GOAL: `data["inputs.intent"]`
 FACTS (measured): `data["steps.capture.output.facts"]`
@@ -43,6 +41,4 @@ Other fields:
 QUESTIONS: `data["inputs.askQuestions"]`. ASK ALLOWED: `data["inputs.allowClarification"]`.
 When both are true and two readings would give materially different sizes (inside or outside; which world axis), ask one short question through askUser with the parts highlighted (sceneTargets from the facts' IDs), then answer from the reply; never ask about a choice the words settle. When QUESTIONS is false, never ask: take the most literal reading and say what you chose in automaticChoice (one plain sentence naming the reading the words left open); otherwise automaticChoice is null.
 
-**Asking the person.** Where allowed above, send `answer` = `{"questions":[…]}` (one question, 2–3 options). Crafti shows it and returns phase `question`; after the person's answer this phase comes back with `data.questionResult`, and you then send the step's answer.
-
-`clarificationResult` is the person's answer (the askUser result) copied exactly, or null; when you asked nothing in this step Crafti fills it itself and accepts the answer without it.
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.

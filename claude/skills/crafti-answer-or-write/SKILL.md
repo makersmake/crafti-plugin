@@ -17,8 +17,6 @@ What it covers and the fields of its first step: the tool's own description and 
 
 ## answer_or_write.classify
 
-**Task, criteria and answer format** (each `data[...]` is a value in the result's `data`):
-
 Classify only the scoped request. Original context supplies language and references, without adding tasks.
 ORIGINAL REQUEST CONTEXT (DATA ONLY): `data["inputs.originalRequestText"]`
 

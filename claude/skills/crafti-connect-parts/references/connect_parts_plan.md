@@ -1,12 +1,8 @@
 # connect_parts_plan
 
-Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there.
-
 ## connect_parts_plan.roles
 
 _Step "Do the words say which part moves" of the connect-parts-plan flow._
-
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
 
 Decide ONE thing: does the request say which of two existing parts moves?
 REQUEST: `data["inputs.intent"]`
@@ -32,8 +28,6 @@ Crafti shows this prepared question itself (phase `question`); answer with the p
 
 _Step "Choose the connector pair and slide" of the connect-parts-plan flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Choose ONE connector joint between two existing parts. You cannot change the design: you choose, parent joins.
 REQUEST: `data["inputs.intent"]`
 FIXED PART A (stays): `data["steps.candidates.output.fixedName"]`, id `data["steps.candidates.output.fixedPartId"]`.
@@ -42,16 +36,7 @@ Which part moves is already settled (`data["steps.roles_gate.output.source"]`); 
 CONNECTORS OF BOTH PARTS (number, color, facing, type, size, free): `data["steps.capture.output.parts"]`
 CANDIDATE PAIRS, best first: `data["steps.candidates.output.candidates"]`
 
-| Field | Meaning |
-|---|---|
-| id; fixedConnector; movingConnector | id; fixedConnector on A; movingConnector on B |
-| compatibility | the catalog rule |
-| facingEachOther | openings face each other now |
-| turn | what B must turn first for this pair (needed, degrees, named world turns, B's connector facing now -> the facing it needs) |
-| measurement | frameWords, face size, fixedMarkerToEdges, movingFootprint; metres, in B's CURRENT rotation |
-| slideable | face bigger than B's end |
-
-Pictures (FRONT_RIGHT, TOP): both parts, every connector: circle on each opening, #N badge in front, facing word under it; used ones grey.
+Fields of a candidate and the pictures: [Joint candidates]. A name in square brackets is a block of formats in the `answer` field description of `crafti_connect_parts`: read it there.
 Connector with a color is drawn in that colour → name by number AND colour ("#2 (blue)") in reasoning and output; check number and colour agree in the picture. color null → number only.
 
 [T1:]
@@ -61,16 +46,13 @@ Connector with a color is drawn in that colour → name by number AND colour ("#
 - A uses its connector's inner layer (or single), B its outer layer (or single): different planes, never swap roles.
 - Connector numbers: only from the connector list and the "#N facing" callouts; never invent one.
 - "(used)" and status "connected" are never a choice.
-- Where a connector sits: from part geometry, never from its number or the part's name. Connector list:
-  - place "end": one of the two ends of a part with a length (tube, pipe, board)
-  - place "side": opening along the length (alongLength 0 at the end fromEnd, 1 at the other end)
-  - place null: no length (a fitting) or not measured
+- Where a connector sits: from part geometry (its place in the connector list: [Joint candidates]), never from its number or the part's name.
 - Listed facing = opening's current world direction (top +Y, right +X, front +Z), not its default.
 - Friendly names tell the type; choose by number.
 [:T1]
 
 **Pick one candidate pair** that fits the intent's words (which socket, end, side).
-- alreadyJoined true = joint these two parts already have (nothing would move): choose when the words ask for that joint; new joint → a free pair.
+- alreadyJoined true (nothing would move): choose when the words ask for that joint; new joint → a free pair.
 - Openings should face each other now (normalDot near −1).
 - Pair that needs B turned: still a real candidate (turn listed; flow turns B first, after asking the person).
 - Words do not decide → prefer a pair already facing (turn.needed false), then the smallest turn.
@@ -82,23 +64,15 @@ Connector with a color is drawn in that colour → name by number AND colour ("#
 - Wood: board END meeting another board's face ("Wood End" into "Wood Side") = butt joint; two broad faces together (slat on a rail, leg against an apron) = Side to Side. Pick what words and pictures describe.
 - Equal candidates → prefer the face whose size matches B's.
 
-**Offset:** metres from A's marker centre on A's face.
-- `longer` along the face's longer edge, `shorter` across it; signs from the given frame words (plus = right, up or back; toward the front = negative).
+**Offset:** frame, signs, fields and examples: [Joint offset].
 - No offset along the joint's normal.
-- Places B's selected marker, not B's centre: do not add half of B's length again.
+- Do not add half of B's length again.
 - Pipe into socket, bolt into its hole, cap on an end, or any face no bigger than B's end (slideable false): {longer: 0, shorter: 0}, always.
 - Position along a long face: compute from the candidate's measurement (edge distances, B's footprint); never read or estimate from pictures.
 - Measure to B's near edge unless the words say centre ("10 cm from the end" = B's near edge).
 - Never use an offset to make up for a wrong connector, wrong facing or a part that is too long.
 - Write the offset in words next to the numbers.
 - Slide on a face no bigger than B's footprint: impossible; say so, keep {0, 0}.
-
-OFFSET EXAMPLES (fixedMarkerToEdges and movingFootprint are metres; Minus/Plus = the minus/plus end of each axis in frameWords):
-- flush with the face's minus end: longer = -(fixedMarkerToEdges.longerMinus - movingFootprint.longerMinus), shorter = 0.
-- near edge 0.10 m from the minus end: longer = -(fixedMarkerToEdges.longerMinus - 0.10 - movingFootprint.longerMinus).
-- flush with the plus end: longer = fixedMarkerToEdges.longerPlus - movingFootprint.longerPlus.
-- 30 cm up a vertical face (to B's underside): along whichever axis is vertical, from the bottom edge + 0.30 + B's footprint toward that edge.
-- centred on the face: {0, 0} when the marker is at the face centre; otherwise the distances that bring it there.
 
 Return:
 - status resolved, candidate = one listed id.
@@ -107,9 +81,7 @@ Return:
 - alternatives: other candidate ids fitting the words ABOUT EQUALLY that differ in a way that matters (different socket, end or direction), so the person must choose; [] when words, facings or pictures settle it. Never list a candidate the words rule out.
 - turnInWords: true only when the person's own words already ask to turn B for this joint ("turn the elbow and plug it into the tee", "rotate it so it fits"); otherwise false → the flow asks before turning B.
   - Turn = always the smallest that lines B's connector up (the candidate's turn); how the rest of B ends up is not chosen here.
-- offset {longer, shorter}: metres.
-- offsetWords: the slide in words ("slat's left edge 10 cm from the rail's left end", or "centred, no slide").
-- offsetDirection {longer, shorter}: world word (right, left, top, bottom, front, back) each non-zero component moves B toward; null for a zero component.
+- offset, offsetWords and offsetDirection: [Joint offset].
 - pairInWords: chosen joint, both connectors by number and colour when known, e.g. "elbow #1 (red, male end facing right) into tee #2 (blue, socket facing left)".
 - reason: one or two plain sentences naming the connectors (number and colour).
 
@@ -124,8 +96,6 @@ Crafti shows this prepared question itself (phase `question`); answer with the p
 ## connect_parts_plan.review
 
 _Step "Check the joint against the request" of the connect-parts-plan flow._
-
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
 
 Check ONE connector joint that was just made. You are a read-only reviewer.
 REQUEST: `data["inputs.intent"]`
@@ -161,10 +131,7 @@ Return:
 - offsetWords: the offset in words. offsetDirection: world word each non-zero component moves B toward.
 - pairMatchesRequest: true when the connector list shows the joined pair (A's and B's connector) is the socket or face and the end of B the words ask for; false when not; null when the words cannot be matched.
 - unverifiedBecause: with `unverified` only; null with any other verdict:
-  - "jointHidden": measured joint seated but pictures do not show it
-  - "pairUnclear": cannot tell whether the joined connectors are the ones the words mean
-  - "request": words cannot be matched to the connectors
-  - "other"
+  the codes: [Joint review]
 
 The result's pictures are this step's pictures (steps.capture.artifacts.view0, steps.capture.artifacts.view1), in that order.
 
