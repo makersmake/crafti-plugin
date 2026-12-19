@@ -24,6 +24,8 @@ Choose sidebar or PDF: Crafti shows this prepared question itself (phase "questi
 
 The sections custom_request.feasibility, custom_request.confirm_app and custom_request.reply are in references/custom_request_feasibility.md. The custom_request_action sections, with the guides for labels and adjustable designs, are in references/custom_request_action.md.
 
+A name in square brackets such as [Script grammar] is a block in the "answer" field description of crafti_custom_request: read it there, also in a run of crafti_how_do_i (load that tool's description if it is not loaded; do not call it for this).
+
 ## custom_request.understand
 
 _Step "Read the request" of the custom-request flow._
@@ -132,10 +134,8 @@ Two PRIMARY supported paths; neither is app_how_to:
 
 ## Script methods
 
-APP CRAFTYSCRIPT DIRECTORY: the toolbox in the result's "data". understand gets no toolbox: there, read the names in the section "CraftyScript method names".
-In one-off scripts, use cs.help(name) for details or cs.help(page) for the index.
-- 277 closed: see method help for denial reasons.
-Use only the methods allowed for the selected execution mode. Closed methods are unavailable to one-off scripts. Existing consent and exact scope are required for writes.
+APP CRAFTYSCRIPT DIRECTORY: the toolbox in the result's "data". understand gets no toolbox: there, read [Method names]. Method help and closed methods: [Script forms].
+Use only the methods allowed for the selected execution mode. Existing consent and exact scope are required for writes.
 
 ## Clarification cards
 
@@ -180,11 +180,3 @@ Use only the methods allowed for the selected execution mode. Closed methods are
 - Hide the editor’s size display → oneOff, guidanceKind:null, unsupportedReason:null, empty scope and partIds. Takes no part, changes no geometry, leaves the ruler as it is.
 - Adding individual text labels still uses the drawing path.
 - Remove drawn labels from an earlier run → oneOff with unsupportedReason:null so feasibility can name the specific limitation. A new one-off cannot clear another run’s labels: do not propose cs.draw.clear for that or claim they were removed. Labels still visible and adding them was the latest edit → explain that the person can use Undo. cs.draw.clear remains available for drawings of the current execution owner.
-
-# CraftyScript method names
-
-For custom_request.understand. One-off methods, names only.
-
-Read: canScale, checkCut, copySceneParts, findCatalogParts, getAccountCapabilities, getAlignmentConfig, getAllParts, getBoxSpatialData, getBoxSpatialStatus, getCatalogLink, getColor, getConnectedMarkers, getConnections, getConnectorRelationships, getConnectorsCompatibility, getCutPlan, getDesignUnit, getDesignView, getDimensions, getFacings, getFreeConnectorsOfParts, getFreeMarkers, getLiveFaceAlignmentPoint, getPart, getPartCount, getPartIds, getPartInfo, getPartLengthChangeCapabilities, getPosition, getRotation, getScaleCapabilities, getSceneMarkerWorldPosition, getSceneName, getSelectedParts, getVisibility, hasPart, help, inspectPlacement, isBusy, isInitialized, isMarkerConnected, isSaveInProgress, isVisible, listConnectionOptions, listCutFaces, listCutShapes, listDesigns, listFancyRenders, listPartGroups, listParts, listSceneParts, listUserPartVersions, listUserParts, measureContainerInterior, measureCutEdge, measureRuler, measureSceneConnection, openAccountPanel, openAssemblyGuidePage, openBillingPanel, openHelpTopic, probeCut, readDesignDimensions, readPartsCost, resolveCatalogFilters.
-
-Write: alignFaces, alignMesh, applyAlignmentConfig, applyCut, applyGeometryChangesGivenPartLengthChange, applyShapeShift, captureDesignImage, checkSnapConnections, clearBackgroundImage, clearSelection, colorParts, connectSceneParts, connectTo, copyAlignment, copyPosition, copyRotation, copyScale, deletePart, disconnectParts, downloadFancyRender, draw.clear, draw.text, duplicateParts, exportDesign, fitView, focusOnGroup, groupParts, hide, movePart, openCatalog, pasteSceneParts, randomPattern, removeCut, removeSceneParts, renameGroup, rotate, rotatePart, rotateParts, saveCutShape, scalePart, scalePartByFactor, selectParts, selectPartsInRegion, setAssistantPaneOpen, setAutofocus, setColor, setDesignUnit, setDesignView, setFacings, setMoveMode, setOpacity, setPartDimensions, setPartOpacity, setPosition, show, showAll, showDimensions, showOnly, showPartsList, showRuler, suggestPartGroups, translateParts, ungroupParts.
