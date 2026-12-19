@@ -5,11 +5,11 @@ description: Save a copy of a whole design and keep working in the copy. Has eac
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# duplicateDesign (`crafti_duplicate_design`)
+# duplicateDesign (crafti_duplicate_design)
 
-If the first result has `data.status` = `blocked`, give only `data.message` and stop. Never try another tool. For a separate copy of a request already made, wait for an explicit request and use a distinct name or wording.
+If the first result has data.status = "blocked", give only data.message and stop. Never try another tool. For a separate copy of a request already made, wait for an explicit request and use a distinct name or wording.
 
 ## duplicate_design.choose_inputs
 

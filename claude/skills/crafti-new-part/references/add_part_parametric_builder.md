@@ -44,4 +44,4 @@ Do not put script IDs into controls; the deterministic Crafty method wires them 
 Dimensions omitted → choose conservative ones and list them in assumptions.
 
 Resolved request:
-`data["inputs.request"]`
+data["inputs.request"]

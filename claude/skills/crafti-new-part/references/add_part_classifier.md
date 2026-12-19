@@ -47,6 +47,6 @@ OUTPUT VERSION
 - schemaVersion: exactly "add-part.gate-classification.v1". A generic "add-part.classifier-response.v1" or any other version is invalid.
 
 UPSTREAM LIBRARY DECISION AND REQUEST:
-`data["inputs.request"]`
+data["inputs.request"]
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

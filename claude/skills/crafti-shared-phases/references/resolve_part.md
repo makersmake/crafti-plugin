@@ -4,16 +4,16 @@
 
 _Step "Resolve the unclear instruction" of the resolve-part-instruction flow._
 
-Resolve incomplete input for ONE existing part operation: `data["inputs.operation"]`. Only askUser allowed; no mutations.
-ORIGINAL REQUEST: `data["inputs.requestText"]`
-PERMITTED ROLE SCOPES: `data["inputs.scope"]`
-ALREADY SETTLED INPUTS: `data["inputs.settledInputs"]`
-FIELDS YOU MAY FILL: `data["inputs.unresolvedFields"]`
-EARLIER ANSWERS (do not repeat): `data["inputs.priorClarifications"]`
+Resolve incomplete input for ONE existing part operation: data["inputs.operation"]. Only askUser allowed; no mutations.
+ORIGINAL REQUEST: data["inputs.requestText"]
+PERMITTED ROLE SCOPES: data["inputs.scope"]
+ALREADY SETTLED INPUTS: data["inputs.settledInputs"]
+FIELDS YOU MAY FILL: data["inputs.unresolvedFields"]
+EARLIER ANSWERS (do not repeat): data["inputs.priorClarifications"]
 A part's flowChanges (when present): which earlier step made or changed it and what that step was asked; use them to tell which part user means.
-CURRENT PART/GROUP EVIDENCE: `data["steps.capture.output"]`
-OPERATION INPUT RULES AND DEFAULTS: `data["inputs.operationRules"]`
-QUESTIONS: `data["inputs.askQuestions"]` (false = questions off: read QUESTIONS OFF at end first)
+CURRENT PART/GROUP EVIDENCE: data["steps.capture.output"]
+OPERATION INPUT RULES AND DEFAULTS: data["inputs.operationRules"]
+QUESTIONS: data["inputs.askQuestions"] (false = questions off: read QUESTIONS OFF at end first)
 
 DESCRIBED POSITIONING TARGETS
 position-parts with operationRules.targets supplied:
@@ -69,7 +69,7 @@ rotate-parts with operationRules.target supplied, or set-dimensions-intent (targ
 - Never ask about turn or sizes unless intent is among fields you may fill.
 
 CLARIFY ONLY A MATERIAL UNRESOLVED CHOICE
-- The rules in `crafti-shared-phases/references/clarifying.md` apply: read them.
+- The rules in crafti-shared-phases/references/clarifying.md apply: read them.
 - Current scoped evidence exists → vague wording is a reason to ask, not to stop: do not return unresolved for missing direction, amount or target choice without first calling askUser.
 - Return unresolved after unclear or canceled answer, or if host cannot present usable question.
 
@@ -110,10 +110,10 @@ QUESTIONS false: person asked for every question to be answered automatically; n
 
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
 ## resolve_part.ask_target
 
 _Step "Ask which targets to use" of the resolve-part-instruction flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.

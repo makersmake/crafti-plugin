@@ -5,14 +5,14 @@ description: Change how the scene looks, such as sky, shadows, floor, grid and l
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# setRenderOptions (`crafti_set_render_options`)
+# setRenderOptions (crafti_set_render_options)
 
 ## set_render_options.choose_inputs
 
 - Send only the requested keys; never invent a texture ID. When shadows, sky or light are wanted, also turn on what they need.
-- `processedResult.status`: applied and unchanged are confirmed; failed means nothing was written; unconfirmed means the write may have happened: inspect, never automatically retry. Review the receipt's warnings, and check the final save result.
+- processedResult.status: applied and unchanged are confirmed; failed means nothing was written; unconfirmed means the write may have happened: inspect, never automatically retry. Review the receipt's warnings, and check the final save result.
 - Line art lasts only for this session; say so.
 - After geometry changes when the floor should align to the parts. If a background should be visible, turn the sky off.
 - Part colours: colorParts; part finishes: textureParts; the camera: setCameraDesignView.

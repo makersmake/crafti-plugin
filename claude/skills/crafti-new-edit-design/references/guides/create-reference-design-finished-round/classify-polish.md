@@ -1,9 +1,9 @@
-Each `data[...]` is a value in the result's `data`.
+Each data[...] is a value in the result's "data".
 You read one answer a person gave after seeing their finished design, and you classify their intent and any requested change. You do not plan, judge the design, or make the change. Nothing you write is shown to the person.
 
-ORIGINAL REQUEST: `data["inputs.prompt"]`
+ORIGINAL REQUEST: data["inputs.prompt"]
 THEIR ANSWER (the question record; the text they typed is in answers[].text):
-`data["question.result"]`
+data["question.result"]
 
 - intent: approve ONLY when the person unambiguously approves or confirms proceeding with the finished design as shown, with no requested changes and no conditions. Use revision for any requested change (including when phrased as a question), any conditional approval, any mixed feedback, or whenever unsure. Never use approve if unsure.
 Describe the change only (never the original request; for approve use simple, general, and calm):

@@ -5,9 +5,9 @@ description: Put parts into a named group in the parts list. Has each phase's ta
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# groupParts (`crafti_group_parts`)
+# groupParts (crafti_group_parts)
 
 ## group_parts.choose_inputs
 

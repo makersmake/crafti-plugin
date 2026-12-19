@@ -1,6 +1,6 @@
 # custom_request_action
 
-`[T7:]` … `[:T7]` and `[T8:]` … `[:T8]` mark texts both phases use. A line `[T1]`, `[T2]` or `[T3]` stands for the text marked so in `custom_request.md`: read it there. Methods are named without their object: each is called on cs (applyCut is cs.applyCut).
+[T7:] … [:T7] and [T8:] … [:T8] mark texts both phases use. A line [T1], [T2] or [T3] stands for the text marked so in custom_request.md: read it there. Methods are named without their object: each is called on cs (applyCut is cs.applyCut).
 
 ## custom_request_action.write
 
@@ -23,8 +23,8 @@ One-off and readOnly grammar (the deterministic check refuses anything else, so 
 - Part ids: from what a cs read returned; never retype an id.
 
 SELECTED SPECIALIST GUIDE, at most one:
-- The action's guidanceKind is "onscreenDrawing" and its kind is oneOff or tool: read `custom_request_labels.md`.
-- Otherwise, when its kind is tool: read `custom_request_adjustable.md`.
+- The action's guidanceKind is "onscreenDrawing" and its kind is oneOff or tool: read custom_request_labels.md.
+- Otherwise, when its kind is tool: read custom_request_adjustable.md.
 
 ### For every kind
 
@@ -76,4 +76,4 @@ DIAGNOSTICS: data value steps.check.output
 
 _Step "Confirm changes" of the custom-request-action flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.

@@ -35,11 +35,11 @@ reason: one short line on what you saw and chose.
 confidence: how sure you are the presented list holds the part the person wants (0 to 1; 0 when you present none).
 
 THE REQUEST:
-`data["inputs.request"]`
+data["inputs.request"]
 
 THE CANDIDATES:
 [:T2]
-`data["steps.library_candidates.output.table"]`
+data["steps.library_candidates.output.table"]
 
 Return only the declared JSON: presented (cids, best first, at most 7), reason, confidence, and moreSearches only when you ask for another look.
 
@@ -54,7 +54,7 @@ There is no further search.
 
 [T1]
 [T2]
-`data["steps.library_second_search.output.table"]`
+data["steps.library_second_search.output.table"]
 
 Return only the declared JSON: presented (cids, best first, at most 7), reason, confidence.
 
@@ -62,4 +62,4 @@ Return only the declared JSON: presented (cids, best first, at most 7), reason, 
 
 _Step "Ask which catalog part to use" of the add-part-library-search flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.

@@ -5,9 +5,9 @@
 _Step "Choose the part types" of the swap-parts-plan flow._
 
 Work out ONE part swap in the current design from the request. You cannot change the design: you choose, parent swaps.
-REQUEST: `data["inputs.intent"]`
-ALREADY SETTLED (keep exactly; fill only what is null): `data["inputs.settled"]`
-PART TYPES IN THE DESIGN (each with its instances and positions): `data["steps.capture.output"]`
+REQUEST: data["inputs.intent"]
+ALREADY SETTLED (keep exactly; fill only what is null): data["inputs.settled"]
+PART TYPES IN THE DESIGN (each with its instances and positions): data["steps.capture.output"]
 
 Decide:
 1. SOURCE: part type the person wants replaced (sourceApiTypeId, copied exactly from the list above). Match by name and kind. Settled sourcePartId → source is that part's type.
@@ -29,18 +29,18 @@ Decide:
 Return status resolved with sourceApiTypeId, targetApiTypeId, targetName, scope, count, whichSaidInRequest, partIds and a short plain reason.
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
-Left out of `data.searchResult` (not needed for the answer): `results[].result.hits[].axisGuide`, `results[].result.hits[].fixedAxes`, `results[].result.hits[].hasKnownCut`, `results[].result.semantic`, `results[].result.collection`. Long hit lists come as tables.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
+Left out of data.searchResult (not needed for the answer): results[].result.hits[].axisGuide, results[].result.hits[].fixedAxes, results[].result.hits[].hasKnownCut, results[].result.semantic, results[].result.collection. Long hit lists come as tables.
 
-**Searching the catalog.** Send `answer` = `{"search":{"queries":[{"id":"a","q":"…"},…]}}` with the phrasings asked for. Crafti runs the search and returns this phase again with `data.searchResult`; then send the step's answer, using only ids and names from that result.
+**Searching the catalog.** Send "answer" = {"search":{"queries":[{"id":"a","q":"…"},…]}} with the phrasings asked for. Crafti runs the search and returns this phase again with data.searchResult; then send the step's answer, using only ids and names from that result.
 
 ## swap_parts_plan.choose_parts
 
 _Step "Ask which parts" of the swap-parts-plan flow._
 
-The person asked: `data["inputs.intent"]`
-They want `data["steps.prepare_question.output.count"]` of the `data["steps.prepare_question.output.sourceName"]` parts replaced (count null = not stated), but did not say which. Ask, with the candidates highlighted in the scene.
-CANDIDATES (exact instance IDs with positions: x right, y up, z front, cm): `data["steps.prepare_question.output.candidates"]`
+The person asked: data["inputs.intent"]
+They want data["steps.prepare_question.output.count"] of the data["steps.prepare_question.output.sourceName"] parts replaced (count null = not stated), but did not say which. Ask, with the candidates highlighted in the scene.
+CANDIDATES (exact instance IDs with positions: x right, y up, z front, cm): data["steps.prepare_question.output.candidates"]
 
 Call askUser ONCE with exactly one question, id partids.
 2-8 CANDIDATES: a checklist with one item per candidate:
@@ -57,4 +57,4 @@ After the answer:
 - askUser returns an error or no answer (question skipped, canceled, or answers are off in this run): final. Do not call askUser again and never write an answer yourself; return {"status": "unresolved", "reason": "The question about which parts to replace was not answered; nothing was swapped.", "partIds": null, "clarificationResult": null}.
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

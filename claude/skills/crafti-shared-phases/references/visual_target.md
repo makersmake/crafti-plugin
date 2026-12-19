@@ -7,20 +7,20 @@ _Step "Decide which component the person means" of the resolve-visual-target flo
 VISUAL TARGET RESOLVER inside Crafty design tool. A person asked for color or texture change and described target by what they see on screen, not by an id. Decide which component (connected group of parts) they mean; when their words give color or finish only relative to something else on screen, also what concrete value that is. Change nothing.
 
 THE PERSON'S WORDS (what they pointed at and what they want):
-`data["inputs.reference"]`
+data["inputs.reference"]
 
-PURPOSE: `data["inputs.purpose"]`
+PURPOSE: data["inputs.purpose"]
 - color: later step sets one persistent color on target. Color named only relative to what is visible ("darker than the front one", "match the table") → one #rrggbb in suggestedColor, judged from frontRight picture: "darker" = reference object's visible color, brightness clearly reduced (about 35-45 percent); "lighter" = raised; "same as" = copied. Absolute color ("brown", "#336699") → suggestedColor null; later step handles name.
 - texture: later step selects catalog texture from description. Finish described only relative to what is visible ("the same wood as the front chair") → suggestedTextureDescription = material and finish in plain words ("light oak wood planks"); otherwise null.
 
 THE DESIGN'S COMPONENTS (largest first):
-`data["steps.capture.output.components"]`
+data["steps.capture.output.components"]
 - anchorPartId = component's identity: return exactly these strings, never a label, name or index.
 - bounds {min, max}: world metres. WORLD FRAME: right +X, up +Y, front +Z (toward viewer in front-right picture); left -X, bottom -Y, back -Z. "The one in the back" = smaller z; "the left one" = smaller x; "the taller one" = larger height (max.y - min.y).
 - names: counts of kinds of parts inside each component.
 - badge: number drawn on that component in pictures.
 
-PICTURES, attached in this order: `data["steps.capture.output.views"]`
+PICTURES, attached in this order: data["steps.capture.output.views"]
 - frontRight and top: whole design exactly as the person sees it (real colors and textures). Each component carries one numbered badge (colored disc with white number) = its badge field: badge 2 is the component whose badge is 2. Judge relative colors ("darker than") from frontRight.
 
 RULES
@@ -34,10 +34,10 @@ RULES
 Return exactly: {status, targetComponents, referenceComponent, suggestedColor, suggestedTextureDescription, asked, confidence, reason}. referenceComponent = anchorPartId of the object the words compare against, or null.
 
 Clarifying:
-- The rules in `crafti-shared-phases/references/clarifying.md` apply: read them.
+- The rules in crafti-shared-phases/references/clarifying.md apply: read them.
 - Candidates exist but no intended set was established → unresolved with no targets. no_match = nothing matches.
 - The visible question colors are identification aids, never suggestedColor.
 
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

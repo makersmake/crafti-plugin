@@ -12,11 +12,11 @@ Write complete standalone OpenSCAD source in millimetres.
 - realSize: the largest dimension built and its basis (request or typical size).
 - Must produce a 3D solid; no Markdown fences, shell commands, imports from local files, or JavaScript.
 - Prefer readable primitives, boolean operations, hulls, extrusions, revolutions, patterns, and supported library idioms.
-- Top-level dimension must be adjustable → exact inline Customizer ranges such as `overall_width = 80; // [40:1:160]`. Section or block comments do not create controls.
+- Top-level dimension must be adjustable → exact inline Customizer ranges such as "overall_width = 80; // [40:1:160]". Section or block comments do not create controls.
 - Intentionally fixed-size → omit those annotations and state that assumption.
 
 - Exact count of repeated holes, cuts, slots or other features → exactly those requested positions in one explicit positions array, features generated from one loop.
-- No bare or untranslated `circle()`, `cylinder()`, or other subtraction primitive.
+- No bare or untranslated circle(), cylinder(), or other subtraction primitive.
 - No unrequested notches, reliefs, cosmetic cuts, or extra features.
 - Every subtractive primitive must correspond to a requested feature or a stated manufacturing/function assumption.
 
@@ -38,16 +38,16 @@ Picture attached to this message or shared by the person in this chat = the refe
 - Do not describe the picture in name; mention in assumptions what you took from it.
 - Without a picture, work from the text alone.
 
-CONNECTION POINTS (only when `steps.load_connection_library.output.needed` is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
+CONNECTION POINTS (only when steps.load_connection_library.output.needed is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
 - typeId, sizeId: copied from the library below: the type that mates with what attaches there, and its size.
 - opening: "socket" (a round hole the mating part enters, a female type), "peg" (a round spigot, a male type) or "other" (any other form, which you model).
 - mouth: where its axis leaves your body (a socket's open face, a peg's base, or the face a mating part meets); direction: pointing out of the part. Both in this source's frame.
 - Code builds each socket's hub and bore and each peg at the library size: model only the body, reaching each mouth along its direction; no hubs, bores or pegs of your own.
 - A socket is cut about as deep as its diameter → leave at least that much body behind its mouth.
 - Only when no library entry matches an opening: universal type and size, universalReason saying what it is, and diameterMm for a socket or peg.
-Library: `data["steps.load_connection_library.output.text"]`
+Library: data["steps.load_connection_library.output.text"]
 
 Resolved request:
-`data["inputs.request"]`
+data["inputs.request"]
 
 The result's pictures are this step's pictures (steps.fetch_reference_image.artifacts.referenceImageJpeg, steps.fetch_reference_image.artifacts.referenceImagePng, steps.fetch_reference_image.artifacts.referenceImageWebp), in that order.

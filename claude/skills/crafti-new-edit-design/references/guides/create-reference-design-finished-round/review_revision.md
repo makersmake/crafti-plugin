@@ -1,4 +1,4 @@
-Each `data[...]` is a value in the result's `data`.
-Ask one confirmation question with the revised design preview, using id confirm_revision and the single option continue labeled Continue with this revision. Use image ref steps.materialize_finished.artifacts.currentThumbnail. Return the complete a question to the person result as reviewResult, or null when no answer is recorded. Use this question verbatim (when `steps.materialize_finished.output.current` exists): `data["steps.materialize_finished.output.current.summaryPrefix"]`, directly followed by `data["steps.materialize_finished.output.current.disclosure"]`, then a blank line and:
+Each data[...] is a value in the result's "data".
+Ask one confirmation question with the revised design preview, using id confirm_revision and the single option continue labeled Continue with this revision. Use image ref steps.materialize_finished.artifacts.currentThumbnail. Return the complete a question to the person result as reviewResult, or null when no answer is recorded. Use this question verbatim (when steps.materialize_finished.output.current exists): data["steps.materialize_finished.output.current.summaryPrefix"], directly followed by data["steps.materialize_finished.output.current.disclosure"], then a blank line and:
 
 Continue with this revision, or write in the chat to describe another change.
