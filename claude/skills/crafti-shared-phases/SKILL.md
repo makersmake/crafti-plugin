@@ -111,7 +111,6 @@ A phase x.y is in the Skill named after "x" (save_design.propose_name: crafti-sa
 - custom_request_action: crafti-custom-request/references/custom_request_action.md
 - Labels on the design, with custom_request_action: crafti-custom-request/references/custom_request_labels.md
 - Adjustable designs, with custom_request_action: crafti-custom-request/references/custom_request_adjustable.md
-- Method names, with custom_request.understand: crafti-custom-request/references/custom_request_methods.md
 - geometric_edit_review: crafti-geometric-edit/references/geometric_edit_review.md
 - get_parts_list_dimensions: crafti-get-parts-list-dimensions/references/get_parts_list_dimensions.md
 - cut_plan: crafti-make-cut/references/cut_plan.md

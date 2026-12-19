@@ -2,6 +2,8 @@
 
 Phase guides. [T1:] … [:T1] marks a text several phases use; a line [T1] stands for that whole text: read it there.
 
+A name in square brackets such as [Script grammar] is a block in the "answer" field description of crafti_custom_request: read it there, also in a run of crafti_how_do_i (load that tool's description if it is not loaded; do not call it for this).
+
 ## custom_request.understand
 
 _Step "Read the request" of the custom-request flow._
@@ -91,10 +93,8 @@ SELECTED ARTIFACT ID: data value inputs.artifactId
 QUOTED CONTEXT DATA: data value inputs.context
 CURRENT SCENE DATA: data value steps.prepare.output
 [T3:]
-APP CRAFTYSCRIPT DIRECTORY: the toolbox in the result's "data". understand gets no toolbox: there, read the names in custom_request_methods.md.
-In one-off scripts, use cs.help(name) for details or cs.help(page) for the index.
-- 277 closed: see method help for denial reasons.
-Use only the methods allowed for the selected execution mode. Closed methods are unavailable to one-off scripts. Existing consent and exact scope are required for writes.
+APP CRAFTYSCRIPT DIRECTORY: the toolbox in the result's "data". understand gets no toolbox: there, read [Method names]. Method help and closed methods: [Script forms].
+Use only the methods allowed for the selected execution mode. Existing consent and exact scope are required for writes.
 [:T3]
 [T4:]
 - Ask only when the answer can resolve a material ambiguity.

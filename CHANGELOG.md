@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.25 (2026-12-19)
+
+Claude only: the guide for custom requests is shorter. The rules of Crafti's script language are now in that tool's own description.
+
+Nothing changes in how Crafti works. If you have 1.0.23 or later, you don't need to update. From an older version, please update. ChatGPT, Codex and Antigravity stay at 1.0.18.
+
 ## 1.0.24 (2026-12-18)
 
 Claude only: the guides inside the plugin's Skills are plain text, without code formatting.
