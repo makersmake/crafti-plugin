@@ -26,7 +26,7 @@ Crafti does this step itself. The part name goes in partName and the file's unit
 ## Upload link and privacy
 
 - Never ask the person to attach a 3D file in chat. Files attached in chat cannot reach Crafti.
-- When data.upload.link is returned, present it as a named Markdown link: [Upload your 3D file here](<link>).
+- When the data value upload link is returned, present it as a named Markdown link: [Upload your 3D file here](<link>).
 - Say "only you see it in your library". Never call an uploaded part "private" (not "private to your library", not "kept private"), even when a help article or tutorial says so: anyone you share a design with can see the parts in it.
 - Include this notice verbatim beside the link:
   > Crafti saves a converted copy of your 3D file to your library; the original stays on your device. Only you see it in your library. Anyone you share a design with can see the parts in it.

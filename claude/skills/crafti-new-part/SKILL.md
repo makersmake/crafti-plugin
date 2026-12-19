@@ -20,7 +20,7 @@ Uploading your own 3D part (GLB, OBJ, ZIP, STL, or STEP) needs [Crafti Pro](http
 
 ## new_part.choose_inputs
 
-- For a requested location in a saved design, keep request.placement null. When data.placementInput names positionAfterCreation and the tool accepts position_parts_verify.review, include positionAfterCreation alongside "request" in the same answer. Never combine it with connectTo or a second placement. Report any unverified placement or required turn. If either capability is missing, omit it; after confirmed creation and save, offer to place the part with crafti_position_parts, wait for yes, then move only the new part relative to the original. Never add the part again.
+- For a requested location in a saved design, keep request.placement null. When the data value placementInput names positionAfterCreation and the tool accepts position_parts_verify.review, include positionAfterCreation alongside "request" in the same answer. Never combine it with connectTo or a second placement. Report any unverified placement or required turn. If either capability is missing, omit it; after confirmed creation and save, offer to place the part with crafti_position_parts, wait for yes, then move only the new part relative to the original. Never add the part again.
 - Leave catalogChoice and connectorImportChoice on for a person-driven run.
 - connectTo: never guess the connector; its number comes from connector pictures. Never use it to put something near, beside or on top of an object.
 - referenceImage only for a picture of the part itself. For a picture shared in this chat, see "The person's own photo".
@@ -42,11 +42,11 @@ The phases above ("Ask which picture matches", rounds 1 to 4, and "Ask whether t
 
 When the person pastes or shares a picture of the part in this chat ("make this part", "make me this"), you see it and author from it; Crafti does not need the file. Never ask the person to upload it. Describe the part from the picture in request.intent (its kind, shape, proportions, material and colour, plus any size the person gave), give it a short desiredName, leave request.referenceImageUrl null and referenceImage unbound, and set referenceImageChoice to false (no generated look-alike pictures to choose from). At add_part_classifier.classify_all_gates, the picture supplies the appearance: do not ask what the part looks like. If the catalog question offers a match, the person chooses as usual. If the part is made new, at add_part_openscad_builder.author_source match the person's picture (or any result picture): its overall shape, proportions and salient features.
 
-Only if data.upload.link is explicitly returned and the person specifically asks to upload a file to Crafti instead, give them that named Markdown link ("Upload your photo here"), share this notice verbatim:
+Only if the data value upload link is explicitly returned and the person specifically asks to upload a file to Crafti instead, give them that named Markdown link ("Upload your photo here"), share this notice verbatim:
 
 Crafti removes location data and may send the picture to the AI in your chat to make the part. Our working photo can't be opened after the request ends or after 24 hours, whichever comes first, and is then deleted. This also applies if you save the part. Technical backups can remain for up to 30 days. Your chat service has its own rules for keeping pictures.
 
-and ask them to sign in with the same Crafti account, then check phase "working" until data.upload.received is true before submitting with request.referenceImageUrl null.
+and ask them to sign in with the same Crafti account, then check phase "working" until the data value upload received is true before submitting with request.referenceImageUrl null.
 
 # add_part_classifier
 
@@ -97,7 +97,7 @@ OUTPUT VERSION
 - schemaVersion: [Gate answer].
 
 UPSTREAM LIBRARY DECISION AND REQUEST:
-data["inputs.request"]
+data value inputs request
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
@@ -119,10 +119,10 @@ LOOK AGAIN: no candidate is the requested thing itself (only variants, or nothin
 - Still present what is plausible now; the second look sees these candidates again with the new ones.
 
 THE REQUEST:
-data["inputs.request"]
+data value inputs request
 
 THE CANDIDATES:
-data["steps.library_candidates.output.table"]
+data value steps library_candidates output table
 
 Return only the declared JSON: presented, reason, confidence ([Library answer]), and moreSearches only when you ask for another look.
 
@@ -138,10 +138,10 @@ There is no further search.
 Read here: section "Which candidates to present".
 
 THE REQUEST:
-data["inputs.request"]
+data value inputs request
 
 THE CANDIDATES:
-data["steps.library_second_search.output.table"]
+data value steps library_second_search output table
 
 Return only the declared JSON: presented, reason, confidence ([Library answer]).
 
@@ -205,17 +205,17 @@ Picture attached to this message or shared by the person in this chat is the ref
 - Do not describe the picture in name; mention in assumptions what you took from it.
 - Without a picture, work from the text alone.
 
-CONNECTION POINTS (only when steps.load_connection_library.output.needed is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
+CONNECTION POINTS (only when steps load_connection_library output needed is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
 - typeId, sizeId, opening, mouth and direction: [Part interfaces]. typeId and sizeId are copied from the library below; an "other" opening you model.
 - Code builds each socket's hub and bore and each peg at the library size: model only the body, reaching each mouth along its direction; no hubs, bores or pegs of your own.
 - A socket is cut about as deep as its diameter → leave at least that much body behind its mouth.
 - Only when no library entry matches an opening: universal type and size, universalReason saying what it is, and diameterMm for a socket or peg.
-Library: data["steps.load_connection_library.output.text"]
+Library: data value steps load_connection_library output text
 
 Resolved request:
-data["inputs.request"]
+data value inputs request
 
-The result's pictures are this step's pictures (steps.fetch_reference_image.artifacts.referenceImageJpeg, steps.fetch_reference_image.artifacts.referenceImagePng, steps.fetch_reference_image.artifacts.referenceImageWebp), in that order.
+The result's pictures are this step's pictures (steps fetch_reference_image artifacts referenceImageJpeg, steps fetch_reference_image artifacts referenceImagePng, steps fetch_reference_image artifacts referenceImageWebp), in that order.
 
 # add_part_parametric_builder
 
@@ -256,4 +256,4 @@ Do not put script IDs into controls; the deterministic Crafty method wires them 
 Dimensions omitted → choose conservative ones and list them in assumptions.
 
 Resolved request:
-data["inputs.request"]
+data value inputs request

@@ -12,4 +12,4 @@ What it covers and the fields of its first step: the tool's own description and 
 ## remove_parts.choose_inputs
 
 - Runs last among edits to the same design, with part IDs taken from evidence after any newEditDesign or geometricEdit step. Nothing after it may expect the removed parts.
-- Something built in their place: newEditDesign. Another part type: swapParts. How to delete by hand: howDoI.
+- Something built in their place: newEditDesign. Another part type: swapParts. How to delete by hand: customRequest.

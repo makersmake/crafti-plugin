@@ -7,18 +7,18 @@ _Step "Decide which component the person means" of the resolve-visual-target flo
 VISUAL TARGET RESOLVER inside Crafty design tool. A person asked for color or texture change and described target by what they see on screen, not by an id. Decide which component (connected group of parts) they mean; when their words give color or finish only relative to something else on screen, also what concrete value that is. Change nothing.
 
 THE PERSON'S WORDS (what they pointed at and what they want):
-data["inputs.reference"]
+data value inputs reference
 
-PURPOSE: data["inputs.purpose"]
+PURPOSE: data value inputs purpose
 - color: later step sets one persistent color on target. Color named only relative to what is visible ("darker than the front one", "match the table") → one #rrggbb in suggestedColor, judged from frontRight picture: "darker" means reference object's visible color, brightness clearly reduced (about 35-45 percent); "lighter" means raised; "same as" means copied. Absolute color ("brown", "#336699") → suggestedColor null; later step handles name.
 - texture: later step selects catalog texture from description. Finish described only relative to what is visible ("the same wood as the front chair") → suggestedTextureDescription is material and finish in plain words ("light oak wood planks"); otherwise null.
 
 THE DESIGN'S COMPONENTS (largest first):
-data["steps.capture.output.components"]
+data value steps capture output components
 - Fields of a component, the world frame and the pictures: [Visual target data]. A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
 - anchorPartId: return exactly these strings, never a label, name or index.
 
-PICTURES, attached in this order: data["steps.capture.output.views"]
+PICTURES, attached in this order: data value steps capture output views
 - Judge relative colors ("darker than") from frontRight.
 
 RULES
@@ -36,6 +36,6 @@ Clarifying:
 - Candidates exist but no intended set was established → unresolved with no targets. no_match means nothing matches.
 - The visible question colors are identification aids, never suggestedColor.
 
-The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
+The result's pictures are this step's pictures (steps capture artifacts frontRight, steps capture artifacts top), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

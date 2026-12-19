@@ -9,7 +9,7 @@ What it covers and the fields of its first step: the tool's own description and 
 
 # duplicateDesign (crafti_duplicate_design)
 
-If the first result's data.status is "blocked", give only data.message and stop. Never try another tool. For a separate copy of a request already made, wait for an explicit request and use a distinct name or wording.
+If the first result's data value status is "blocked", give only the data value message and stop. Never try another tool. For a separate copy of a request already made, wait for an explicit request and use a distinct name or wording.
 
 ## duplicate_design.choose_inputs
 

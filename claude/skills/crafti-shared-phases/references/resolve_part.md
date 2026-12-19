@@ -4,16 +4,16 @@
 
 _Step "Resolve the unclear instruction" of the resolve-part-instruction flow._
 
-Resolve incomplete input for ONE existing part operation: data["inputs.operation"]. Only askUser allowed; no mutations.
-ORIGINAL REQUEST: data["inputs.requestText"]
-PERMITTED ROLE SCOPES: data["inputs.scope"]
-ALREADY SETTLED INPUTS: data["inputs.settledInputs"]
-FIELDS YOU MAY FILL: data["inputs.unresolvedFields"]
-EARLIER ANSWERS (do not repeat): data["inputs.priorClarifications"]
+Resolve incomplete input for ONE existing part operation: data value inputs operation. Only askUser allowed; no mutations.
+ORIGINAL REQUEST: data value inputs requestText
+PERMITTED ROLE SCOPES: data value inputs scope
+ALREADY SETTLED INPUTS: data value inputs settledInputs
+FIELDS YOU MAY FILL: data value inputs unresolvedFields
+EARLIER ANSWERS (do not repeat): data value inputs priorClarifications
 A part's flowChanges (when present): which earlier step made or changed it and what that step was asked; use them to tell which part user means.
-CURRENT PART/GROUP EVIDENCE: data["steps.capture.output"]
-OPERATION INPUT RULES AND DEFAULTS: data["inputs.operationRules"]
-QUESTIONS: data["inputs.askQuestions"] (false means questions off: read QUESTIONS OFF at end first)
+CURRENT PART/GROUP EVIDENCE: data value steps capture output
+OPERATION INPUT RULES AND DEFAULTS: data value inputs operationRules
+QUESTIONS: data value inputs askQuestions (false means questions off: read QUESTIONS OFF at end first)
 
 DESCRIBED POSITIONING TARGETS
 position-parts with operationRules.targets supplied:
@@ -108,7 +108,7 @@ QUESTIONS false: person asked for every question to be answered automatically; n
 - Return unresolved only when nothing in scope matches description, or field that is not a target (direction, amount) has no basis in request; never just because choice was close.
 - automaticChoice null: whenever QUESTIONS is true, when you asked, when exactly one candidate matched, when you return unresolved.
 
-The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
+The result's pictures are this step's pictures (steps capture artifacts frontRight, steps capture artifacts top), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 

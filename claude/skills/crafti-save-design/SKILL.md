@@ -29,8 +29,8 @@ Name a design that has no title yet. Reply with a short, plain name a person wou
 - No quotes, IDs, dates, part numbers or sizes unless the size is what makes it recognisable; no word "design" unless needed.
 - If nothing sensible can be said, return name null.
 
-A picture of the design (isometric view, steps.prepare_design.artifacts.thumbnail) is attached when one could be taken: name what it shows.
+A picture of the design (isometric view, steps prepare_design artifacts thumbnail) is attached when one could be taken: name what it shows.
 
-What it is, in the person's words (may be empty): data["inputs.designDescription"]
+What it is, in the person's words (may be empty): data value inputs designDescription
 
-Its parts (what it is made of), as counts by catalog name: data["steps.prepare_design.output.partSummary"]
+Its parts (what it is made of), as counts by catalog name: data value steps prepare_design output partSummary

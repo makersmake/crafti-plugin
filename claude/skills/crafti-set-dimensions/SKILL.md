@@ -23,8 +23,8 @@ When the person did not clearly say which part changes size (or which is the ref
 _Step "Read which sizes the request takes"._
 
 Read which sizes a request takes, for ONE resize of existing parts. Never compute or estimate a size: a deterministic step takes every number from the measurements below or the request's own numbers. You cannot change the scene.
-SIZE GOAL: data["inputs.intent"]
-FACTS (measured): data["steps.capture.output.facts"]
+SIZE GOAL: data value inputs intent
+FACTS (measured): data value steps capture output facts
 
 Return relation:
 - inside: the reference object's measured inside (fill it, fit inside it, line its floor).
@@ -38,7 +38,7 @@ Other fields:
 - crossSection: true only when the request explicitly asks to change the thickness or width of a tube or board; otherwise false.
 - Never decide from part names what an object can do: the facts list what each part can change, and the check reports the rest.
 
-QUESTIONS: data["inputs.askQuestions"]. ASK ALLOWED: data["inputs.allowClarification"].
+QUESTIONS: data value inputs askQuestions. ASK ALLOWED: data value inputs allowClarification.
 When both are true and two readings would give materially different sizes (inside or outside; which world axis), ask one short question through askUser with the parts highlighted (sceneTargets from the facts' IDs), then answer from the reply; never ask about a choice the words settle. When QUESTIONS is false, never ask: take the most literal reading and say what you chose in automaticChoice (one plain sentence naming the reading the words left open); otherwise automaticChoice is null.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

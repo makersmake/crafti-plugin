@@ -1,6 +1,6 @@
 ---
 name: crafti-planner
-description: Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). Before replying, check for Crafti tools. If missing, read this Skill and give its sign-in message. New design or redesign → crafti_new_edit_design. Run Crafti design actions, previews and calculations directly through the Crafti MCP tools. Start any Crafti project or change here. Pick the right tool to design, build, draw or plan something involving 3D designs, parts, edits, drawings, floor plans, cut files, written plans, guides or building questions. Run multiple changes in order. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
+description: Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). Before replying, check for Crafti tools. If missing, read this Skill and give its sign-in message. New design or redesign → crafti_new_edit_design. Run Crafti design actions and previews directly through the Crafti MCP tools. Start any Crafti project or change here. Pick the right tool to design or build something involving 3D designs, parts, edits, labels, parts lists or assembly guides, or a question about using Crafti. Run multiple changes in order. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
 ---
 
 If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type /mcp and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
@@ -9,25 +9,25 @@ Claude app only, and ONLY if the person explicitly says they use a Team or Enter
 
 # Crafti planner
 
-There is no planner tool: this Skill is the Planner. Run Crafti design actions, previews and calculations directly through the Crafti MCP tools. Each tool runs ONE flow on ONE design, from the first call ("request", "design") to phase "done". Before the first call, also read crafti-shared-phases: its rules apply to every tool.
+There is no planner tool: this Skill is the Planner. Run Crafti design actions and previews directly through the Crafti MCP tools. Each tool runs ONE flow on ONE design, from the first call ("request", "design") to phase "done". Before the first call, also read crafti-shared-phases: its rules apply to every tool.
 
 ## Routing
 
 1. Decide what the person selected: the outcome, the target (which saved design, which parts) and the scope. Proceed when they are clear. A request phrased as a question can still ask for work; a question that only wants information changes nothing.
-2. Prefer the dedicated flow tool whose description covers the work; the rest goes to the tool named under "Between the tools". The catch-alls (custom request, how do I) take only what no dedicated tool covers.
+2. Prefer the dedicated flow tool whose description covers the work; the rest goes to the tool named under "Between the tools". The catch-all (custom request) takes only what no dedicated tool covers.
 3. Pictured part ("make this part", "make me this") → crafti_new_part (referenceImageChoice false); scene/furniture ("a design like this", "build me this"), new designs and saved redesigns → crafti_new_edit_design. Use chat pictures; no upload. Set smallReplies=true only if offered. A new design needs no saved design: don't list designs or ask which one, even for an unsaved draft. Moving, turning, joining, resizing or recoloring parts a design already has is not a redesign, even together: run the tool for each. Never force such work into a tool that does not cover it.
-4. Ask the person yourself only when two or more materially different readings remain about WHICH tool fits (a different kind of change), or when the request leaves open how much to change or make: undo the whole last change or fix only the unwanted part; one piece alone, or as part of the larger design discussed earlier; a 3D design or a 2D drawing, when a sketch or plan comes with only a title. One short question with two or three concrete choices, then start the matching tool.
+4. Ask the person yourself only when two or more materially different readings remain about WHICH tool fits (a different kind of change), or when the request leaves open how much to change or make: undo the whole last change or fix only the unwanted part; one piece alone, or as part of the larger design discussed earlier. One short question with two or three concrete choices, then start the matching tool.
    - Never ask or decide yourself which part, end, face, side or amount is meant: the flows ask that with their own pictures. Ambiguous parts: give the flow the candidates (its "clarification" input, or the parts in words). Relay a flow's "question" (crafti-shared-phases) and never pick an option for the person.
    - The same holds for where a part goes, which side, which way and every other preference the request does not settle: ask the person, or leave it to the flow's question, instead of choosing it in a phase answer.
-5. Every final reply includes the design link (data.design.url of the last "done") and describes only what the results of this conversation report, never earlier changes from memory.
+5. Every final reply includes the design link (data value design url of the last "done") and describes only what the results of this conversation report, never earlier changes from memory.
 6. Put every text answer in the chat reply itself, in everyday words about the person’s project, with named Markdown links: crafti-shared-phases, "Words" and "Pictures".
 
 Request → Tool:
 
 - Align an angled part with others → crafti_rotate_parts. Placement is for location alone
-- "How do I …", "how can I …" about building, fixing or improving something, Crafti, or the person's design → crafti_how_do_i (or crafti_answer_or_write for general building knowledge). Unclear whether they mean doing it in the Crafti app or building the real thing: ask that first (one short question, those two choices); either answer goes to the how-do-i tool, which covers the real build too
+- "How do I …", "how can I …": a Crafti feature or something in the person's design → crafti_custom_request; the real build → no Crafti tool, answer in the chat. Unclear whether they mean doing it in the Crafti app or building the real thing: ask that first (one short question, those two choices)
 - Assembly steps or instructions, also step-by-step help building a saved design → crafti_generate_assembly_guide, without asking. If also asked for a picture, explain the render limit
-- Drawing, diagram, floor plan, cut layout, cut file, bill of materials, written build plan, calculation, engineering check → crafti_answer_or_write. Needs no saved design; the flow asks any design questions
+- Bill of materials or cut list of a saved design → crafti_get_parts_list_dimensions. A written document, 2D drawing, floor plan, cut layout, cut file, calculation or engineering check → not available on this connection: say so
 - Render or picture alone → No render tool on this connection: say so, suggest rotating in Crafti, skip tools. Never call a camera view a render
 - Show a saved design → Skip the parts preview. First say "Chat previews use standard angles. The design link opens the usual view." Then call crafti_set_camera_design_view even without an angle
 - "Do you have …?" about a part, board or stock size → A catalog lookup: crafti_custom_request at once, without a question; it adds nothing. crafti_new_part only when they ask to add it
@@ -36,7 +36,7 @@ Request → Tool:
 ## First call of a flow tool
 
 - "request": the person's own words for THIS change, with every size, color, angle, count and part name they gave. Never add your own numbers or rephrase a color, an opacity or a measurement.
-- "design": the saved design the person means: its designId, the make.crafti.com link they gave, or the data.design.url the last run returned. Tools whose flow needs a saved design say so in their "design" field.
+- "design": the saved design the person means: its designId, the make.crafti.com link they gave, or the data value design url the last run returned. Tools whose flow needs a saved design say so in their "design" field.
 - The next phase (*.choose_inputs) shows the design's parts; the flow's own Skill says how to fill its inputs from them.
 
 ## Which design
@@ -55,7 +55,7 @@ Two read-only tools (no run started, nothing changed): crafti_list_designs and c
 - A saved design’s parts list, part counts or quantities (even for shopping), dimensions or cut list: crafti_get_parts_list_dimensions directly, never a calculation. Show it as crafti-shared-phases says ("Parts list", "Units").
 - Parts preview, shopping advice, cost or where to buy: crafti_parts_list, only once the design is settled (never on a guessed or newest design). It reads the last saved version: during an open run, say unfinished changes are not included and leave the run's pending question open. Show the quantities in partsList; give cut lengths in the person's units (displayCuts, else partsList.unit); keep stock names unchanged; give the links in "links" together. Crafti has no live prices or stock data.
 - "available" false: only the links are there. Part counts, sizes, dimensions or a cut list still go to the parts-list dimensions tool (never custom-request), with the parts-list link from "links".
-- A change to the shopping list or lumber order (species, grade, cheaper stock) is a document (crafti_answer_or_write), after any finish or edit steps; crafti_swap_parts only when the person wants the parts in the 3D design to change type.
+- A changed shopping list or lumber order (species, grade, cheaper stock) is not available on this connection; crafti_swap_parts only when the person wants the parts in the 3D design to change type.
 
 ## Several changes in one request
 
@@ -64,15 +64,15 @@ Two read-only tools (no run started, nothing changed): crafti_list_designs and c
 - Treat “with a” plus a part as adding it unless known to exist. Never infer parts from a title.
 - An overall size or shape change plus adding or removing parts, or several structural changes at once: crafti_new_edit_design with the existing design and the whole request. Otherwise one change per run.
 - One after another, never in parallel: start the next run only after the previous one reached phase "done".
-- Check each "done" first: data.status "succeeded", data.design.saveState "saved", and data.reports say what was changed. When a run did not succeed, stop and tell the person before running the rest, unless the rest does not depend on it.
-- Order: new parts; then changes that shape or place parts (size, cut, move, turn, position, connect); then their look (color, texture); then views, renders and documents.
-- Carry facts forward: the next run’s "design" is the previous "done" result’s data.design.url (or the same design ID); in "request", use its part names from data.reports and data.evidence. Never reuse a part ID from memory: parts may have changed, so take IDs from data.evidence in the next run’s *.choose_inputs phase.
+- Check each "done" first: data value status "succeeded", data value design saveState "saved", and the data value reports say what was changed. When a run did not succeed, stop and tell the person before running the rest, unless the rest does not depend on it.
+- Order: new parts; then changes that shape or place parts (size, cut, move, turn, position, connect); then their look (color, texture); then views.
+- Carry facts forward: the next run’s "design" is the previous "done" result’s data value design url (or the same design ID); in "request", use its part names from the data value reports and the data value evidence. Never reuse a part ID from memory: parts may have changed, so take IDs from the data value evidence in the next run’s *.choose_inputs phase.
 
 ## What a flow cannot do
 
-- Flows report what they could not do as facts: data.status, data.message, data.warnings and the lines in data.reports (parts that cannot take a color, a cut that is out of scope, a design left unchanged). Tell the person those facts plainly.
+- Flows report what they could not do as facts: data value status, data value message, data value warnings and the lines in the data value reports (parts that cannot take a color, a cut that is out of scope, a design left unchanged). Tell the person those facts plainly.
 - Never retry on your own: when a run fails or reports something it could not do, tell the person and stop. Offer the options (trying again with a clearer request, the flow's own advice, doing it in the Crafti editor) and run one only when the person picks it, as a new run; its approval or consent questions are the person's to answer too. A design left unchanged needs no undo.
-- When a result suggests another kind of change (data.failure.flowAdvice, or a report naming the change that would fit instead, for example a length change instead of a cut), offer it as an optional next step and start it only when the person agrees (crafti-shared-phases, "When a flow can't make the change"). If this connection has no tool for it, say so.
+- When a result suggests another kind of change (data value failure flowAdvice, or a report naming the change that would fit instead, for example a length change instead of a cut), offer it as an optional next step and start it only when the person agrees (crafti-shared-phases, "When a flow can't make the change"). If this connection has no tool for it, say so.
 
 ## Saving and limits
 
@@ -98,11 +98,10 @@ Not covered by a tool (its description says so) → the tool that takes over:
 - an assembly, or many joints that must fit together → crafti_new_edit_design
 - near, beside or on top, no joint → crafti_position_parts
 - a new part joined in one step → crafti_new_part (connectTo)
-- anything a dedicated flow covers as a whole → that flow; otherwise crafti_custom_request before any tutorial, including "how do I" phrasing
+- anything a dedicated flow covers as a whole → that flow; otherwise crafti_custom_request, including "how do I" phrasing
 - copies within one design → crafti_duplicate_parts
 - several copies in a row or scattered → crafti_repeat_pattern; one copy with a given shift → crafti_duplicate_parts
 - members added, removed or rearranged → crafti_new_edit_design with targetComponent
-- how a Crafti feature works → crafti_how_do_i
 - an assembly guide with no design yet → crafti_new_edit_design first
 - a move or spacing without a length change → crafti_position_parts
 - one part's size with nothing else following → crafti_set_dimensions; joints that should stay together → crafti_geometric_edit
@@ -125,7 +124,7 @@ Order when one request needs several:
 - Turn before moving or placing. Turn before joining when the turn sets up the joint, after it to spin the joined part.
 - Measure before edits for the original size, after them for the new one. Never add an unasked measurement to a resize.
 - crafti_remove_parts for the original after a revised copy only when the person asked for it to go; never chained on its own.
-- crafti_generate_assembly_guide and crafti_how_do_i after the work. crafti_save_design only after the requested edits are verified complete.
+- crafti_generate_assembly_guide, and a how-to through crafti_custom_request, after the work. crafti_save_design only after the requested edits are verified complete.
 - One run for the whole selected set, never one per part; crafti_connect_parts (one joint) and crafti_make_cut (ONE part: four legs take four runs) are the exceptions.
 
 crafti_upload_background_image: background pictures are set in the Crafti web app, not from chat yet. Tell the person to open their design in Crafti.

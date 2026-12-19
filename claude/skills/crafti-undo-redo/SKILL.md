@@ -25,8 +25,8 @@ _Step "Ask before undoing later changes too"._
 
 Something changed after the AI change the person asked to undo, so nothing more may be undone without asking.
 
-**The prepared question.** Crafti shows the person exactly one request itself (phase "question"): data["steps.apply_history.output.askRequest"], verbatim (same question id, question, option ids and labels). Do not ask anything else or ask again. After their answer this phase comes back with data.questionResult (the askUser result); then send the step's answer.
+**The prepared question.** Crafti shows the person exactly one request itself (phase "question"): data value steps apply_history output askRequest, verbatim (same question id, question, option ids and labels). Do not ask anything else or ask again. After their answer this phase comes back with the data value questionResult (the askUser result); then send the step's answer.
 
 - status: answered when an answer was returned, otherwise unanswered.
-- clarificationResult: always include it. When answered, copy data.questionResult exactly: schemaVersion, askUserId, status and answers with the same values; never add fields (such as success) or change any value.
+- clarificationResult: always include it. When answered, copy data value questionResult exactly: schemaVersion, askUserId, status and answers with the same values; never add fields (such as success) or change any value.
 - An error or no answer (the question was skipped, canceled, or answers are off in this run) is final: do not ask again, never write an answer yourself or infer consent; send {"status":"unanswered","clarificationResult":null}.

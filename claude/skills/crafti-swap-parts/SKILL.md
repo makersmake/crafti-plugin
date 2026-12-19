@@ -22,9 +22,9 @@ What it covers and the fields of its first step: the tool's own description and 
 _Step "Choose the part types" of the swap-parts-plan flow._
 
 Work out ONE part swap in the current design from the request. You cannot change the design: you choose, parent swaps.
-REQUEST: data["inputs.intent"]
-ALREADY SETTLED (keep exactly; fill only what is null): data["inputs.settled"]
-PART TYPES IN THE DESIGN (each with its instances and positions): data["steps.capture.output"]
+REQUEST: data value inputs intent
+ALREADY SETTLED (keep exactly; fill only what is null): data value inputs settled
+PART TYPES IN THE DESIGN (each with its instances and positions): data value steps capture output
 
 Decide:
 1. SOURCE: part type the person wants replaced (sourceApiTypeId, copied exactly from the list above). Match by name and kind. Settled sourcePartId → source is that part's type.
@@ -44,20 +44,20 @@ Decide:
    - partIds: whichSaidInRequest true → exactly those instance IDs, settled from the positions (x right, y up, z front, cm) and the labeled pictures; otherwise null. Never choose instances the request did not pick out.
 
 Return status resolved with sourceApiTypeId, targetApiTypeId, targetName, scope, count, whichSaidInRequest, partIds and a short plain reason.
-The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
+The result's pictures are this step's pictures (steps capture artifacts frontRight, steps capture artifacts top), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
-Left out of data.searchResult (not needed for the answer): results[].result.hits[].axisGuide, results[].result.hits[].fixedAxes, results[].result.hits[].hasKnownCut, results[].result.semantic, results[].result.collection. Long hit lists come as tables.
+Left out of the data value searchResult (not needed for the answer): results[].result.hits[].axisGuide, results[].result.hits[].fixedAxes, results[].result.hits[].hasKnownCut, results[].result.semantic, results[].result.collection. Long hit lists come as tables.
 
-**Searching the catalog.** Send "answer" as {"search":{"queries":[{"id":"a","q":"…"},…]}} with the phrasings asked for. Crafti runs the search and returns this phase again with data.searchResult; then send the step's answer, using only ids and names from that result.
+**Searching the catalog.** Send "answer" as {"search":{"queries":[{"id":"a","q":"…"},…]}} with the phrasings asked for. Crafti runs the search and returns this phase again with the data value searchResult; then send the step's answer, using only ids and names from that result.
 
 ## swap_parts_plan.choose_parts
 
 _Step "Ask which parts" of the swap-parts-plan flow._
 
-The person asked: data["inputs.intent"]
-They want data["steps.prepare_question.output.count"] of the data["steps.prepare_question.output.sourceName"] parts replaced (count null means not stated), but did not say which. Ask, with the candidates highlighted in the scene.
-CANDIDATES (exact instance IDs with positions: x right, y up, z front, cm): data["steps.prepare_question.output.candidates"]
+The person asked: data value inputs intent
+They want this many (data value steps prepare_question output count) parts of this type (data value steps prepare_question output sourceName) replaced (count null means not stated), but did not say which. Ask, with the candidates highlighted in the scene.
+CANDIDATES (exact instance IDs with positions: x right, y up, z front, cm): data value steps prepare_question output candidates
 
 Call askUser ONCE with exactly one question, id partids.
 2-8 CANDIDATES: a checklist with one item per candidate:
@@ -72,6 +72,6 @@ After the answer:
 - Checklist answer: partIds is exactly the partIds of the chosen items' targets. Option: exactly that option's target partIds.
 - Typed answer: the candidate IDs it describes, using the positions; does not identify parts ("neither", "you choose", unclear) → status unresolved, partIds null.
 - askUser returns an error or no answer (question skipped, canceled, or answers are off in this run): final. Do not call askUser again and never write an answer yourself; return {"status": "unresolved", "reason": "The question about which parts to replace was not answered; nothing was swapped.", "partIds": null, "clarificationResult": null}.
-The result's pictures are this step's pictures (steps.capture.artifacts.frontRight), in that order.
+The result's pictures are this step's pictures (steps capture artifacts frontRight), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
