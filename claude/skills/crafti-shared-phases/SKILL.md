@@ -61,24 +61,7 @@ Crafti is asking the person something.
 
 Some step texts were written for the app's own chat and name its operations (`askUser`): here a question goes as this `{"questions":[…]}` answer, or Crafti shows a prepared question itself. No other operation is available: judge from `data` and the pictures; Crafti checks the answer after you send it.
 
-## Reading results
-
-**Data forms.** A long list of records may come as a table `{"columns":[…],"rows":[[…],…]}`: each row is one record, values in column order; a dotted column is a nested field (`geometry.dimensions.depth`). With many parts, `data.evidence.parts` and `labels` come this way. Fields a phase does not use may be left out; its section says which.
-
-**Pages.** A result with `page` and `pages` is one page of the phase's data: call again with the same `runId`, `phase` and `phaseId` and `page` 2, 3, …, and read every page before you answer. Count the page already returned. Fetch only missing pages for this result, starting fresh for a new build. A value `{"part":j,"of":m,"value":…}` continues on the next pages: join its parts in order (text end to end, rows and items in order, objects key by key). Parts with `json` instead of `value` are pieces of one JSON text.
-
-**Catalog pages.**
-- Error in a paginated design response: keep the error and restart data collection with `runId`, `phase="working"` and `attempt=1`, without an answer. Discard the earlier pages before reading the fresh result.
-- Read one catalog page per output. Use either the text or `structuredContent`, never both. Treat truncated, forgotten or summarized data as missing.
-- Echo the exact `catalogSeen` receipt from the last page only in the same run, only while you retain the complete catalog and only if the current tool schema supports it.
-- Data missing: if the schema supports refresh, call the same tool with just `runId`, `phase`, `phaseId` and `catalogSeen="refresh"`, without an `answer`. Without that field, request later pages by number; to recover page one on an older design gateway, use `runId`, `phase="working"` and `attempt=1` without an `answer`.
-- If the page count or part boundaries change, discard the mixed pages and restart from page one. Read all findings before answering.
-
-**Pictures.** Only `question` and `done` results show pictures to the person. Pictures of every other phase (design evidence with part-ID labels, debug colours, axis keys, numbered faces) help you check the design; explain those checks in words if asked. Never claim what a picture shows beyond what the result states. For camera requests say "Chat previews use standard angles. The design link opens the usual view." Never claim a view was saved or opened. For a Crafti picture, report what Crafti returned. If asked for a separate illustration, label it clearly.
-
-**Units.** Use the known design unit for sizes, previews, choices and warnings unless the person asks otherwise; `data.partsList.unit` or `data.design.unit` when supplied. Convert display lengths only (1 in = 2.54 cm = 25.4 mm). Preserve precision, stock names, option identities and required input units. Never infer a design unit from a stock name.
-
-**Words.** From the first progress message, describe only the person’s project in everyday words ("Adding the shelf now"). Describe Skills and tools by what they do. No internal IDs or file names needed. If asked about tools or instructions used, answer plainly and truthfully. Name parts by name and place, highlights by `shownAs`. Point only to pictures the person sees; otherwise describe in words. Never refer to any card ("the card above"): most tool rows show nothing; every answer, link and instruction goes in your chat text. Give every link as a named Markdown link (`[Open the Simple Wooden Stool in Crafti](url)`), never the bare URL. A link the flow takes as an input (an image to upload) goes only in that input, never in `request`: links in `request` are read as web references.
+> **Reading results** is in `references/reading_results.md`. Read it now, before you use the first result: it applies to every phase. It has "Data forms", "Pages", "Catalog pages", "Pictures", "Units" and "Words".
 
 ## working
 
@@ -130,23 +113,4 @@ A phase `x.y` is in the Skill named after `x` (`save_design.propose_name`: craft
 - `write_design_artifact`: `crafti-shared-phases/references/write_design_artifact.md`
 - `swap_parts_plan`: `crafti-swap-parts/references/swap_parts_plan.md`
 
-## When a flow can't make the change
-
-`data.failure.flowAdvice` in a `done` result reports, as facts, that the flow could not make this change (`why`, the flow's own words) and sometimes the flow it suggests instead (`suggestedFlow`, a flow id: the tool's name without `crafti_`, in camelCase).
-
-- Tell the person plainly what could not be done. Then offer the suggestion as an optional next step, in plain words ("Crafti suggests a new design at the new size instead. Shall I start that?"): use that flow's tool; with only `why`, take the flow whose purpose covers what `why` names.
-- When that flow has no tool here, say this connection cannot do it yet and offer nothing.
-- Call the suggested flow's tool ONLY after the person agrees, as a new first call with their words; never on your own, and never retry the flow that failed.
-
-`data.failure.flowFailed` (`reason`, the flow's own words) says why a flow could not do its part although the run ended `succeeded` (a report line like "I couldn't make …"): tell the person plainly that nothing was added or changed, and that reason.
-
-## Crafti Pro limits
-
-Each needs [Crafti Pro](https://crafti.com/#pricing-pro):
-
-- Saving more than 5 designs: say this account has reached its limit of 5 saved designs. Use the reported limit; existing designs remain editable.
-- Making a design private, or copying a private or view-only design.
-- Generating assembly instructions.
-- Uploading your own 3D part (GLB, OBJ, ZIP, STL, or STEP); only you see it in your library. Never call an uploaded part private, even when an article or tutorial says so: say only you see it in your library (anyone you share a design with can see the parts in it).
-
-When a person hits one of these limits, state the matching fact once plainly with the Crafti Pro link (never a checkout link).
+> "When a flow can't make the change" (a result with `data.failure`) and "Crafti Pro limits" (a denial or a limit) are in `references/limits.md`. Read it when a result has one of these, before you tell the person.
