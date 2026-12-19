@@ -1,6 +1,6 @@
 # Crafti flow tools: full routing lines
 
-For each flow tool: "Use for", "Not for" and sequence lines (from Crafti's flow catalog). What each tool does is in the planner's one-line list; how to fill its inputs is in the tool's own Skill. Headings give the tool and, in brackets, the flow id that results use (`suggestedFlow`). "→" names the flow to use instead.
+For each flow tool: "Use for", "Not for" and sequence lines (from Crafti's flow catalog). What each tool does is in the planner's one-line list; how to fill its inputs is in the tool's own Skill. Headings give the tool and, in brackets, the flow id that results use (suggestedFlow). "→" names the flow to use instead.
 connectParts, makeCut, moveParts: parts created earlier in the same plan are described, not given IDs.
 
 ## crafti_answer_or_write (answerOrWrite)

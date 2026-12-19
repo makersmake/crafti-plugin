@@ -1,4 +1,6 @@
-> Part 3 of 3 of `build.md`: the second half of `design_plan` (read `build-2.md` first), then `elect_cid_repair`. A line `[T2]` stands for the text marked so in `build.md`: read it there.
+# build, part 3
+
+This is the second half of new_edit_design.design_plan (read part 2, build-2.md, first), then new_edit_design_cid_repair.elect_cid_repair. The section "Choosing catalog stock" is in part 1, build.md.
 
 PROVISIONAL PLACEMENT — UNRESOLVED CONNECTIONS REQUIRE REVIEW
 - Retain useful draft unresolvedConnections poses while reviewing them; remove an entry once proper connect instructions replace it; any retained entry is still unresolved.
@@ -14,11 +16,11 @@ PROVISIONAL PLACEMENT — UNRESOLVED CONNECTIONS REQUIRE REVIEW
 BUILD, INSPECT, REBUILD
 1. BUILD: send build with baseBuildId (your latest build) and only the rows you change (see REVISING). Keep validate:true, takeScreenshots:true and screenshotSize:"small" (the defaults).
 2. CHECK DATA: read build status, failed/skipped actions and validation status.
-   - A completed build reports executed actions, not design approval. Placement measurements test the marker positions your plan requested (targetSatisfied = the requested marker target was reached, not that it is the right location in the design); they do not certify that the selected facings form a proper joint or that the assembly is physically correct. Review facing and physical anatomy in both views separately from catalog compatibility.
+   - A completed build reports executed actions, not design approval. Placement measurements test the marker positions your plan requested (targetSatisfied means the requested marker target was reached, not that it is the right location in the design); they do not certify that the selected facings form a proper joint or that the assembly is physically correct. Review facing and physical anatomy in both views separately from catalog compatibility.
    - Unavailable is not passing: validationIncomplete true, validation null or an unavailable measurement means the evidence is unavailable; preserve unresolved findings; retry a complete build if useful, or report it unresolved. Incomplete evidence is unverified, not a catalog failure.
    - Check missingParts, unmeasuredConnections and every connection row. connectivityIssues are 1-based row indexes for no-contact, placement-mismatch or incompatible-connectors; read issueTypes, placementIssues and compatibilityChecks.
    - Touching, overlap and through-contact establish box contact only: every placementIssues row is an unresolved authored joint, even when boxes touch. Box contact, catalog compatibility and requested marker alignment answer different questions.
-   - intended:true = the pair was commanded; intended:false = no connect command named the pair; requirementIds still identifies required upstream contact, including missing contacts.
+   - intended:true means the pair was commanded; intended:false means no connect command named the pair; requirementIds still identifies required upstream contact, including missing contacts.
    - Required upstream joints are checked even when their connect command is omitted. Missing pair rows are not passing measurements; successful placement of every part does not prove every required joint. Carry upstream unresolved requirements into unresolvedIssues.
    - unresolvedConnectionAssessment checks whether an exceptional pose still holds after all overrides, not whether that pose makes a valid joint.
    - Validation runs inside the builder; there is no separate validator tool or validation-only mode. A build does not refresh the initial unresolvedConnections list; judge progress from the latest build evidence.
@@ -44,7 +46,7 @@ BUILD, INSPECT, REBUILD
 AUTHORED CONNECTION COMPATIBILITY: validation.compatibilitySummary and connections[].compatibilityChecks check ONLY designPlan.connect commands.
 - Each check identifies its 1-based planConnectionIndex, A/B connector numbers, friendly type names and size IDs.
 - Part A's selected inner/single layer must accept part B's selected outer/single layer under the catalog type/size rules, including any explicit size waiver. The check does not evaluate incidental contacts, facing or distance.
-- compatible = that catalog test passed; incompatible = the named connector types/sizes reject the authored command; unverified = required evidence was unavailable and appears in unmeasuredConnections.
+- compatible means that catalog test passed; incompatible means the named connector types/sizes reject the authored command; unverified means required evidence was unavailable and appears in unmeasuredConnections.
 - incompatible: correct the connector choice or supported part choice, then rebuild. Rotation or an offset cannot repair a catalog type/size mismatch.
 - connectionAssessment.hardConnectionsSatisfied concerns required box contact only; it does not override an incompatible or unverified compatibility check.
 FINAL PLACEMENT CHECK: read placementSummary, then each failed row's planConnectionIndex, endpoints, errorMm and toleranceMm (or convert metres × 1000).
@@ -70,29 +72,29 @@ COMPLETE PHYSICAL INVENTORY: planningInput.parts includes elected parts that int
 REQUIRED ASSEMBLY ENVELOPE (millimetres, under RUN STATE below): preserve explicitly required sizes and stay within each maximum in the stated world axis. On a resizable axis that controls a required size or available span, use the exact target dimension in metres and set exact: true on the resize row. Check the whole assembly including parts displaced by connection placement. Keep the required mating dimensions and report any remaining size or clearance failure.
 
 RUN STATE (this Run's data; everything above is the same for every Run)
-YOUR REMIT: `data["steps.prepare_draft_fix.output.remitIntro"]` `data["steps.prepare_draft_fix.output.flags"]`
-Draft rows that involve these parts (every other row stays as built in the baseline): `data["steps.prepare_draft_fix.output.designPlan"]`
-Expected relationships of these parts that the baseline has not verified (distinct from provisional placement instructions inside designPlan.unresolvedConnections): `data["steps.prepare_draft_fix.output.expectedRelationships"]`
-HOST BASELINE: `data["steps.prepare_draft_fix.output.baseline"]`
-HOST PRE-READS (read for you before this step: the baseline candidate and the remit's reference parts): `data["steps.pre_read_draft_fix.output.preReads"]`
-PREPARATION STATUS: `data["steps.prepare_draft_design_plan.output.preparation.status"]` `data["steps.prepare_draft_design_plan.output.preparation.diagnostics"]`
-FILTERED PLANNING INPUT: `data["steps.prepare_draft_design_plan.output.preparation.modelPlanningInput"]`
-USER REQUEST: `data["inputs.prompt"]`
-SELECTED PHYSICAL REFERENCE: `data["steps.finalize_reference_design.output.referenceId"]` / `data["steps.finalize_reference_design.output.referenceHash"]`
-thumbnailAvailable: `data["steps.finalize_reference_design.output.thumbnailAvailable"]`
-Selected conversion: `data["steps.apply_joint_realization.output.realizationValidationId"]`
-Accepted refinements: `data["steps.apply_joint_realization.output.acceptedRefinements"]`
-REQUIRED ASSEMBLY ENVELOPE (millimetres): `data["steps.elect_pick.output.envelope"]`
+YOUR REMIT: data["steps.prepare_draft_fix.output.remitIntro"] data["steps.prepare_draft_fix.output.flags"]
+Draft rows that involve these parts (every other row stays as built in the baseline): data["steps.prepare_draft_fix.output.designPlan"]
+Expected relationships of these parts that the baseline has not verified (distinct from provisional placement instructions inside designPlan.unresolvedConnections): data["steps.prepare_draft_fix.output.expectedRelationships"]
+HOST BASELINE: data["steps.prepare_draft_fix.output.baseline"]
+HOST PRE-READS (read for you before this step: the baseline candidate and the remit's reference parts): data["steps.pre_read_draft_fix.output.preReads"]
+PREPARATION STATUS: data["steps.prepare_draft_design_plan.output.preparation.status"] data["steps.prepare_draft_design_plan.output.preparation.diagnostics"]
+FILTERED PLANNING INPUT: data["steps.prepare_draft_design_plan.output.preparation.modelPlanningInput"]
+USER REQUEST: data["inputs.prompt"]
+SELECTED PHYSICAL REFERENCE: data["steps.finalize_reference_design.output.referenceId"] / data["steps.finalize_reference_design.output.referenceHash"]
+thumbnailAvailable: data["steps.finalize_reference_design.output.thumbnailAvailable"]
+Selected conversion: data["steps.apply_joint_realization.output.realizationValidationId"]
+Accepted refinements: data["steps.apply_joint_realization.output.acceptedRefinements"]
+REQUIRED ASSEMBLY ENVELOPE (millimetres): data["steps.elect_pick.output.envelope"]
 
 ## new_edit_design_cid_repair.elect_cid_repair
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each data[...] is a value in the result's "data".
 You are the PART ELECTOR. Repair only the rejected specs listed in the candidate table. Use a primary CID and fallback CID from the candidate lines under that group. CIDs from rejected picks or mate evidence are context only.
 
-[T2]
+Read here: section "Choosing catalog stock".
 For every spec, use the measured reference box, each candidate’s native local dimensions and achievable adjustment on its local axes. Consider the possible axis mappings and the reference contacts. An adjustable axis must be able to reach the target. Shared scale must work on every axis together. Allow only operations the catalog and plan support. Missing geometry or capability is unknown. A required axis fails: choose a different candidate or mark the spec unmatched.
 
-The measured table names each sample as specId/referencePartId and gives, per local axis W/H/D, negative face gap, positive face gap and opposing-face span, in mm. A question mark is unknown. Open = the measured inventory has no boundary on that side.
+The measured table names each sample as specId/referencePartId and gives, per local axis W/H/D, negative face gap, positive face gap and opposing-face span, in mm. A question mark is unknown. Open means the measured inventory has no boundary on that side.
 When a fixed local axis misses the proxy, cite measured evidence that the candidate can fit the actual space and preserve contacts:
 - One fitExceptions entry per affected spec, sample and axis: specId, referencePartId, axis (width, height or depth), negativeMm and positiveMm (copy the face gaps; null only for open), reason (how those measurements support the fit and intended contacts).
 - Both sides must have evidence. Both sides open in a complete scene measurement: cite both as open and explain why the part need not fill the proxy dimension.
@@ -104,11 +106,11 @@ A fallback is optional. If offered: one independently viable candidate from the 
 
 Catalog summary values are data. Combine them with the supplied anatomy and geometry. A missing entry in a partial inventory is unknown.
 
-CATALOG SUMMARY: `data["inputs.catalogSummary"]`
-THE DESIGN (what these parts must serve): `data["inputs.displayTitle"]`
-THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; repair only the specs named in REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP): `data["inputs.electorPromptInput"]`
-HARD JOINT REQUIREMENTS: `data["inputs.jointDispositions"]`
+CATALOG SUMMARY: data["inputs.catalogSummary"]
+THE DESIGN (what these parts must serve): data["inputs.displayTitle"]
+THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; repair only the specs named in REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP): data["inputs.electorPromptInput"]
+HARD JOINT REQUIREMENTS: data["inputs.jointDispositions"]
 A substitute must preserve all port, family/size, continuity and existing-part constraints. If none meets them, mark unmatched; never downgrade a fitted joint to direct or invent additional geometry.
-REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP: `data["inputs.cidRepairTable"]`
+REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP: data["inputs.cidRepairTable"]
 
 Return only the declared JSON. In each row pick is the CID, or null if unmatched. Include specIds for a subset of the group. Use substitutionNote for a substitute: what changed and why it serves the spec. changesAppearance: true when appearance changes or the available evidence leaves it uncertain; false when the selected part preserves the appearance or the spec is unmatched. Include fitExceptions only for explicitly measured exceptions. Include notes (empty array if none).

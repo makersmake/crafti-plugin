@@ -5,7 +5,7 @@ description: Get the step-by-step assembly guide for a design. Has each phase's 
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-# generateAssemblyGuide (`crafti_generate_assembly_guide`)
+# generateAssemblyGuide (crafti_generate_assembly_guide)
 
 Opens the step-by-step assembly guide for your saved design, or makes a new one, which replaces the current guide.
 
@@ -21,9 +21,9 @@ Overview: For the current saved design.
   - This account has reached its limit of 5 saved designs. Saving more than 5 designs needs Crafti Pro. Existing designs remain editable.
 - Only claim no change on save confirmation. Report parts saved separately. Never delete or retry on your own.
 
-**Inputs** (`answer` fields):
+**Inputs** ("answer" fields):
 
-- `force`: Leave at its default. When a saved guide exists, the flow asks the user to view it or generate a new one before proceeding; force does not bypass that choice.
+- "force": Leave at its default. When a saved guide exists, the flow asks the user to view it or generate a new one before proceeding; force does not bypass that choice.
 
 **Binding hints**
 
@@ -44,10 +44,10 @@ Overview: For the current saved design.
 
 **Task, criteria and answer format**:
 
-This design already has a saved Assembly Guide. Ask exactly once, with exactly one question, by sending `answer` = `{"questions":[…]}`. Question id: assembly_guide. Question: "An Assembly Guide already exists for this design. Would you like to view the current guide or generate a new one?" Provide exactly these two options in this order:
+This design already has a saved Assembly Guide. Ask exactly once, with exactly one question, by sending "answer" as {"questions":[…]}. Question id: assembly_guide. Question: "An Assembly Guide already exists for this design. Would you like to view the current guide or generate a new one?" Provide exactly these two options in this order:
 - {id:"view_current",label:"View current guide",description:"Open the saved guide without regenerating. It may not reflect recent design changes."}
 - {id:"generate_new",label:"Generate new guide",description:"Create and save a fresh guide for the current design."}
 
 Never pick a default or interpret input force as an answer. Do not ask unrelated questions. Do not generate anything yourself.
 
-Crafti shows the question (phase `question`) and writes this step's answer (`reviewResult`, the complete unmodified askUser response) from the person's reply itself: you do not send the step's answer. An error or no answer (the question was skipped, canceled, or answers are off in this run) is final: do not ask again and never write an answer yourself; return {"reviewResult": null}.
+Crafti shows the question (phase "question") and writes this step's answer (reviewResult, the complete unmodified askUser response) from the person's reply itself: you do not send the step's answer. An error or no answer (the question was skipped, canceled, or answers are off in this run) is final: do not ask again and never write an answer yourself; return {"reviewResult": null}.

@@ -5,7 +5,7 @@ description: Save a design to your Crafti account. Has each phase's task, criter
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-# saveDesign (`crafti_save_design`)
+# saveDesign (crafti_save_design)
 
 Save your own design in place or an unsaved design as new.
 
@@ -27,11 +27,11 @@ Save your own design in place or an unsaved design as new.
   - This account has reached its limit of 5 saved designs. Saving more than 5 designs needs Crafti Pro. Existing designs remain editable.
   - Making a design private or copying a private or view-only design needs Crafti Pro.
 
-**Inputs** (`answer` fields):
+**Inputs** ("answer" fields):
 
-- `designDescription`: Optional few words saying what the design is, in the person's terms ("wooden dog house", "PVC kayak cart"), when you know it from the request or earlier steps. Used only to propose a name when the design has no title of its own.
-- `name`: The title requested by the user; otherwise omit or null, do not invent one. Blank strings and names over 140 characters are invalid. Renames an owned design without changing its ID; names the new owned design for an unsaved scene. Omission/null preserves the current scene title, with Untitled design as the fallback.
-- `proposedName`: Optional short name (2 to 6 words, at most 60 characters, in the person's language, naming the object itself: "Wooden Picnic Table"). Used only when the design has no title of its own and no name is requested: a usable one skips the AI naming step; an empty, generic or overlong one falls back to it.
+- designDescription: Optional few words saying what the design is, in the person's terms ("wooden dog house", "PVC kayak cart"), when you know it from the request or earlier steps. Used only to propose a name when the design has no title of its own.
+- "name": The title requested by the user; otherwise omit or null, do not invent one. Blank strings and names over 140 characters are invalid. Renames an owned design without changing its ID; names the new owned design for an unsaved scene. Omission/null preserves the current scene title, with Untitled design as the fallback.
+- proposedName: Optional short name (2 to 6 words, at most 60 characters, in the person's language, naming the object itself: "Wooden Picnic Table"). Used only when the design has no title of its own and no name is requested: a usable one skips the AI naming step; an empty, generic or overlong one falls back to it.
 
 **Bad examples**
 
@@ -41,7 +41,7 @@ Save your own design in place or an unsaved design as new.
 
 _Step "Propose a name for a new design"._
 
-**Task, criteria and answer format** (each `data[...]` is a value in the result's `data`):
+**Task, criteria and answer format** (each data[...] is a value in the result's "data"):
 
 Name a design that has no title yet. Reply with a short, plain name a person would give it in their list of designs.
 
@@ -52,6 +52,6 @@ Name a design that has no title yet. Reply with a short, plain name a person wou
 
 A picture of the design (isometric view, steps.prepare_design.artifacts.thumbnail) is attached when one could be taken: name what it shows.
 
-What it is, in the person's words (may be empty): `data["inputs.designDescription"]`
+What it is, in the person's words (may be empty): data["inputs.designDescription"]
 
-Its parts (what it is made of), as counts by catalog name: `data["steps.prepare_design.output.partSummary"]`
+Its parts (what it is made of), as counts by catalog name: data["steps.prepare_design.output.partSummary"]

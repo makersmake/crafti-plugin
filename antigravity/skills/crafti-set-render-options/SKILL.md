@@ -5,7 +5,7 @@ description: Change how the scene looks, such as sky, shadows, floor, grid and l
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-# setRenderOptions (`crafti_set_render_options`)
+# setRenderOptions (crafti_set_render_options)
 
 Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. The parts stay as they are. Line art is temporary. Other settings save to the selected design automatically.
 
@@ -19,9 +19,9 @@ Changes how the scene looks: sky, shadows, floor, grid, lighting and line art. T
 - Read processedResult.status before the next step: applied and unchanged are confirmed; failed means preparation or floor-texture selection prevented the write; unconfirmed means the write may have happened but was not verified: inspect, never automatically retry. Inspect any failure before another run. The report also has requestedOptions and, when successful, a verified receipt with applied/current values, changedKeys and warnings; review the warnings. The card names the settings and explains warnings in plain words.
 - Editor controls lock during work and restore after settlement, including Stop/failure/timeout; camera, assistant and Stop stay usable.
 
-**Inputs** (`answer` fields):
+**Inputs** ("answer" fields):
 
-- `options` (required): Only the requested keys; omitted settings are preserved. Explicit false and zero are meaningful. Settings of a hidden section may be prepared without enabling it. Empty objects, nulls other than floorTextureDescription:null, unknown keys and invalid ranges are rejected together before any write. Do not send fancyRender, backgroundImage, floorTexture, floorTextureId, antialias or cellSize.
+- "options" (required): Only the requested keys; omitted settings are preserved. Explicit false and zero are meaningful. Settings of a hidden section may be prepared without enabling it. Empty objects, nulls other than floorTextureDescription:null, unknown keys and invalid ranges are rejected together before any write. Do not send fancyRender, backgroundImage, floorTexture, floorTextureId, antialias or cellSize.
   - Booleans: shadows, sky, grid, showFloor, enableLights, backgroundImageVisible.
   - Numbers: ambientLightIntensity 0..2; directionalLightIntensity 0..5; gridWidth/gridLength/floorWidth/floorLength 1..500 metres; divisions integer 1..1000; floorOpacity 0..1; floorVerticalOffset any finite world Y in metres or "auto" for the current parts' lowest bounding-box Y (unavailable on an empty scene); backgroundImageZoom 0.1..10; backgroundImageOpacity 0.1..1.
   - directionalLightPosition: a WORLD direction name (preferred), or [x,y,z] world metres. Right +X, top +Y, front +Z; left/back/bottom are the opposites. Names say where the sun/light COMES FROM, not the direction rays or shadows travel, and never screen/camera directions. The same 26 cardinal/diagonal names as repeatPattern, in vertical-depth-horizontal order: front, front-right, back-left, top, top-front-right, etc. They map to exact world directions (no Nx/selection-axis snapping) at a fixed 15m radius from the world origin; the report repeats the name and the receipt retains the resolved [x,y,z]. top is overhead; front-right is on the horizon (no elevation); prefer top-* for an elevated sun; bottom-* is below the scene. Unknown names and malformed vectors are rejected before any scene call.

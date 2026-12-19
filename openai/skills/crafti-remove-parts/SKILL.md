@@ -5,7 +5,7 @@ description: Remove parts from a design. Has each phase's task, criteria and ans
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-# removeParts (`crafti_remove_parts`)
+# removeParts (crafti_remove_parts)
 
 Removes the parts you pick from your design. Your saved parts library isn't affected.
 
@@ -13,10 +13,10 @@ Removes the parts you pick from your design. Your saved parts library isn't affe
 
 Overview: Removes only the exact scene instances you list from the current design (the harness supplies startingDesignUrl). No re-layout, resize, or reconnection follows; shared part definitions and stored assets are preserved.
 
-**Inputs** (`answer` fields):
+**Inputs** ("answer" fields):
 
-- `clarification`: Only for a genuinely unresolved target/direction: {requestText: original words, scope:{affectedPartIds:[exact candidates],referencePartIds:[exact candidates]}, unresolvedFields:[input names]}. Omit only those unresolved inputs; bind everything known. Candidate IDs are possibilities, not a command to modify all. The worker asks with transient colors/optional numbers only if evidence cannot settle the choice. Canceled/unresolved answers perform no mutation. Clear requests keep their defaults and do not ask.
-- `partIds`: Committed scene part IDs from the current design evidence or listSceneParts, not catalog IDs, user-part document IDs, labels, or array positions. 1 to 200 distinct IDs as an array of strings, each at most 512 characters with no whitespace or slash. Absent IDs are reported as already removed.
+- "clarification": Only for a genuinely unresolved target/direction: {requestText: original words, scope:{affectedPartIds:[exact candidates],referencePartIds:[exact candidates]}, unresolvedFields:[input names]}. Omit only those unresolved inputs; bind everything known. Candidate IDs are possibilities, not a command to modify all. The worker asks with transient colors/optional numbers only if evidence cannot settle the choice. Canceled/unresolved answers perform no mutation. Clear requests keep their defaults and do not ask.
+- partIds: Committed scene part IDs from the current design evidence or listSceneParts, not catalog IDs, user-part document IDs, labels, or array positions. 1 to 200 distinct IDs as an array of strings, each at most 512 characters with no whitespace or slash. Absent IDs are reported as already removed.
 
 **Binding hints**
 

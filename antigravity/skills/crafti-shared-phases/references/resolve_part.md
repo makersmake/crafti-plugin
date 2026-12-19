@@ -4,18 +4,18 @@
 
 _Step "Resolve the unclear instruction" of the resolve-part-instruction flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
+**Task, criteria and answer format** (the flow's own step text; each data[...] is a value in the result's "data"):
 
-Resolve incomplete input for ONE existing part operation: `data["inputs.operation"]`. Only askUser allowed; no mutations.
-ORIGINAL REQUEST: `data["inputs.requestText"]`
-PERMITTED ROLE SCOPES: `data["inputs.scope"]`
-ALREADY SETTLED INPUTS: `data["inputs.settledInputs"]`
-FIELDS YOU MAY FILL: `data["inputs.unresolvedFields"]`
-EARLIER ANSWERS (do not repeat): `data["inputs.priorClarifications"]`
+Resolve incomplete input for ONE existing part operation: data["inputs.operation"]. Only askUser allowed; no mutations.
+ORIGINAL REQUEST: data["inputs.requestText"]
+PERMITTED ROLE SCOPES: data["inputs.scope"]
+ALREADY SETTLED INPUTS: data["inputs.settledInputs"]
+FIELDS YOU MAY FILL: data["inputs.unresolvedFields"]
+EARLIER ANSWERS (do not repeat): data["inputs.priorClarifications"]
 A part's flowChanges (when present): which earlier step made or changed it and what that step was asked; use them to tell which part user means.
-CURRENT PART/GROUP EVIDENCE: `data["steps.capture.output"]`
-OPERATION INPUT RULES AND DEFAULTS: `data["inputs.operationRules"]`
-QUESTIONS: `data["inputs.askQuestions"]` (false = questions off: read QUESTIONS OFF at end first)
+CURRENT PART/GROUP EVIDENCE: data["steps.capture.output"]
+OPERATION INPUT RULES AND DEFAULTS: data["inputs.operationRules"]
+QUESTIONS: data["inputs.askQuestions"] (false means questions off: read QUESTIONS OFF at end first)
 
 DESCRIBED POSITIONING TARGETS
 position-parts with operationRules.targets supplied:
@@ -34,7 +34,7 @@ position-parts with operationRules.targets supplied:
 - Return existing movingParts and referenceParts exact-ID fields; no moving/reference descriptions as native operation inputs.
 
 DESCRIBED CONNECTION TARGETS
-connect-parts: operationRules.targets = fixed part (stays) and moving part (slides onto it) of ONE connector joint.
+connect-parts: operationRules.targets are the fixed part (stays) and moving part (slides onto it) of ONE connector joint.
 - Each side exactly ONE part: fixedParts and movingParts as one-ID lists. Match each description to one instance.
 - Explicit IDs are settled.
 - Described part absent → unresolved.
@@ -43,7 +43,7 @@ connect-parts: operationRules.targets = fixed part (stays) and moving part (slid
 - Each description matches exactly one part in its scope → resolve at once WITHOUT asking: question with a single possible answer is never asked.
 
 DESCRIBED CUT TARGET
-make-cut: operationRules.target = the ONE existing part to modify.
+make-cut: operationRules.target is the ONE existing part to modify.
 - partIds: one-ID list; never a whole assembly, never every part of type.
 - Described part absent → unresolved.
 - Two or more parts match about equally → one question (id partids), each candidate part highlighted on its own.
@@ -51,8 +51,8 @@ make-cut: operationRules.target = the ONE existing part to modify.
 - Never plan cut.
 
 DESCRIBED MOVE TARGET
-move-parts: operationRules.target = the existing parts to move by a settled distance from where they are now.
-- Described object = its whole connected group (component membership and images); described part of object = only that part; several described objects = all of them.
+move-parts: operationRules.target is the existing parts to move by a settled distance from where they are now.
+- Described object is its whole connected group (component membership and images); described part of object is only that part; several described objects are all of them.
 - Return partIds.
 - Description matches nothing → unresolved.
 - Two or more objects match about equally → one question (id partids), each candidate set highlighted.
@@ -61,8 +61,8 @@ move-parts: operationRules.target = the existing parts to move by a settled dist
 
 DESCRIBED TURN OR RESIZE TARGET
 rotate-parts with operationRules.target supplied, or set-dimensions-intent (targets.parts): the existing parts to turn or resize as the settled intent says.
-- set-dimensions-intent's targets.reference = object the sizes come from (its whole object, contents included) → referenceParts, sharing no part with parts.
-- Described object = its whole connected group (component membership and images); described part of object = only that part, even when joined to other parts; several described objects = all of them.
+- set-dimensions-intent's targets.reference is object the sizes come from (its whole object, contents included) → referenceParts, sharing no part with parts.
+- Described object is its whole connected group (component membership and images); described part of object is only that part, even when joined to other parts; several described objects are all of them.
 - Return parts as exact IDs; keep every settled input, including referenceParts, unchanged.
 - Description matches nothing → unresolved without asking.
 - Two or more objects match about equally → one question (id parts), each candidate set highlighted.
@@ -83,7 +83,7 @@ CLARIFY ONLY A MATERIAL UNRESOLVED CHOICE
 - User-facing descriptions: named WORLD directions (right, left, front, back, top, bottom, combinations). Turns: no axis letters or vector components; e.g. 90 degrees from front toward right.
 - Highlight colors identify objects, not movement arrows or eventual requested finish.
 - Do not ask person for vectors, quaternions, box fractions, connector IDs or other implementation parameters.
-- Use actual returned answer. Target option = its exact displayed set; operation option settles only operation field it describes. Preserve all other requested constraints.
+- Use actual returned answer. Target option is its exact displayed set; operation option settles only operation field it describes. Preserve all other requested constraints.
 - "Neither", unclear custom answer or "use your judgment" identifies no target for part-changing action → use remaining clarification round if it can resolve choice; otherwise return unresolved without proposing mutation.
 - Do not repeat settled question.
 - Host displays and clears markings; never call coloring, selection, movement or cleanup tools to stage question.
@@ -102,7 +102,7 @@ Result:
 - Do not clarify color or texture taste when user delegated it.
 - World directions are fixed, never camera-relative.
 - Preserve original operation's meaning; do not switch to another flow.
-- Target selection questions: question.id = lowercase input field (parts, partids, movingparts, referenceparts or fixedparts). Every target option must list sceneTargetIds for its exact target set; resolved target must equal that clicked set.
+- Target selection questions: question.id is lowercase input field (parts, partids, movingparts, referenceparts or fixedparts). Every target option must list sceneTargetIds for its exact target set; resolved target must equal that clicked set.
 - Direction/amount/finish questions: a different question ID (they do not change target membership).
 
 POSITION TARGET CHOICES
@@ -127,14 +127,14 @@ QUESTIONS false: person asked for every question to be answered automatically; n
 
 The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
 
-Note: the step text above was written for the app's own chat and names its operations (`askUser`). Here a question to the person goes as the `{"questions":[…]}` answer below (or Crafti shows a prepared question itself); no other operation is available: judge from `data` and the pictures; Crafti checks the answer after you send it.
+Note: the step text above was written for the app's own chat and names its operations (askUser). Here a question to the person goes as the {"questions":[…]} answer below (or Crafti shows a prepared question itself); no other operation is available: judge from "data" and the pictures; Crafti checks the answer after you send it.
 
-**Asking the person.** Where the text above allows a question: `answer` = `{"questions":[…]}` (one question, 2–3 options). Crafti shows it and returns phase `question`; after the person's answer the same phase returns with `data.questionResult`; then send the step's answer.
+**Asking the person.** Where the text above allows a question: "answer" as {"questions":[…]} (one question, 2–3 options). Crafti shows it and returns phase "question"; after the person's answer the same phase returns with data.questionResult; then send the step's answer.
 
-`clarificationResult` = the person's answer copied exactly; Crafti fills it itself when you asked nothing in this step, and accepts the answer without it then.
+clarificationResult is the person's answer copied exactly; Crafti fills it itself when you asked nothing in this step, and accepts the answer without it then.
 
 ## resolve_part.ask_target
 
 _Step "Ask which targets to use" of the resolve-part-instruction flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.

@@ -1,16 +1,16 @@
-> This guide is in 2 files and every phase needs both. Here: the first half of the shared core. Then read `reference_design-2.md`: the rest of the core and the section of each phase.
-
 # reference_design
 
+This guide is in 2 files and every phase needs both. Here: the first half of the shared core. Part 2, reference_design-2.md, has the rest of the core and the section of each phase.
+
 Guide for seven phases. Read the shared core, then your phase's section. A core heading that names phases applies only in those phases. Sketch phases: author_concept, revise_concept. Last-change phases: revise_revision, repair_revision.
-Each `data["<path>"]` is a value in the result's data; "may be absent" marks one that is not always sent. `data["a.b.<name>"]` followed by names stands for one key per name.
+Each data["<path>"] is a value in the result's data; "may be absent" marks one that is not always sent. data["a.b.<name>"] followed by names stands for one key per name.
 
 ## Shared core
 
 ### Task and scope (not in the last-change phases)
 Create a complete physical reference design for the user's request using ordinary Three.js code. Use your knowledge of Three.js 0.167.0: standard primitive geometries, Meshes, Groups, materials, positions, rotations, matrices, geometry transforms, cloning, loops and helper functions. You choose how to model and assemble it. The host renders your returned objects, so you do not need renderer, camera, DOM or external asset setup.
 
-The user request is `data["inputs.prompt"]`; the catalog summary is `data["inputs.catalogSummary"]`. The summary helps choose recognizable physical parts: boards, pipes, fittings, panels and their plausible material/nominal sizes. Exact catalog IDs and catalog search happen later. Omitted catalog content is unknown, not absent. Honor the user's materials, dimensions and scope.
+The user request is data["inputs.prompt"]; the catalog summary is data["inputs.catalogSummary"]. The summary helps choose recognizable physical parts: boards, pipes, fittings, panels and their plausible material/nominal sizes. Exact catalog IDs and catalog search happen later. Omitted catalog content is unknown, not absent. Honor the user's materials, dimensions and scope.
 
 Model every physical piece of the design, including the fittings and functional hardware it uses and each repeated surface piece. The place the design is installed in or on (a building, its rooms, walls, floors, ceilings, the ground) is not part of the design: do not model it, not even as a guide or a marker, unless the request asks to build it. Use realistic proportions and thicknesses. Do not invent optional hidden reinforcements or add routine hidden fasteners (screws, nails, washers, dowels) unless the request asks for them or a bill of materials, or their geometry matters; if the joints rely on fasteners left out, say in summary the parts list omits them. Honor a no-fastener request with joints that need none.
 
@@ -60,11 +60,11 @@ In every phase:
 Author code as a normal JavaScript function body with THREE already supplied: do not import, require or redeclare it. Return a Mesh, Group, Scene, or Object3D[]. Use meters and a Y-up world: +X right, +Y top, +Z front. Standard constructors keep their usual local axes (CylinderGeometry uses local Y). Shared geometry, nested assembly groups, clones and geometry-level transforms are supported.
 
 Each physical part root must carry ordinary metadata:
-part.userData.referencePart = {id:'<role>_1', role:'<what this part does in the design>', ideal:{designation:'<stock type and size words>', material:'<material>', nominalSize:'chosen stock size', kind:'member'} };
+part.userData.referencePart set to an object with id (the role plus _1, _2 …), role (what this part does in the design) and ideal, an object with designation (stock type and size words), material, nominalSize (chosen stock size) and kind ('member').
 Give every part an ideal.kind: 'member' (cut to length from stock: a board, rail, pipe, tube or rod), 'fitting' (a connector whose openings receive member ends), 'panel' (a sheet or board used by its face) or 'hardware' (anything else: fasteners, clips, brackets, nets, cushions, equipment). A fitting also gives ideal.openings, the number of openings it has; every opening connects to something in this design: a member end, a side tap into another part, or a face that sits against another part. The joint review reads these two fields, never the words of a designation or role.
 Only you build and see this geometry; the part election that follows chooses real catalog parts only from the words you store, never from the geometry. So write into each ideal.designation the words that tell this part apart from similar ones: its sizes and connection sizes, its material, its connection type, and its form as you built it (straight, an elbow, or angled and by how much), with how many openings it has and which way they face.
 - When the request uses a general word for a part you built in a specific form, name the specific form.
-- Write a product name with the part's own noun last (for example "3/4\" Copper 45-Degree Elbow"), never ending in a generic word such as fitting, part or piece; keep what it is for ("for a trunk") in role, not in the designation.
+- Write a product name with the part's own noun last (for example 3/4" Copper 45-Degree Elbow), never ending in a generic word such as fitting, part or piece; keep what it is for ("for a trunk") in role, not in the designation.
 - A designation names one item that is sold, or cut from stock, as one piece: never join two items in one designation ("X with Y", "X and Y", a kit or set of separate items); build and tag such items as separate parts that connect.
 - Prefer ordinary, commonly stocked items and sizes over custom or made-to-order ones unless the request needs them.
 Choose unique stable IDs and meaningful physical-part descriptions.
@@ -79,4 +79,3 @@ Choose unique stable IDs and meaningful physical-part descriptions.
 You have no tools: act through answers. Each answer is one build ({code}, or targeted {edits, baseReferenceId}), a views request ({referenceId, views}, to see another named view or selected parts) or the final {referenceId, summary}; the host runs a build and shows its response and pictures in the next turn. Your reasoning is private: never write plans, notes or calculations as message text.
 Each build response carries the measured inventory and contact findings: read its physical inventory, contact findings and images. Confirm the complete intended object is present, its parts have sensible dimensions and placement, and expected physical contacts make sense. Existing objects remain available if a revision fails.
 Send corrective rebuilds and revisions as targeted edits against baseReferenceId when available; use full code only for an initial build or a structural rewrite when edits would be larger or unclear.
-
