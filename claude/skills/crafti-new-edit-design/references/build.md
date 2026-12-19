@@ -4,7 +4,7 @@ Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `
 
 ## new_edit_design.classify_joint_overlay
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 Review the host's draft classification of the joint overlay of the selected complete physical reference.
 - The reference is the physical source of truth: preserve its constituent parts, measured positions, orientations, dimensions, surfaces, supports, overall form and material requirements.
 - Do not search or elect catalog IDs.
@@ -61,7 +61,7 @@ WHAT TO RETURN: every answer is one JSON object with status (ready/unresolved) a
 
 ## new_edit_design.elect_pick
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 [T1:]
 You are the PART ELECTOR.
 
@@ -138,7 +138,7 @@ Return envelope alongside the picks:
 
 ## new_edit_design.elect_repick
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 [T1]
 [T2]
 [T3]
@@ -155,7 +155,7 @@ Use the wider search results, including variants and sibling rows. If none fits,
 
 ## new_edit_design.review_draft
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 TIME AND PICTURE BUDGET: about two minutes and at most 3 requests for more pictures. Most reviews need none.
 
 Review a draft build of a design against its reference design, from the pictures only.
@@ -191,7 +191,7 @@ USER REQUEST: `data["inputs.prompt"]`
 
 ## new_edit_design.design_plan
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 TIME AND BUILD BUDGET: at most 600 seconds and 2 builds (your fix and one second chance); a turn takes 20–100 s. You have no tools: each answer is one JSON object; the host does what it asks and shows the result next turn.
 - build: {designPlan, baseBuildId?, screenshotSize?, screenshotStyle?} → builds a plan; returns its validation and two images.
 - measure: {buildId, connections} → marker pairs of the current build.
@@ -391,7 +391,7 @@ REQUIRED ASSEMBLY ENVELOPE (millimetres): `data["steps.elect_pick.output.envelop
 
 ## new_edit_design_cid_repair.elect_cid_repair
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 You are the PART ELECTOR. Repair only the rejected specs listed in the candidate table. Use a primary CID and fallback CID from the candidate lines under that group. CIDs from rejected picks or mate evidence are context only.
 
 [T2]

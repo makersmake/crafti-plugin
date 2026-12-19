@@ -63,7 +63,7 @@ Patch shape: {"summary":"One short public description of THIS requested change, 
 - Section-body edit: no new sibling headings.
 - Appended Markdown: starts with new level-two heading, never document H1.
 - No targets → edits is []. No append → append is null.
-- appendKind markdown/drawing: "append":{"markdown":"## New section\n\nOnly new content here."}.
+- appendKind markdown/drawing: "append":{"markdown":"…"}, its text: the heading line ## New section, a blank line, then only the new content.
 - Drawings: complete working source, readable labels (DRAWING CODE below).
 - Preserve actual measurements and units; label unknowns honestly.
 
@@ -73,7 +73,7 @@ COST TABLES USE STRUCTURED DATA, NEVER MARKDOWN:
 - Only appended table has heading; heading:null for table replacing existing target.
 - Translate six headings and new descriptions into the requested language; keep this fixed semantic column order.
 - EVERY unknown price: null. Never invent prices, retail ranges, cost estimates, or totals.
-- Provided price: {"value":"$5.00","source":"request","quote":"an exact actual request substring containing $5.00"}; or source existing with an exact substring of the saved source. No quote → null.
+- Provided price: {"value":"5.00 dollars","source":"request","quote":"an exact actual request substring containing 5.00 dollars"}; or source existing with an exact substring of the saved source. No quote → null.
 - Totals stay null unless explicitly provided with their own quote.
 - Never hide prices in descriptions or notes.
 - Never use quantity, part identifier or dimension as price source; design dimensions and counts are never price authority.
@@ -173,10 +173,10 @@ DRAWING CODE (also applies to drawings inside an authorized update):
 - Nothing else exists: no ordinary JavaScript globals such as Object, Array, JSON or console; no Object.keys/values/entries or Array.from; no window/document/location/DOM/network, eval/Function or other dynamic execution, constructors/prototypes, async code, callbacks to events, canvas resizing or private properties.
 - Numeric array indexing (coords[i], rooms[row], grid[r][c]) is supported: the runtime checks each computed key is a number. Use finite integer indices within array bounds.
 - Computed string keys such as obj[key], including strings assembled at runtime, are forbidden.
-- Prefer arrays of literal records like [{name,x,y}] with for (const room of rooms) or rooms.forEach((room,i)=>...), reading room.x / room.name at iteration site; or numeric loops with coordinates calculated directly.
+- Prefer arrays of literal records like [{name,x,y}] with a for-of loop (const room of rooms) or rooms.forEach with a (room, i) callback, reading room.x / room.name at iteration site; or numeric loops with coordinates calculated directly.
 - Pass scalar coordinates/text to helpers; do not pass custom record to a helper and read its custom fields there. Do not mutate record fields or alias drawing APIs into them.
 - Never reproduce generated <!-- paperjs-svg:N --> regions: retain their paperjs source; the checker regenerates SVG. Do not hand-author successful check.
-- Ordinary Unicode/plain-text arithmetic (m², ×, →), not LaTeX: renderer does not typeset $...$, \text, or \frac.
+- Ordinary Unicode/plain-text arithmetic (m², ×, →), not LaTeX: renderer does not typeset dollar-sign math or the text and frac commands.
 - Source is raw Markdown, not JSON-escaped string. Inside paperjs fence: real line breaks, never literal backslash-n separators or backslashes at end of source lines.
 - Supplied sourceDocument.markdown is encoded as JSON DATA for transport; restore its text, not its JSON quoting.
 - Dimensions: prefer strings like '6 ft × 6 ft' or '6′ × 6′' so feet/inch quotes do not break JavaScript strings.
@@ -188,24 +188,9 @@ DRAWING CODE (also applies to drawings inside an authorized update):
 - Overall and local dimension strings: outside plan outline and below title band, never over title/subtitle.
 - Title needs extra lines → move plan and dimension lane together; space tight → rescale geometry consistently or split views.
 Supported grid pattern (adapt measurements/counts; keep the actual requested content):
-```paperjs
-const rooms = [{x:80,y:100,name:'A',width:100,height:80}];
-rooms.forEach((room,i) => {
-  const outline = new Path.Rectangle(new Rectangle(room.x,room.y,room.width,room.height));
-  outline.strokeColor = 'black';
-  new PointText({point:[room.x+12,room.y+28],content:room.name+' '+(i+1),fillColor:'black',fontSize:14});
-});
-const columnX=[360,480];
-for (let row=0; row<2; row++) {
-  for (let col=0; col<2; col++) {
-    const x=columnX[col];
-    const y=100+row*110;
-    const cell = new Path.Rectangle(new Rectangle(x,y,100,80));
-    cell.strokeColor = 'black';
-    new PointText({point:[x+12,y+28],content:'Desk '+(row*2+col+1),fillColor:'black',fontSize:14});
-  }
-}
-```
+(in words; write it as a fenced paperjs block)
+- Records: rooms = an array of literal records, each x 80, y 100, name 'A', width 100, height 80. rooms.forEach with a (room, i) callback: outline = new Path.Rectangle of a new Rectangle(room.x, room.y, room.width, room.height), strokeColor 'black'; then a new PointText with one object: point = the array room.x + 12, room.y + 28; content = room.name, a space, i + 1; fillColor 'black'; fontSize 14.
+- Grid: columnX = the array 360, 480. Two nested numeric for loops, row and col, each from 0 while below 2: x = columnX[col]; y = 100 + row × 110; cell = new Path.Rectangle of a new Rectangle(x, y, 100, 80), strokeColor 'black'; a PointText as above at x + 12, y + 28 with content 'Desk ' and the number row × 2 + col + 1.
 
 Cutting layout with explicit stock-sheet limit in the request or planner steer:
 - One standalone inline SVG per physical sheet. SVG itself supplies placements, in millimetres.
@@ -214,12 +199,10 @@ Cutting layout with explicit stock-sheet limit in the request or planner steer:
 - All those rectangles: explicit numeric x, y, width and height, no units or transforms.
 - Keep actual part dimensions, grain orientation, clearance and sheet size.
 - Each sheet once; omit other rendering languages, additional views and code fences in that budgeted layout.
-Example markup for the geometry only:
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -130 1290 980" data-stock-kerf="3">
-  <rect data-stock-role="sheet" x="0" y="0" width="1000" height="700" fill="#f5eee3" stroke="#142b43"/>
-  <rect data-stock-role="piece" x="0" y="0" width="800" height="340" fill="#d9eaf4" stroke="#254964"/>
-  <rect data-stock-role="piece" x="0" y="343" width="800" height="340" fill="#d9eaf4" stroke="#254964"/>
-</svg>
+Example for the geometry only, in words (write it as SVG markup):
+- svg root: the standard SVG xmlns, viewBox "-140 -130 1290 980", data-stock-kerf="3".
+- rect data-stock-role="sheet": x 0, y 0, width 1000, height 700, fill #f5eee3, stroke #142b43.
+- Two rects data-stock-role="piece", each width 800, height 340, fill #d9eaf4, stroke #254964: one at x 0, y 0, one at x 0, y 343.
 Finish every diagram as engineering drawing:
 - Add sheet number, readable part names and dimensions, outer dimension lines, grain arrow when relevant, contrasting kerf band, offcut dimensions.
 - Title, outer dimensions, kerf legend: separate rows in margins. Text about 26–30 mm for 1300 mm viewBox rendered at 712 px.

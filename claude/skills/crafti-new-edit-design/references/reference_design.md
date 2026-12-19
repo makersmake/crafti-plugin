@@ -58,11 +58,11 @@ In every phase:
 Author code as a normal JavaScript function body with THREE already supplied: do not import, require or redeclare it. Return a Mesh, Group, Scene, or Object3D[]. Use meters and a Y-up world: +X right, +Y top, +Z front. Standard constructors keep their usual local axes (CylinderGeometry uses local Y). Shared geometry, nested assembly groups, clones and geometry-level transforms are supported.
 
 Each physical part root must carry ordinary metadata:
-part.userData.referencePart = {id:'<role>_1', role:'<what this part does in the design>', ideal:{designation:'<stock type and size words>', material:'<material>', nominalSize:'chosen stock size', kind:'member'} };
+part.userData.referencePart = an object with id (the role plus _1, _2 …), role (what this part does in the design) and ideal, an object with designation (stock type and size words), material, nominalSize (chosen stock size) and kind ('member').
 Give every part an ideal.kind: 'member' (cut to length from stock: a board, rail, pipe, tube or rod), 'fitting' (a connector whose openings receive member ends), 'panel' (a sheet or board used by its face) or 'hardware' (anything else: fasteners, clips, brackets, nets, cushions, equipment). A fitting also gives ideal.openings, the number of openings it has; every opening connects to something in this design: a member end, a side tap into another part, or a face that sits against another part. The joint review reads these two fields, never the words of a designation or role.
 Only you build and see this geometry; the part election that follows chooses real catalog parts only from the words you store, never from the geometry. So write into each ideal.designation the words that tell this part apart from similar ones: its sizes and connection sizes, its material, its connection type, and its form as you built it (straight, an elbow, or angled and by how much), with how many openings it has and which way they face.
 - When the request uses a general word for a part you built in a specific form, name the specific form.
-- Write a product name with the part's own noun last (for example "3/4\" Copper 45-Degree Elbow"), never ending in a generic word such as fitting, part or piece; keep what it is for ("for a trunk") in role, not in the designation.
+- Write a product name with the part's own noun last (for example 3/4" Copper 45-Degree Elbow), never ending in a generic word such as fitting, part or piece; keep what it is for ("for a trunk") in role, not in the designation.
 - A designation names one item that is sold, or cut from stock, as one piece: never join two items in one designation ("X with Y", "X and Y", a kit or set of separate items); build and tag such items as separate parts that connect.
 - Prefer ordinary, commonly stocked items and sizes over custom or made-to-order ones unless the request needs them.
 Choose unique stable IDs and meaningful physical-part descriptions.
@@ -154,13 +154,9 @@ WORKING METHOD
 2. The first build answers the complete intended design. Do not spend a build on a test object or a partial design; the build result reports any authoring error precisely.
 3. Let the code do the arithmetic: name the governing dimensions as constants at the top, define each joint or attachment location once, and compute every part's length, position and rotation in code from those locations and the sizes of the parts that meet there (joint allowances, insertion depths, material thickness); do not work out lengths, offsets or angles by hand. Generate repeated parts from one table or loop, not repeated blocks, so a correction is a change to one constant or row; tag each item the loop makes as its own part, inside the loop.
 4. Create every physical part through one small tagging helper, so no Mesh is left without an owner, for example:
-const root = new THREE.Group();
-function part(object, id, role, designation, material, nominalSize, kind, openings) {
-  object.userData.referencePart = {id, role, ideal: {designation, material, nominalSize, ...(kind ? {kind} : {}), ...(openings ? {openings} : {})} };
-  root.add(object); return object;
-}
-// part(new THREE.Mesh(geometry, material), ...) for a one-piece part; part(groupOfThatPartsMeshes, ...) for ONE part built from several meshes. Several separate items, even identical ones made in a loop, are several part(...) calls, never one tagged Group.
-return root;
+   - root is a new THREE.Group; the code ends by returning root.
+   - The helper part takes object, id, role, designation, material, nominalSize, kind, openings. It sets object.userData.referencePart to an object with id, role and ideal (designation, material, nominalSize, plus kind and openings only when given), adds object to root and returns object.
+   - One-piece part: call part on its new THREE.Mesh. ONE part built from several meshes: call part on the Group of that part's meshes. Several separate items, even identical ones made in a loop: several part calls, never one tagged Group.
 5. After each build, read its result first: inventory, contact counts, partsWithoutMeasuredContact, separateContactGroups, jointFindings and both images. jointFindings lists the places where the joint review that follows will see an inconsistency, each with what it means; correct them in the next rebuild unless the design deliberately needs that arrangement. Check the contact findings when parts join through connectors or other intermediate parts; a measured contact between two parts that should meet only through a third part is a defect, like any other pattern above.
 6. Correct by small edits: change only the constants, rows or helpers behind the defects found, fix every known defect in one rebuild, and send only those changes as edits; no renaming, restyling, recoloring or reorganizing of parts that were already correct.
 
