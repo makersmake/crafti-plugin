@@ -24,17 +24,17 @@ There is no planner tool: this Skill is the Planner. Each Crafti tool runs ONE f
 5. Every final reply includes the design link (data.design.url of the last "done") and describes only what the results of this conversation report, never earlier changes from memory.
 6. Put every text answer in the chat reply itself, in everyday words about the person’s project, with named Markdown links: crafti-shared-phases, "Words" and "Pictures".
 
-| Request | Tool |
-|---|---|
-| Align an angled part with others | crafti_rotate_parts. Placement is for location alone |
-| "How do I …", "how can I …" about building, fixing or improving something, Crafti, or the person's design | crafti_how_do_i (or crafti_answer_or_write for general building knowledge). Unclear whether they mean doing it in the Crafti app or building the real thing: ask that first (one short question, those two choices); either answer goes to the how-do-i tool, which covers the real build too |
-| Assembly steps or instructions, also step-by-step help building a saved design | crafti_generate_assembly_guide, without asking. If also asked for a picture, explain the render limit |
-| Part counts or quantities in a saved design, even for shopping | crafti_get_parts_list_dimensions directly, never a calculation |
-| Drawing, diagram, floor plan, cut layout, cut file, bill of materials, written build plan, calculation, engineering check | crafti_answer_or_write. Needs no saved design; the flow asks any design questions |
-| Render or picture alone | No render tool on this connection: say so, suggest rotating in Crafti, skip tools. Never call a camera view a render |
-| Show a saved design | Skip the parts preview. First say "Chat previews use standard angles. The design link opens the usual view." Then call crafti_set_camera_design_view even without an angle |
-| "Do you have …?" about a part, board or stock size | A catalog lookup: crafti_custom_request at once, without a question; it adds nothing |
-| Undo, redo, "go back", "revert my last change", "undo the first <change>" | crafti_undo_redo. Not loaded yet: load or search for it first; never imitate an undo with other edit tools |
+Request → Tool:
+
+- Align an angled part with others → crafti_rotate_parts. Placement is for location alone
+- "How do I …", "how can I …" about building, fixing or improving something, Crafti, or the person's design → crafti_how_do_i (or crafti_answer_or_write for general building knowledge). Unclear whether they mean doing it in the Crafti app or building the real thing: ask that first (one short question, those two choices); either answer goes to the how-do-i tool, which covers the real build too
+- Assembly steps or instructions, also step-by-step help building a saved design → crafti_generate_assembly_guide, without asking. If also asked for a picture, explain the render limit
+- Part counts or quantities in a saved design, even for shopping → crafti_get_parts_list_dimensions directly, never a calculation
+- Drawing, diagram, floor plan, cut layout, cut file, bill of materials, written build plan, calculation, engineering check → crafti_answer_or_write. Needs no saved design; the flow asks any design questions
+- Render or picture alone → No render tool on this connection: say so, suggest rotating in Crafti, skip tools. Never call a camera view a render
+- Show a saved design → Skip the parts preview. First say "Chat previews use standard angles. The design link opens the usual view." Then call crafti_set_camera_design_view even without an angle
+- "Do you have …?" about a part, board or stock size → A catalog lookup: crafti_custom_request at once, without a question; it adds nothing
+- Undo, redo, "go back", "revert my last change", "undo the first <change>" → crafti_undo_redo. Not loaded yet: load or search for it first; never imitate an undo with other edit tools
 
 ## First call of a flow tool
 
@@ -49,9 +49,9 @@ Two read-only tools help; they start no run and change nothing: crafti_list_desi
 1. The person gave a make.crafti.com link or a design ID, or an earlier run of this conversation returned the design: use it. Don't list.
 2. Otherwise, when the request is about a saved design, call crafti_list_designs before the flow tool (not for something new). When the person named the design in words ("my stool", "the picnic table"), set "query" to those words ("stool"); a part name ("seat", "leg") is not a design name: leave "query" out.
 3. Exactly one design matches: use it, and SAY which one ("I'll use your Simple Wooden Stool"). Don't ask.
-4. Several match, or none clearly does (no words given, or no title fits): ask which one, each design by its "label" exactly as given, on its own line, never grouped ("1–3 Wooden step stools"), never by designId; then stop and wait. Never pick between designs yourself, also for a question or a how-to about "my …" and when one is the newest. When a filter finds nothing or seems to miss the design, list without "query" before asking. When "more" is true, say there are more and offer to show them; when the person asks, call again with "cursor" = nextCursor (the numbers go on from the last page).
+4. Several match, or none clearly does (no words given, or no title fits): ask which one, each design by its "label" exactly as given, on its own line, never grouped ("1–3 Wooden step stools"), never by designId; then stop and wait. Never pick between designs yourself, also for a question or a how-to about "my …" and when one is the newest. When a filter finds nothing or seems to miss the design, list without "query" before asking. When "more" is true, say there are more and offer to show them; when the person asks, call again with "cursor" set to nextCursor (the numbers go on from the last page).
 5. "designs" empty: the person has no saved designs (or none matches); say so plainly.
-6. Then call the flow tool with the person's "request" and "design" = the chosen designId.
+6. Then call the flow tool with the person's "request" and "design" set to the chosen designId.
 
 ## Parts and shopping
 
@@ -92,40 +92,40 @@ Two read-only tools help; they start no run and change nothing: crafti_list_desi
 
 What each tool is for, with examples, is in its own description. Load a tool before ruling it in or out. This list only says which one takes over. Flow ids in results (suggestedFlow) and in the Skills are the tool names without crafti_, in camelCase: geometricEdit is crafti_geometric_edit.
 
-| Not here | But there |
-|---|---|
-| crafti_answer_or_write: measurements or part costs of the design | crafti_get_parts_list_dimensions |
-| crafti_answer_or_write: labels, highlights, text dimensions or drawings shown on the 3D design; configurator controls; questions about selected parts; scene actions, app usage or unavailable features no dedicated flow covers | crafti_custom_request |
-| crafti_color_parts: a material or finish (oak, brushed steel) | crafti_texture_parts; a bare color word goes the other way |
-| crafti_color_parts: only seeing past parts from a viewpoint | crafti_set_camera_design_view |
-| crafti_connect_parts: an assembly, or many joints that must fit together | crafti_new_edit_design |
-| crafti_connect_parts: near, beside or on top, no joint | crafti_position_parts |
-| crafti_connect_parts: a new part joined in one step | crafti_new_part (connectTo) |
-| crafti_custom_request: anything a dedicated flow covers as a whole | that flow. Otherwise try it before any tutorial, including "how do I" phrasing |
-| crafti_duplicate_design: copies within one design | crafti_duplicate_parts |
-| crafti_duplicate_parts: several copies in a row or scattered | crafti_repeat_pattern; one copy with a given shift goes the other way |
-| crafti_duplicate_parts, crafti_repeat_pattern, crafti_swap_parts, crafti_geometric_edit: members added, removed or rearranged | crafti_new_edit_design with targetComponent |
-| crafti_generate_assembly_guide: how a Crafti feature works | crafti_how_do_i |
-| crafti_generate_assembly_guide: no design yet | crafti_new_edit_design first |
-| crafti_geometric_edit: a move or spacing without a length change | crafti_position_parts |
-| crafti_geometric_edit: one part's size with nothing else following | crafti_set_dimensions; joints that should stay together go the other way |
-| crafti_get_parts_list_dimensions: assembly steps | crafti_generate_assembly_guide |
-| crafti_how_do_i: the model should change ("add the tank", "just do it for me") | crafti_new_part or the edit flow |
-| crafti_how_do_i: "Do you have …?" | crafti_custom_request; crafti_new_part only when they ask to add it |
-| crafti_make_cut: shorter or longer | crafti_set_dimensions or crafti_geometric_edit |
-| crafti_make_cut: building with angled or notched members | crafti_new_edit_design, which picks pre-cut stock |
-| crafti_move_parts: a place relative to another object | crafti_position_parts; no other object as the reference goes the other way |
-| crafti_move_parts: resizing; joining | crafti_geometric_edit or crafti_set_dimensions; crafti_connect_parts |
-| crafti_rotate_parts: moving or placing; reconnecting opened joints | crafti_move_parts or crafti_position_parts; crafti_connect_parts |
-| crafti_move_parts, crafti_position_parts: turning, tilting, standing up | crafti_rotate_parts first |
-| crafti_new_edit_design: only moving, turning, joining, resizing or recoloring, also several at once | the tool for each change |
-| crafti_new_edit_design: one added part, even if it must fit or attach | crafti_new_part; several joined parts go the other way |
-| crafti_new_edit_design: a 2D drawing, cut file or written plan | crafti_answer_or_write |
-| crafti_remove_parts: something built or reshaped in its place | crafti_new_edit_design; another catalog type: crafti_swap_parts |
-| crafti_save_design: a separate copy that keeps the original | crafti_duplicate_design |
-| crafti_set_dimensions: a fitting's size | crafti_swap_parts |
-| crafti_set_render_options: part finishes; the camera | crafti_texture_parts; crafti_set_camera_design_view |
-| crafti_swap_parts: only length, place or direction; parts to delete | crafti_geometric_edit, crafti_position_parts, crafti_rotate_parts; crafti_remove_parts |
+Not here → But there:
+
+- crafti_answer_or_write: measurements or part costs of the design → crafti_get_parts_list_dimensions
+- crafti_answer_or_write: labels, highlights, text dimensions or drawings shown on the 3D design; configurator controls; questions about selected parts; scene actions, app usage or unavailable features no dedicated flow covers → crafti_custom_request
+- crafti_color_parts: a material or finish (oak, brushed steel) → crafti_texture_parts; a bare color word goes the other way
+- crafti_color_parts: only seeing past parts from a viewpoint → crafti_set_camera_design_view
+- crafti_connect_parts: an assembly, or many joints that must fit together → crafti_new_edit_design
+- crafti_connect_parts: near, beside or on top, no joint → crafti_position_parts
+- crafti_connect_parts: a new part joined in one step → crafti_new_part (connectTo)
+- crafti_custom_request: anything a dedicated flow covers as a whole → that flow. Otherwise try it before any tutorial, including "how do I" phrasing
+- crafti_duplicate_design: copies within one design → crafti_duplicate_parts
+- crafti_duplicate_parts: several copies in a row or scattered → crafti_repeat_pattern; one copy with a given shift goes the other way
+- crafti_duplicate_parts, crafti_repeat_pattern, crafti_swap_parts, crafti_geometric_edit: members added, removed or rearranged → crafti_new_edit_design with targetComponent
+- crafti_generate_assembly_guide: how a Crafti feature works → crafti_how_do_i
+- crafti_generate_assembly_guide: no design yet → crafti_new_edit_design first
+- crafti_geometric_edit: a move or spacing without a length change → crafti_position_parts
+- crafti_geometric_edit: one part's size with nothing else following → crafti_set_dimensions; joints that should stay together go the other way
+- crafti_get_parts_list_dimensions: assembly steps → crafti_generate_assembly_guide
+- crafti_how_do_i: the model should change ("add the tank", "just do it for me") → crafti_new_part or the edit flow
+- crafti_how_do_i: "Do you have …?" → crafti_custom_request; crafti_new_part only when they ask to add it
+- crafti_make_cut: shorter or longer → crafti_set_dimensions or crafti_geometric_edit
+- crafti_make_cut: building with angled or notched members → crafti_new_edit_design, which picks pre-cut stock
+- crafti_move_parts: a place relative to another object → crafti_position_parts; no other object as the reference goes the other way
+- crafti_move_parts: resizing; joining → crafti_geometric_edit or crafti_set_dimensions; crafti_connect_parts
+- crafti_rotate_parts: moving or placing; reconnecting opened joints → crafti_move_parts or crafti_position_parts; crafti_connect_parts
+- crafti_move_parts, crafti_position_parts: turning, tilting, standing up → crafti_rotate_parts first
+- crafti_new_edit_design: only moving, turning, joining, resizing or recoloring, also several at once → the tool for each change
+- crafti_new_edit_design: one added part, even if it must fit or attach → crafti_new_part; several joined parts go the other way
+- crafti_new_edit_design: a 2D drawing, cut file or written plan → crafti_answer_or_write
+- crafti_remove_parts: something built or reshaped in its place → crafti_new_edit_design; another catalog type: crafti_swap_parts
+- crafti_save_design: a separate copy that keeps the original → crafti_duplicate_design
+- crafti_set_dimensions: a fitting's size → crafti_swap_parts
+- crafti_set_render_options: part finishes; the camera → crafti_texture_parts; crafti_set_camera_design_view
+- crafti_swap_parts: only length, place or direction; parts to delete → crafti_geometric_edit, crafti_position_parts, crafti_rotate_parts; crafti_remove_parts
 
 Order when one request needs several:
 

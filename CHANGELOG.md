@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.25 (2026-12-18)
+
+Claude only: most guides are inside the Skills they belong to again, as in 1.0.17, instead of in files of their own. The longest ones stay files.
+
+Nothing changes in how Crafti works. If you have 1.0.23 or 1.0.24, you don't need to update. From an older version, please update. ChatGPT, Codex and Antigravity stay at 1.0.18.
+
 ## 1.0.24 (2026-12-18)
 
 Claude only: the guides inside the plugin's Skills are plain text, without code formatting.
