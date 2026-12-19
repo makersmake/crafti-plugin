@@ -28,8 +28,11 @@ What it covers and the fields of its first step: the tool's own description and 
 _Step "Resolve requested components" of the get-parts-list-dimensions flow._
 
 Read here: section "Matching the requested components".
-Snapshot, evidence, the current request and the pictures: [Component data]. A name in square brackets is a block of formats in the "answer" field description of crafti_get_parts_list_dimensions: read it there.
+Snapshot: data["steps.measurement_context.output.snapshot"]
+Evidence: data["steps.capture_evidence.output.evidence"]
 At most ONE clarification round in this step. Ask up to five related target questions in that round.
+
+The result's pictures are this step's pictures (steps.capture_evidence.artifacts.frontRight, steps.capture_evidence.artifacts.backLeft, steps.capture_evidence.artifacts.top), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
@@ -44,8 +47,12 @@ Chat returns the list directly. Offer the PDF option in Crafti.
 _Step "Resolve requested components after a scene change" of the get-parts-list-dimensions flow._
 
 Read here: section "Matching the requested components".
-Snapshot, evidence, the previous resolution, the current request and the pictures: [Component data].
+Snapshot: data["steps.recheck_scene.output.snapshot"]
+Evidence: data["steps.retry_evidence.output.evidence"]
+Previous resolution and settled answer (from the old snapshot): data["steps.recheck_scene.output.previous"]
 At most ONE clarification round; the earlier step may already have asked once.
+
+The result's pictures are this step's pictures (steps.retry_evidence.artifacts.frontRight, steps.retry_evidence.artifacts.backLeft, steps.retry_evidence.artifacts.top), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
@@ -92,3 +99,5 @@ Identify only the connected design components whose current box dimensions the u
 - Request cannot fit 60 entries → ask to narrow; otherwise return one unresolved entry explaining the complete scope could not be fulfilled.
 - No dimensions belong in this output.
 - clarificationResult: the complete unmodified LAST native askUser result if you asked, otherwise null. Never copy a previous step's answer into it.
+
+Current request: data["steps.prepare_design.output.request.specificComponents"]

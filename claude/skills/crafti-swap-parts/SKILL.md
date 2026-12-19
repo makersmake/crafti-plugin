@@ -22,8 +22,9 @@ What it covers and the fields of its first step: the tool's own description and 
 _Step "Choose the part types" of the swap-parts-plan flow._
 
 Work out ONE part swap in the current design from the request. You cannot change the design: you choose, parent swaps.
-Data and pictures: [Swap plan]. A name in square brackets is a block of formats in the "answer" field description of crafti_swap_parts: read it there.
-ALREADY SETTLED: keep exactly; fill only what is null.
+REQUEST: data["inputs.intent"]
+ALREADY SETTLED (keep exactly; fill only what is null): data["inputs.settled"]
+PART TYPES IN THE DESIGN (each with its instances and positions): data["steps.capture.output"]
 
 Decide:
 1. SOURCE: part type the person wants replaced (sourceApiTypeId, copied exactly from the list above). Match by name and kind. Settled sourcePartId → source is that part's type.
@@ -36,35 +37,41 @@ Decide:
    - Choose a hit that satisfies the request and preserves the source's other attributes.
    - Only if two genuinely different catalog types still fit, ask one short askUser question (id target) with their catalog names as options.
    - Requested different attribute or variant has no catalog match → status unresolved, targetApiTypeId null, plain reason naming what is unavailable. Never use the source id as a fallback for a missing variant.
-3. SCOPE. What scope and count mean: [Swap plan].
+3. SCOPE: "all" means every instance of the source type; "some" means a count or a subset.
+   - count: number of instances asked for; null when none given.
    - whichSaidInRequest: true ONLY when the request's own words pick out which instances by location, side, or another description. A bare count is false.
      Replacement needed → the next step asks which instances and highlights them. Type already matches → no subset question.
    - partIds: whichSaidInRequest true → exactly those instance IDs, settled from the positions (x right, y up, z front, cm) and the labeled pictures; otherwise null. Never choose instances the request did not pick out.
 
-Return status resolved with the answer fields of [Swap plan] and a short plain reason.
+Return status resolved with sourceApiTypeId, targetApiTypeId, targetName, scope, count, whichSaidInRequest, partIds and a short plain reason.
+The result's pictures are this step's pictures (steps.capture.artifacts.frontRight, steps.capture.artifacts.top), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
-**Searching the catalog.** Send "answer" in the search form of [Swap plan] with the phrasings asked for. When this phase comes back with data.searchResult, send the step's answer, using only ids and names from that result.
+Left out of data.searchResult (not needed for the answer): results[].result.hits[].axisGuide, results[].result.hits[].fixedAxes, results[].result.hits[].hasKnownCut, results[].result.semantic, results[].result.collection. Long hit lists come as tables.
+
+**Searching the catalog.** Send "answer" as {"search":{"queries":[{"id":"a","q":"…"},…]}} with the phrasings asked for. Crafti runs the search and returns this phase again with data.searchResult; then send the step's answer, using only ids and names from that result.
 
 ## swap_parts_plan.choose_parts
 
 _Step "Ask which parts" of the swap-parts-plan flow._
 
-The person did not say which parts to replace. Ask, with the candidates highlighted in the scene.
-Data, the forms of sceneTargets, options and checklist, the unanswered answer and the picture: [Swap question].
+The person asked: data["inputs.intent"]
+They want data["steps.prepare_question.output.count"] of the data["steps.prepare_question.output.sourceName"] parts replaced (count null means not stated), but did not say which. Ask, with the candidates highlighted in the scene.
+CANDIDATES (exact instance IDs with positions: x right, y up, z front, cm): data["steps.prepare_question.output.candidates"]
 
 Call askUser ONCE with exactly one question, id partids.
 2-8 CANDIDATES: a checklist with one item per candidate:
 - question: ask briefly which instances to replace, using the requested count and type names when known.
-- sceneTargets: numbers 1, 2, 3... in a natural reading order (top to bottom, front to back, left to right); each a distinct colour of [Swap question].
-- options: label says only where it is, in plain words ("top, front left"). No number or colour in the label: the badge beside it already shows them.
-- checklist: checked is best guess of which ones the person means (at most the stated count; [] if nothing favours any); minChecked and maxChecked are both the stated count when given, otherwise minChecked 1, maxChecked the number of candidates.
+- sceneTargets: one per candidate {id, partIds:[that one candidate ID], color, number}; numbers 1, 2, 3... in a natural reading order (top to bottom, front to back, left to right); each a distinct colour from #e53935, #1e88e5, #43a047, #fb8c00, #8e24aa, #00acc1, #fdd835, #6d4c41.
+- options: one per candidate {id, label, sceneTargetIds:[its target id]}; label says only where it is, in plain words ("top, front left"). No number or colour in the label: the badge beside it already shows them.
+- checklist: {checked, minChecked, maxChecked}. checked is best guess of which ones the person means (at most the stated count; [] if nothing favours any); minChecked and maxChecked are both the stated count when given, otherwise minChecked 1, maxChecked the number of candidates.
 MORE THAN 8 CANDIDATES: 2-4 options instead, each a natural set of the stated count with one scene target per option (its exact candidate IDs); label says where they are, without number or colour.
 Do not ask anything else and never ask for IDs.
 
 After the answer:
 - Checklist answer: partIds is exactly the partIds of the chosen items' targets. Option: exactly that option's target partIds.
 - Typed answer: the candidate IDs it describes, using the positions; does not identify parts ("neither", "you choose", unclear) → status unresolved, partIds null.
-- askUser returns an error or no answer (question skipped, canceled, or answers are off in this run): final. Do not call askUser again and never write an answer yourself; return the unanswered answer of [Swap question].
+- askUser returns an error or no answer (question skipped, canceled, or answers are off in this run): final. Do not call askUser again and never write an answer yourself; return {"status": "unresolved", "reason": "The question about which parts to replace was not answered; nothing was swapped.", "partIds": null, "clarificationResult": null}.
+The result's pictures are this step's pictures (steps.capture.artifacts.frontRight), in that order.
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

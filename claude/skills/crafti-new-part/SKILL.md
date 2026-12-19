@@ -245,7 +245,7 @@ Controls use a normalized draft shape: [Part controls].
 Tag the pieces for the Parts List ([Piece tags]).
 Before group.add(mesh), give every piece a person would buy or cut its partId, partName and quantity:
 - partId is never a generated id
-- partName is built from the same values that size its geometry so it follows the controls
+- partName is written with x as × and lowercase m, and is built from the same values that size its geometry so it follows the controls
 
 - Same item → one shared partId; different sizes → different partIds.
 - Optional: groupId and groupName for related pieces.
