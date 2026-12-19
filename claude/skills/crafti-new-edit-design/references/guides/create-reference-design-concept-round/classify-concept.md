@@ -1,4 +1,4 @@
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 Classify the person's feedback on the current draft. Return exactly one JSON object.
 
 Original request: `data["inputs.prompt"]`

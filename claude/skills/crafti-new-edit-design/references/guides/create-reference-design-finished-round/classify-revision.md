@@ -1,5 +1,5 @@
-<!-- each data["<path>"] is a value in the result's data -->
-Classify the person's feedback after seeing their revised design. Return exactly one JSON object: {"intent": "approve" | "revision"}.
+Each `data[...]` is a value in the result's `data`.
+Classify the person's feedback after seeing their revised design. Return exactly one JSON object: {"intent": "approve"} or {"intent": "revision"}.
 
 Original request: `data["inputs.prompt"]`
 Feedback (the text is in answers[].text): `data["question.result"]`

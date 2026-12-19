@@ -1,5 +1,5 @@
-<!-- each data["<path>"] is a value in the result's data -->
-Ask one confirmation question with the current candidate preview and return the complete a question to the person result as reviewResult. Return null if no answer is recorded. Use id confirm_concept and the single option continue, labeled Continue with this design. Set its image ref to steps.checkpoint_concept.artifacts.thumbnail. Use this question verbatim:
-{{#if steps.checkpoint_concept.output.questionAnswer exists}}`data["steps.checkpoint_concept.output.questionAnswer"]`
-
-`data["else"]`This draft is ready to review. The finishing pass starts after you approve. {{/if}}{{#if steps.checkpoint_concept.output.summaryPrefix exists}}`data["steps.checkpoint_concept.output.summaryPrefix"]`{{/if}}Does this design look right? Continue with this design, or write in the chat to ask a question about it or request a change.
+Each `data[...]` is a value in the result's `data`.
+Ask one confirmation question with the current candidate preview and return the complete a question to the person result as reviewResult. Return null if no answer is recorded. Use id confirm_concept and the single option continue, labeled Continue with this design. Set its image ref to steps.checkpoint_concept.artifacts.thumbnail. Use this question verbatim, its parts joined in this order:
+1. `data["steps.checkpoint_concept.output.questionAnswer"]` and a blank line when that value exists; otherwise: This draft is ready to review. The finishing pass starts after you approve.
+2. `data["steps.checkpoint_concept.output.summaryPrefix"]` when it exists.
+3. Always: Does this design look right? Continue with this design, or write in the chat to ask a question about it or request a change.

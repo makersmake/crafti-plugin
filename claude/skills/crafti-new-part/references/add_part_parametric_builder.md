@@ -15,13 +15,13 @@ Write executable CraftyScript/Three.js code: cs and THREE are in scope; it must 
 - In cs.ui.get(name, 'control_id') copy the control id character-for-character inside the quoted string: IDs are snake_case, never camelCase; never invent an ID absent from controls.
 
 The returned name is a runtime identity, not a slug.
-- Exactly the same string in all three places: the JSON name field, a declaration const name = '…'; near the start of code, and the role/panel argument in every cs.ui.get(name, ...) and cs.spawnOrUpdateGeometry(name, group) call.
+- Exactly the same string in all three places: the JSON name field, a const called name declared near the start of code, and the role/panel argument in every cs.ui.get(name, ...) and cs.spawnOrUpdateGeometry(name, group) call.
 - One human-readable, nonempty name with no newlines. Do not derive a second slug, display label, or role key.
 
 Crafty scene coordinates are meters.
-- A control whose unit is mm remains a millimetre value: never feed it directly to THREE geometry or transforms, never call a raw *_mm value a scene coordinate.
-- Declare const mm = 0.001; and convert every millimetre dimension or spacing before it reaches BoxGeometry, CylinderGeometry, transforms, or positions.
-- E.g. const width = Number(cs.ui.get(name, 'width_mm')) * mm; keep raw millimetres only for UI validation.
+- A control whose unit is mm remains a millimetre value: never feed it directly to THREE geometry or transforms, never call a raw value with an _mm id a scene coordinate.
+- Declare a const mm = 0.001 and convert every millimetre dimension or spacing before it reaches BoxGeometry, CylinderGeometry, transforms, or positions.
+- E.g. width = cs.ui.get(name, 'width_mm') made a Number, times mm; keep raw millimetres only for UI validation.
 
 Controls use a normalized draft shape: every control has all these keys: id, type, label, description, defaultNumber, defaultBoolean, defaultString, min, max, step, unit, options.
 Fields not used by that control type: null; options: [] except on dropdowns.

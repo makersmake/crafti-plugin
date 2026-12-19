@@ -40,17 +40,14 @@ Picture attached to this message or shared by the person in this chat = the refe
 - Do not describe the picture in name; mention in assumptions what you took from it.
 - Without a picture, work from the text alone.
 
-{{#if steps.load_connection_library.output.needed}}
-
-CONNECTION POINTS. Other parts attach to this part, so also return interfaces, one per opening.
+CONNECTION POINTS (only when `steps.load_connection_library.output.needed` is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
 - typeId, sizeId: copied from the library below: the type that mates with what attaches there, and its size.
 - opening: "socket" (a round hole the mating part enters, a female type), "peg" (a round spigot, a male type) or "other" (any other form, which you model).
 - mouth: where its axis leaves your body (a socket's open face, a peg's base, or the face a mating part meets); direction: pointing out of the part. Both in this source's frame.
 - Code builds each socket's hub and bore and each peg at the library size: model only the body, reaching each mouth along its direction; no hubs, bores or pegs of your own.
 - A socket is cut about as deep as its diameter → leave at least that much body behind its mouth.
 - Only when no library entry matches an opening: universal type and size, universalReason saying what it is, and diameterMm for a socket or peg.
-`data["steps.load_connection_library.output.text"]`
-{{/if}}
+Library: `data["steps.load_connection_library.output.text"]`
 
 Resolved request:
 `data["inputs.request"]`

@@ -16,15 +16,10 @@ Answer one general or technical question about building, making, materials, engi
 - Answer depends on something the person did not say → choose reasonable value and list it in "assumptions" ("a 2,000 sq ft house in a mixed climate").
 - Never invent standard, product or figure; value varies by region, code or manufacturer → say so and give usual range.
 - Focus on building question.
-{{#if inputs.safetySensitive}}
-- Safety or code-regulated work: "caveat" = one sentence on what to check, and with whom, before they build (local code, licensed electrician, plumber, HVAC contractor or engineer). Answer within applicable safety limits.
-{{/if}}
-{{#if inputs.note exists}}
-- The planner's steer for this question: `data["inputs.note"]`
-{{/if}}
+- When `inputs.safetySensitive` is true: safety or code-regulated work: "caveat" = one sentence on what to check, and with whom, before they build (local code, licensed electrician, plumber, HVAC contractor or engineer). Answer within applicable safety limits.
+- The planner's steer for this question (when present): `data["inputs.note"]`
 
-{{#if steps.design.output.available equals true}}
-The person has a design open: up to three pictures (front-right, back-left, top; each part carries small label) and DESIGN below.
+When `steps.design.output.available` is true, from here to DESIGN: the person has a design open: up to three pictures (front-right, back-left, top; each part carries small label) and DESIGN below.
 - Every part: "n", name, label, size in its own frame, centre.
 - Long members (timbers, pipes, rails): also "axis" (unit direction of its length) and "tiltFromVerticalDeg".
 - "memberAngles": angle in degrees between each pair of long members by their "n".
@@ -34,7 +29,7 @@ The person has a design open: up to three pictures (front-right, back-left, top;
   - refer to parts by what they are and where they sit ("the two rear legs", "the 1/4 in plywood side panels"), never by a label, number or id.
 - Design has nothing to do with question → ignore it; "usedDesign" false.
 DESIGN: `data["steps.design.output"]`
-{{/if}}
+
 [:T1]
 Simple question: "answer" in two or three sentences, at most three points; "assumptions" empty unless one really matters.
 

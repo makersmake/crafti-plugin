@@ -1,4 +1,4 @@
-<!-- each data["<path>"] is a value in the result's data -->
+Each `data[...]` is a value in the result's `data`.
 Name a design that has no title yet (it is untitled). Reply with a short, plain name a person would give it in their list of designs.
 
 Rules: 2 to 6 words, at most 60 characters, title case. Name the object itself: what it is, with its main material or purpose when that helps tell it apart. When it is only one or two loose parts, name what they are. No quotes, IDs, dates, part numbers or sizes unless the size is what makes it recognisable, and no word "design" unless needed. If nothing sensible can be said, return name null.
