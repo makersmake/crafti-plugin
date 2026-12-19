@@ -12,15 +12,14 @@ WHAT THE HOST ALREADY DID. The joint overlay: [Joint overlay].
 Complete draft (draftClassification, [Joint draft]), the baseline: leave it alone where the reference agrees.
 
 YOUR JOB: the reviewQueue (sites and contacts the host could not decide from geometry alone). Decide each queued item from the images and site table; override only what the draft gets wrong.
-- relationship: joined, crossing (members pass without joining), incidental (parts touch only because a third part carries both; nothing fastens them to each other) or unresolved. A part resting on its own support is joined to it. An incidental site becomes neither a joint nor a required contact: the builder will not force those two parts together.
-- mode: direct (members join without a separate fitting), fitted (a separate connector joins the member ends; connector {shape, ports}) or unresolved.
+- relationship and mode: the values and what each means: [Joint values]. A part resting on its own support is joined to it.
   - No fitting root → cannot be fitted.
   - Port count is fixed only when the reference declares it (fittingPorts on the site, from the author's ideal.openings). Never infer a port count, or whether a part is a fitting, from the words of its designation or role.
   - Declared count: the fitted connector has exactly that many ports. Ports are member ends measured at the fitting + its face openings (fittingFacePorts: a face that holds another part, e.g. one seated in or on it). If they do not add up to the declared count, leave the site unresolved and name the missing or extra member.
   - No declared count: ports are the member ends measured at the site.
   - A flagged inconsistency stays unresolved unless the reference clearly shows a direct joint. With no fittings in the design, MANY_ENDS_NO_FITTING is an ordinary direct joint, as drafted.
-- contactIntents for uncoveredMeasuredContacts (mesh contacts no site covers): {partA, partB, relationship, why}; joined ones become physical contact requirements.
-- part items (kind part): declared ideal.kind and geometry disagree (parts[].kindDisagrees): a declared fitting holds no seated member end, or a part declared otherwise is a compact body holding seated member ends. Decide its representation from the images; override the part row only if the draft is wrong.
+- contactIntents rows for uncoveredMeasuredContacts: [Joint values].
+- part items (kind part; parts[].kindDisagrees: [Joint values]): decide its representation from the images; override the part row only if the draft is wrong.
 
 Outside the queue:
 - Override a part only when the reference plainly contradicts the draft (a member root with no stock axis; a reference-only fitting root that owns a joint site).
@@ -34,13 +33,13 @@ IMAGES and their marks: [Joint pictures].
 REQUESTS: you have no tools; send requests in your answer: [Joint requests]. inspect only for a pair you doubt, read only for a specific ambiguity.
 
 USER REQUEST: data["inputs.prompt"]
-JOINT OVERLAY (parts with stock, role and the author's ideal; sites with participants, roles, arms, flags and carriedBy; the host draftClassification; the reviewQueue): data["steps.prepare_joint_overlay.output"]
+JOINT OVERLAY ([Joint values]): data["steps.prepare_joint_overlay.output"]
 HOST VALIDATION OF THE UNCHANGED DRAFT (empty overrides, already submitted by the host): data["steps.check_joint_review.output.reviewNeeded.draft"]
 
-WHAT TO RETURN: every answer is one JSON object with status (ready/unresolved) and summary.
+WHAT TO RETURN: the answer of [Joint values].
 - Draft right for every queued item and the host validation has a realizationValidationId: send no overrides; return that ID as realizationValidationId.
-- Otherwise ONE answer with every override: overrides, in the form of [Joint overrides]. (No host validation shown: an empty overrides object submits the draft.)
-- The host merges them over its draft and validates. Candidate applies with nothing a corrected mode can fix → it is your answer; the host fills its realizationValidationId. Otherwise next turn shows siteDispositions (applied means fitted joint with a connector obligation, direct, crossing, unresolved) and findings.
+- Otherwise ONE answer with every override: overrides, in the form of [Joint overrides].
+- After the host's merge and validation ([Joint overrides]): candidate applies with nothing a corrected mode can fix → it is your answer; the host fills its realizationValidationId. Otherwise next turn shows siteDispositions and findings.
 - Submit again only to repair UNRESOLVED_JOINT_REQUIREMENT findings a corrected mode fixes, all corrections in one answer; keep genuinely ambiguous sites unresolved with a reason.
 - Return the best admissible tested candidate as realizationValidationId (null when none is admissible); prefer an earlier successful candidate to a later broken revision.
 - summary: name your overrides and any remaining findings; do not claim perfect coverage.
@@ -115,11 +114,10 @@ The draft must carry the essence of the reference, not copy it exactly: if it wo
 Compare the two pictures as a whole, every part red or grey, not only the red parts: a draft with no red parts can still have real problems. Flag a red part only when the pictures show a real problem; a measured problem you cannot see, or a minor one, is not a flag.
 
 MORE PICTURES
-Add views: {views, size} to your answer (one or two views; size legible is the default); the host returns new pictures of the same build next turn; then answer again without views. Ask only when a part you must judge is hidden or too small to judge.
+Ask with views ([Draft review answer]), then answer again without views. Ask only when a part you must judge is hidden or too small to judge.
 
 ANSWER
-flags: one entry per real problem, with labels (the draft labels involved, exactly as printed), kind, and why: one sentence a builder can act on, saying what is wrong and where. [] when the draft is good as built. On crowded drafts where non-priority labels are thinned (footer "N omitted · request focused view"): for a visible problem on an unlabelled part, find its label in the PARTS table or ask for a focused view with views; do not return an empty labels array.
-summary: one or two sentences on what you checked and what you found.
+The fields: [Draft review answer]. flags: [] when the draft is good as built. On crowded drafts where labels are thinned: for a visible problem on an unlabelled part, find its label in the PARTS table or ask for a focused view with views; do not return an empty labels array.
 
 BUILD: data["steps.render_draft_review.output.buildId"]
 PARTS: data["steps.render_draft_review.output.parts"]
@@ -131,18 +129,17 @@ TIME AND BUILD BUDGET: at most 600 seconds and 2 builds (your fix and one second
 Requests and what each returns: [Plan requests]. readCandidate e.g. for a prior complete plan when an attempt gets worse.
 Per answer: several reads, at most one build. ONE measure request for every uncertain pair, ONE read for every reference part you need; never spend a turn on a single small read. The final answer carries no request. Stop when what is left cannot be closed with these parts; report it in unresolvedIssues.
 
-Build the supplied design using every elected instance. A build executes your instructions; it does not optimize or repair geometry. Use your builds before returning the final build reference.
+Build the supplied design using every elected instance. What a build does and does not do: [Plan builds]. Use your builds before returning the final build reference.
 
-YOUR REMIT (under RUN STATE at the end: remit introduction, flags, draft rows involving these parts, their expected relationships the baseline has not verified)
-- A flag names its parts by image label and plan part id (partIds), the kind of problem and why.
+YOUR REMIT (under RUN STATE at the end: remit introduction, flags, draft rows involving these parts, their expected relationships the baseline has not verified; what a flag names: [Draft fix data])
 - Leave every other part exactly as built; change another part's row only when a flagged fix needs it (e.g. the other end of a joint you correct).
 - The baseline's other measured issues were judged minor or not real: do not work on them, even when a build receipt lists them in toFix.
 - Review every flagged problem. Stop when they are fixed or cannot be fixed with these parts; report each unfixed one in unresolvedIssues.
 CHECK EACH FLAG CHEAPLY FIRST: baseline measurements, HOST PRE-READS (the baseline candidate's poses and sizes, the remit's reference parts) and one measure request for every pair of flagged parts you need (up to 16 pairs); inspect only a part those leave unclear. A flag can be wrong (the reviewer judged small pictures): when measurements show it is not real, change nothing for it and say so in the summary. No flag needs a change: do not build; return the baseline's buildId with reviewedViews front_right and back_left (the baseline pictures the reviewer checked are its final check).
 
 WHAT THIS HANDOFF MEANS
-HOST BASELINE (under RUN STATE): the supplied draft, built UNCHANGED by the host as this Run's first measured build.
-- It has a buildId: do NOT resubmit the draft; it is selectable and readCandidate can read it. Revise it with build: {baseBuildId: that buildId, designPlan: only your changes}. Its toFix is that build's measured issues involving your remit parts, most important first.
+HOST BASELINE (under RUN STATE): what it is and what its toFix holds: [Draft fix data].
+- It has a buildId: do NOT resubmit the draft; it is selectable and readCandidate can read it. Revise it with build: {baseBuildId: that buildId, designPlan: only your changes}.
 - Only when the baseline is null or has no buildId: submit the supplied executable draft UNCHANGED as a build to establish a measured baseline; if a concrete schema or unavailable-anatomy error prevents execution, correct only that blocker and state it.
 - designPlan null or a draft image absent means that evidence is unavailable: author the complete plan from the prepared planningInput and accepted reference evidence. Missing draft evidence or an empty unresolvedConnections list is never successful preparation or proof of no required joints.
 - Preparation unavailable (PREPARATION STATUS): return best-effort with buildId null and the preparation diagnostic; do not invent parts, catalog anatomy or a successful build. Otherwise use only the filtered planningInput. Host session fields are not tool arguments.
@@ -152,12 +149,11 @@ You get: [Draft fix inputs].
 - Never join separate connected groups where no requirement asks for it.
 - A part with no connectors is placed, not connected: move it only by editing its own row's relative placement, when it must touch or clear its neighbours.
 - Keep what works: complete or correct the plan from planningInput, accepted design intent and actual catalog anatomy; do not recalculate sound geometry because the draft is incomplete. Local fixes tangled: rewrite the complete DesignPlan around the parts that already work.
-Expected-relationships list: each entry is ONE known expected relationship the rebuilt draft has not verified: it lacks a usable directive, or an authored directive fails final placement or is unreachable.
+Expected-relationships list, its entries and a required-connected-group entry: [Draft fix data].
 - Read reason and any placementEvidence.
-- Counts per endpoint: [Expected counts]. The verified connections are the baseline's connect rows not in its toFix (readCandidate reads them, measure measures them).
+- Counts per endpoint: [Expected counts]. The verified connections: [Draft fix data].
 - So zero completed requirements can coexist with a working neighbor and an amber label: preserve working edges while resolving the rest.
 - None of this certifies the physical appropriateness of an offset or the whole assembly; recheck them after changes.
-- A required-connected-group entry lists parts and disconnected components that must form one connected assembly, not an all-to-all clique.
 - An unused connector is not a missing connection: do not try to fill every opening or attach every face.
 - No supplied expectations mean no inferred obligations in this list; an empty list does not certify a complete design.
 Image labels (to locate parts; review cues, not requirements or approval): [Plan receipt].
@@ -171,7 +167,7 @@ HOW TO RESOLVE A RELATIONSHIP
 Use together: the missing pair, both endpoints' counts and their working baseline rows, the line-art views, each selected type's connector guide. Consider all required neighbors of a part at once: it can connect correctly at one end while its remaining orientation or placement is wrong, and a placement can look right at one connection while disturbing another. A missing proposal does not prove a different catalog part is needed.
 1. Rotation or marker selection: check the full orientation, including roll, and which numbered markers serve each neighbor; one compatible connection does not establish the orientation for the rest. Rotate the whole part, then update affected marker choices, placements and offsets; preserve or re-establish its other required connections.
 2. Size or placement: does the part reach its intended neighbors at the required locations?
-   - planningInput guideLengthMeters is a LineData guide span, not a physical cut length, and guide origins may lie at joint/member centers instead of attachment faces: do not copy it into resize or replace a sound resize with it. LineData offsets start at a guide origin, DesignPlan offsets at A's marker center; reference geometry is intent, not an offset or solved pose. Never copy raw distances or reference coordinates into the firstPart-centered build.
+   - planningInput guideLengthMeters and LineData offsets ([Draft fix data]): do not copy guideLengthMeters into resize or replace a sound resize with it. Never copy raw distances or reference coordinates into the firstPart-centered build.
    - Draft resize values are physical local dimensions and include elected reference sizing corrections: retain them and any exact depth setting unless measured geometry and intended attachment locations justify a change.
    - Change only permitted local resize axes; use achievedResizes for native dimensions; also consider a neighboring member's length.
    - A placement error alone may need different anchors, marker choices or meaningful offsets.
@@ -185,7 +181,7 @@ A rotation/resize change requires reconsidering downstream placement; a build do
 ANATOMY INPUT
 - Fields, axes and world directions: [Plan anatomy]. Target connectors by number only; check achieved sizes of segmented depth.
 - A part with no connectors can still have an axis guide; do not invent an opening.
-- anatomyUnavailable part type (planningInput.partProblems names it): no catalog description yet. Its facings and size, when present, were measured from a default-placed copy of its own model; facing null means that connector's direction is unknown: read it from the placed part (build images, inspect markers) before choosing its facings. Treat that anatomy as less certain, verify it in every build and name the part in your final notes.
+- anatomyUnavailable part type ([Draft fix data]): read a connector whose facing is null from the placed part (build images, inspect markers) before choosing its facings. Treat that anatomy as less certain, verify it in every build and name the part in your final notes.
 - Do not rotate LineData's world directions into another coordinate system. Fittings may have no line of their own; use jointId and joinsPartIds to retain their reviewed membership.
 
 EXECUTION. Stages and row formats: [Plan rows]. The complete connect array specifies relationships; placement sequencing is internal. A partial or failed receipt does not change this: correct the COMPLETE plan and rebuild. Completed actions alone do not prove valid geometry.
@@ -194,10 +190,10 @@ REVISING: a build with baseBuildId rebuilds that build with only the changes you
 - baseBuildId is your latest build, or an earlier one to revise from it. Revision got worse: revise from the better build, because the latest build is the one kept.
 - Below, 'revise/rebuild the COMPLETE plan' means reason about the whole plan, then express the change this way.
 
-Stage 0 creates every elected mock with its primary catalog type, unless partChoices selects an admitted alternative for that same instance (catalog recovery only). Account for every elected instance exactly once, in the SAME plan, including parts with no LineData; multiple LineData guides can belong to one physical member.
+Stage 0 ([Plan builds]). Account for every elected instance exactly once, in the SAME plan, including parts with no LineData; multiple LineData guides can belong to one physical member.
 Stage 1 (rotate): each entry has part and EXACTLY ONE of facings or turns.
 - All facings on one part must be mutually achievable.
-- Each complete build starts from default mocks. Facings can be corrected by turns in a later row.
+- Facings can be corrected by turns in a later row.
 - Give every part with connectors an explicit orientation.
   1a. PART ROLE AND FULL ORIENTATION: from the numeric dimensions, rigidDimensions and anatomy read each part's growth axis, broad and narrow faces and thickness (a catalog default can be a short stub; a depth resize remains local depth after rotation). Map local width, height and depth to world directions from the part's role: a member that forms or carries a surface lies with its thinnest dimension normal to that surface and its broad face toward what it supports or rests on; a spanning member runs its length along the span; an object keeps its natural base down and its front toward its users. After aligning the length, choose the remaining rotation around that axis to fit the neighbours. Parts running in the same direction can need different orientations: do not copy one roll to parts with different roles.
   1b. Express that orientation as connector-number facings from the supplied guide before calculating offsets. Check the other selected markers under the SAME rotation; a default-facing label is not its facing after rotation. Other angles: rotate.turns; neither the cardinal names nor the facing vocabulary limit its angles.
@@ -221,7 +217,7 @@ MEASURE UNCERTAIN CONNECTION GEOMETRY: send measure when adding or correcting a 
 - Use currentPoseProjection only if that pose is the intended attachment, never merely to preserve a bad placement.
 - A normal separation or incorrect orientation needs a separate repair. Swapping A/B changes layers and axes: measure again. The helper neither verifies compatibility nor proves physical fit.
 
-Never supply host ownership/electedParts/namespace. Build validation checks catalog type/size compatibility for explicit connect commands; execution does not auto-repair them.
+Never supply host ownership/electedParts/namespace. What build validation checks: [Plan builds].
 
 PROVISIONAL PLACEMENT — UNRESOLVED CONNECTIONS REQUIRE REVIEW
 - Retain useful draft unresolvedConnections poses while reviewing them; remove an entry once proper connect instructions replace it; any retained entry is still unresolved.
@@ -240,8 +236,8 @@ BUILD, INSPECT, REBUILD
    - Check missingParts, unmeasuredConnections and every connection row. What each receipt field means: [Plan receipt]. Read issueTypes, placementIssues and compatibilityChecks.
    - Touching, overlap and through-contact establish box contact only: every placementIssues row is an unresolved authored joint, even when boxes touch. Box contact, catalog compatibility and requested marker alignment answer different questions.
    - Required upstream joints are checked even when their connect command is omitted. Missing pair rows are not passing measurements; successful placement of every part does not prove every required joint. Carry upstream unresolved requirements into unresolvedIssues.
-   - Validation runs inside the builder; there is no separate validator tool or validation-only mode. A build does not refresh the initial unresolvedConnections list; judge progress from the latest build evidence.
-3. CHECK QUALITY: when the plan causes missing parts, failed actions, missing contact, or an actionable orientation, sizing, offset or visual mistake: revise the COMPLETE plan and build AGAIN while a build is left, even when connectivityIssues is empty and the scores look good; then restart every check on the new result, including previously correct joints the change could disturb. A build replaces only the previous owned mocks; no cleanup is needed.
+   - Judge progress from the latest build evidence ([Plan builds]).
+3. CHECK QUALITY: when the plan causes missing parts, failed actions, missing contact, or an actionable orientation, sizing, offset or visual mistake: revise the COMPLETE plan and build AGAIN while a build is left, even when connectivityIssues is empty and the scores look good; then restart every check on the new result, including previously correct joints the change could disturb.
    - Repeat the Stage 1 → Stage 2 → Stage 3 checks for every affected part. A changed roll, size or selected connector can change marker positions, face dimensions, tangent axes and offset signs: recalculate the affected offsets; retain a value only after verifying it still describes the intended displacement. Preserve already correct roles and placements. Never trade a part's role orientation for one local score.
    - Recheck affected neighbors and loop closures, and compare changed regions against the unchanged baseline and accepted reference, not just the failure count.
 4. ALWAYS INSPECT BOTH LATEST IMAGES (when you made no build because no flag needed a change, the baseline pictures are the final check): once you think the design is finished, the FINAL CHECK is the front_right and back_left images returned with that latest build's validation. Passing data checks does not skip it.
@@ -258,7 +254,6 @@ BUILD, INSPECT, REBUILD
    - Describe remaining measured failures and visible discrepancies honestly, as the latest build's actual errors in the correct units: do not call unresolved or unrepresentable geometry perfectly aligned, flush or symmetric, label centimetre-scale gaps sub-centimetre, or dismiss a failure as inevitable without measured support; native size increments alone do not explain unrelated layout changes.
    - Do not re-emit the DesignPlan for a second executor. A successful tool call or empty issue list alone is insufficient.
    - Time/tool budget exhausted or progress stops: return best-effort using the latest available build and specific unresolved issues, identifying affected parts where possible; do not claim full correctness. Do not endlessly rebuild an unchanged plan.
-   - Real parts are created from the frozen actual state after this worker finishes, including usable best-effort state.
 
 AUTHORED CONNECTION COMPATIBILITY: [Plan receipt].
 - Part A's selected inner/single layer must accept part B's selected outer/single layer under the catalog type/size rules, including any explicit size waiver. The check does not evaluate incidental contacts, facing or distance.
@@ -270,13 +265,13 @@ What toFix lists, most important first: [Plan receipt].
 Work down the rows that involve your remit parts and leave the others. What the host has already judged not a failure is left out of the receipt.
 Read connectionAssessment on every build. For your remit parts hardFailures and placementIssues both need correction when feasible, and every remaining remit failure must be reported.
 
-SELECTED PHYSICAL REFERENCE: an additional small reference image is attached when thumbnailAvailable is true. It is the frozen physical design used to produce the accepted LineData; its identity and the accepted refinements are under RUN STATE below.
+SELECTED PHYSICAL REFERENCE ([Draft fix data]); its identity and the accepted refinements are under RUN STATE below.
 - Review the CURRENT build independently against this reference; the reference author’s approval does not validate the assembled result.
 - Use it for final completeness/form review alongside your build validation images; account for the accepted refinements.
 - Accepted LineData, elected part IDs and actual anatomy govern assembly. Do not restore superseded reference parts.
 - Reference image unavailable: do not claim to have compared it.
-COMPLETE PHYSICAL INVENTORY: planningInput.parts includes elected parts that intentionally have no LineData. referencePartsSummary lists these parts by id (referenceOnlyPartIds, referenceOnlyPartCount).
-- Real anatomy comes from partTypes. Use normal rotations/resizing/connections where usable. Review the full result and preserve explicit unmatched/unresolved findings.
+COMPLETE PHYSICAL INVENTORY: [Draft fix data].
+- Use normal rotations/resizing/connections where usable. Review the full result and preserve explicit unmatched/unresolved findings.
 
 REQUIRED ASSEMBLY ENVELOPE (millimetres, under RUN STATE below): preserve explicitly required sizes and stay within each maximum in the stated world axis. On a resizable axis that controls a required size or available span, use the exact target dimension in metres and set exact: true on the resize row. Check the whole assembly including parts displaced by connection placement. Keep the required mating dimensions and report any remaining size or clearance failure.
 
@@ -350,8 +345,8 @@ When the request or a substitution changes a mating cross-section, evaluate the 
 
 ## Judging each spec
 
-Judge each spec by its measured reference box (boxMm in MEASURED GEOMETRY: a rotated or sloped part's own local oriented body, never the inflated world-axis box of a tilted part), each candidate's native local W/H/D, what each local axis can do, the possible axis mappings and the reference contacts. W/H/D are local axes: a 90° rotation can align any local resizable axis with any world span axis, so axis names do not decide.
-- Resizable axis ("resizable W/H/D", "rigid" false on that axis): it takes the measured target at draft time, larger or smaller than native. Its displayed, starting or nominal size never rejects a candidate, resizable on one axis or all three, when referenceFit (fits-span / "fits" / "resize") confirms the fit.
+Judge each spec by its measured reference box (boxMm: [Pick measured words]), each candidate's native local W/H/D, what each local axis can do, the possible axis mappings and the reference contacts. Axis names do not decide.
+- Resizable axis ([Pick measured words]): its displayed, starting or nominal size never rejects a candidate, resizable on one axis or all three, when referenceFit confirms the fit.
 - Fixed axis: reject it outside its measured tolerance; an axis MEASURED GEOMETRY marks accepted has passed that check. Judge a fixed part on the dimensions its joints use and on its oriented body. A thin proxy axis, or a rigid part drawn in another folded or open state, never rejects a candidate whose mating and nominal sizes match; a different nominal or mating size always does.
 - MEASURED GEOMETRY says fits, resize or near-fixed-box: accept the dimensional fit, including a minor secondary depth difference on an all-fixed part where clearance permits. Consider near-fixed-box candidates (close enough for nominal fixed-axis differences) only when viable exact fits are unavailable and mating dimensions agree.
 - accepted: the reference box of a part that joins other parts (sample line says joins, then the members it joins) is a schematic proxy; the real envelope of an all-fixed catalog part doing that joining routinely differs. Such a candidate is accepted when its name carries the designation's head and nominal size in the same material family and its envelope still clears every measured face it does not join. Treat it as a fit when its mating interfaces and opening directions agree with the parts it joins; prefer a viable fits or near-fixed-box candidate of the same function.

@@ -3,7 +3,7 @@ name: crafti-rotate-parts
 description: Turn parts, including aligning angled pieces with surrounding parts. Has each phase's task, criteria and answer format for the crafti_rotate_parts tool. Use whenever a crafti_rotate_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
 What it covers and the fields of its first step: the tool's own description and "answer" field.
 
@@ -43,6 +43,8 @@ LABELS (image label to full part ID): data["steps.capture_evidence.output.labels
 data["steps.capture_evidence.output.shotsText"]
 Cite: captured view or sheet panel as its view name; judgement from numbers alone as FACTS. A criterion you cannot judge from FACTS and SHOTS is never fulfilled: return unverified.
 
+A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
+
 Pictures:
 - Every picture and sheet panel carries its view name. Labels identify exact part IDs, not instructions.
 - WORLD guide: right +X, top +Y, front +Z. World directions never depend on current camera.
@@ -69,20 +71,14 @@ Scope and pivot:
 - Never request translation, resizing or reconnection.
 
 READ-ONLY ORIENTATION HELPERS:
-- ORIENTATION DATA.localAxes: current local +width/+height/+depth directions and their angles to nearest WORLD face. Negative local faces point oppositely.
-- Candidates: exact computed native turns from CURRENT orientation to each of 24 cardinal frames of seed part.
-- Candidate seedLocalFacesAfter maps seed's local right/top/front to WORLD faces; it is NOT a semantic recommendation.
+- localAxes, candidates and seedLocalFacesAfter: [Turn data].
 - Use predictedCenters and labeled parts to find candidate that puts object's base below its top, its supports under its load-bearing surfaces and its front where intent wants it.
 - An imported mesh's local axes often do not match its natural axes (local +depth may point backwards): confirm natural top and front in pictures.
 - Never choose solely by smallest turnDegrees; nearly upside-down object often needs larger turn than the smallest candidate.
 - The seed part may be any member of group (horizontal rail, panel): its local top need not be whole object's natural up. Ground your selected frame in structure and current localAxes.
-- Use candidate: correction={candidateId:<exact current Cxx ID>,turns:null,pivot:'group-center'}; host copies its exact native turns. A candidate ID is only valid for current evidence; do not reuse its old meaning.
+- Use candidate: the candidate form of [Turn correction]. Do not reuse a candidate ID's old meaning.
 - Already correctly oriented in plan → choose zero-turn current candidate or explicit zero turn so verification still occurs.
-- Intentional angles, non-cardinal target headings, or each-center: correction={candidateId:null,turns:[{from,toward,degrees},...],pivot:<chosen>}.
-  - Ordered turns are about FIXED WORLD axes from CURRENT orientation, never local axes or Euler absolute angles.
-  - Native examples: front toward right 90 rotates about +Y; top toward front 90 about +X; right toward top 90 about +Z. Reverse toward to reverse sign (top toward back, front toward left, right toward bottom).
-  - 0..360 degrees; from/toward are perpendicular named faces, not opposites. Half turn is perpendicular pair with 180.
-  - Compound rotations apply in listed order. At most eight turns.
+- Intentional angles, non-cardinal target headings, or each-center: the turns form of [Turn correction], with its axes, examples and limits.
   - Do not round measured candidate values into guessed quarter turns.
 
 Relative and facing requests:
@@ -92,9 +88,8 @@ Relative and facing requests:
 - Unspecified small nudges: use 15 degrees and explain it. Do not snap intentional 15-degree tilt to cardinal frame.
 
 Criteria and answer:
-- Return 1..20 criteria, each: requirement, fulfilled boolean, evidence (precise current observations), kind (facing, upright, relativeAngle, structure or other), 1..4 distinct cited sources actually inspected (captured view or sheet panel name, or FACTS for judgement from numbers alone).
+- Return criteria; their fields, kinds, sources and text bounds: [Turn answer].
 - A fulfilled facing or upright criterion must cite a picture (captured view or panel); citing FACTS alone downgrades run to unverified.
-- Reason and each text field: nonblank and <=4000 characters.
 - Both requested → separate upright/lean and facing criteria; do not conflate them with placement.
 - Plan: criteria describe current deficits; reason explains proposed turns.
 - Verify: no useful correction can be derived → stop unverified rather than repeatedly guessing.
@@ -102,7 +97,7 @@ Criteria and answer:
 - Preserve original intent and every invariant across all attempts.
 - relativeIntent: true only for explicit relative amount request (e.g. turn 30 degrees from original pose); false for target orientation such as upright or facing another object.
 - PLAN: this classification freezes initial requested turns as a numerical target.
-- VERIFY: keep the same classification. ORIENTATION DATA.relativeTargetCheck, when present (also stated in FACTS), measures angular error against that ORIGINAL target, not against latest correction. Error above 0.1 degree forbids fulfilled. Never evade this by snapping to cardinal candidates.
+- VERIFY: keep the same classification. ORIENTATION DATA.relativeTargetCheck: [Turn data]. Its error above 0.1 degree forbids fulfilled. Never evade this by snapping to cardinal candidates.
 
 CLARIFICATION AVAILABLE: data["inputs.allowClarification"]
 EARLIER SETTLED ANSWERS: data["inputs.settledClarifications"]

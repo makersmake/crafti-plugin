@@ -3,7 +3,7 @@ name: crafti-set-dimensions
 description: Set exact sizes for parts, such as a board's length or width. Has each phase's task, criteria and answer format for the crafti_set_dimensions tool. Use whenever a crafti_set_dimensions result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
 What it covers and the fields of its first step: the tool's own description and "answer" field.
 
@@ -16,7 +16,7 @@ When the person did not clearly say which part changes size (or which is the ref
 - Never send sizes you computed from another object: give "intent" and "reference". Convert other units to metres first.
 - A length change the joined parts should follow ("5 cm shorter and keep the frame joined"): geometricEdit. A fitting has a fixed size: swapParts.
 - A part sized to an inside is also set on that inside's floor. Otherwise schedule positionParts afterwards only when the person wants something moved to close a gap.
-- processedResult.status is applied, partial (some parts or sizes could not change) or failed (nothing changed); each part's own status is in processedResult.parts. Never repeat a relative size whose report says applied.
+- What processedResult.status says: [Size result]. Never repeat a relative size whose report says applied.
 
 ## set_dimensions_plan.plan
 

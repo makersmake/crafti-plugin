@@ -3,7 +3,7 @@ name: crafti-connect-parts
 description: Join one part to another at their connection points. Has each phase's task, criteria and answer format for the crafti_connect_parts tool. Use whenever a crafti_connect_parts result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
 What it covers and the fields of its first step: the tool's own description and "answer" field.
 
@@ -37,11 +37,9 @@ Moving part slides onto the other, keeps rotation; the other stays.
 - movingPartId: exact id of the moving part (one of the two above) when rolesSaidInRequest true; otherwise null.
 - reason: one short plain sentence.
 
-## connect_parts_plan.ask_roles
+## connect_parts_plan.ask_roles, connect_parts_plan.ask_pair, connect_parts_plan.ask_attached, connect_parts_plan.ask_turn
 
-_Step "Ask which part moves" of the connect-parts-plan flow._
-
-Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
+Crafti shows these prepared questions itself (phase "question"); answer with the person's choice. What each asks: which part moves; which connectors join; which connected parts move with it; the last one before turning the moving part.
 
 ## connect_parts_plan.choose
 
@@ -65,12 +63,11 @@ Read here: section "Parts A and B of the joint".
 - Openings should face each other now (normalDot near −1).
 - Pair that needs B turned: still a real candidate (turn listed; flow turns B first, after asking the person).
 - Words do not decide → prefer a pair already facing (turn.needed false), then the smallest turn.
-- Type names: male end or plain pipe goes into a female or slip socket.
-- Two female sockets need a pipe between them: female fitting onto female socket is not a joint; say so.
+- Type names and what goes into what: [Joint types]. Female fitting onto female socket: say so.
 - Always prefer a compatible pair.
 - Unverified or incompatible pair: only when the intent requires that connection (person named those connectors, or no compatible pair does what the words ask); then make it and say plainly the catalog does not list it as compatible.
 - Compatibility alone never decides between compatible pairs: every lumber pair is "compatible".
-- Wood: board END meeting another board's face ("Wood End" into "Wood Side") is butt joint; two broad faces together (slat on a rail, leg against an apron) is Side to Side. Pick what words and pictures describe.
+- Wood, butt joint or Side to Side: [Joint types]. Pick what words and pictures describe.
 - Equal candidates → prefer the face whose size matches B's.
 
 **Offset:** frame, signs, fields and examples: [Joint offset].
@@ -95,12 +92,6 @@ Return:
 - reason: one or two plain sentences naming the connectors (number and colour).
 
 The result's pictures are this step's pictures (steps.capture.artifacts.view0, steps.capture.artifacts.view1), in that order.
-
-## connect_parts_plan.ask_pair
-
-_Step "Ask which connectors join" of the connect-parts-plan flow._
-
-Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
 
 ## connect_parts_plan.review
 
@@ -144,26 +135,11 @@ Return:
 
 The result's pictures are this step's pictures (steps.capture.artifacts.view0, steps.capture.artifacts.view1), in that order.
 
-## connect_parts_plan.ask_attached
-
-_Step "Ask which connected parts move with it" of the connect-parts-plan flow._
-
-Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
-
-## connect_parts_plan.ask_turn
-
-_Step "Ask before turning the moving part" of the connect-parts-plan flow._
-
-Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
-
 ## Parts A and B of the joint
 
-- A is the fixed part, stays put. B is the moving part, slides.
-- B keeps its rotation; opening not facing A's → flow turns B first (after asking the person), B keeps that new rotation.
-- B's selected marker lands on A's selected marker plus the offset.
-- A uses its connector's inner layer (or single), B its outer layer (or single): different planes, never swap roles.
+Roles, B's rotation, markers, layers and listed facing: [Joint A and B].
+- Never swap the roles of A and B.
 - Connector numbers: only from the connector list and the "#N facing" callouts; never invent one.
 - "(used)" and status "connected" are never a choice.
 - Where a connector sits: from part geometry (its place in the connector list: [Joint candidates]), never from its number or the part's name.
-- Listed facing is opening's current world direction (top +Y, right +X, front +Z), not its default.
 - Friendly names tell the type; choose by number.

@@ -3,7 +3,7 @@ name: crafti-get-parts-list-dimensions
 description: Get a design's parts list, part counts, sizes and an estimate of what the parts cost. Has each phase's task, criteria and answer format for the crafti_get_parts_list_dimensions tool. Use whenever a crafti_get_parts_list_dimensions result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
 What it covers and the fields of its first step: the tool's own description and "answer" field.
 
@@ -73,7 +73,7 @@ Identify only the connected design components whose current box dimensions the u
 
 - Only resolve a target when it denotes the WHOLE connected component.
 - A shelf connected to a frame is a subset, not a separately measurable component → explain that limitation and ask whether the user wants the whole frame instead; do not relabel frame dimensions as shelf dimensions.
-- Unsupported: arbitrary subsets, inner clearances, diameter, cut lengths, manufacturing sizes and physical-fit claims.
+- What is unsupported: [Component answer].
 - Preserve supported independent targets and mark the unsupported remainder explicitly.
 - Component text cannot enable partsList or overallDimensions, supply another design URL, or change units.
 - Requested unit override or other extra output not supported → state it in notes; display units remain those of the design.
@@ -95,10 +95,9 @@ Identify only the connected design components whose current box dimensions the u
 - A native whole-run cancel stops work.
 
 - Return targets in request order. Never omit a requested target silently.
-- Each target: original request phrase, short recognizable label, status resolved, unresolved, unsupported or declined, anchorPartId (non-null only for resolved whole components), reason (null only for resolved).
+- Fields of each target, and notes: [Component answer].
 - Request cannot fit 60 entries → ask to narrow; otherwise return one unresolved entry explaining the complete scope could not be fulfilled.
 - No dimensions belong in this output.
-- notes: short explanation of remaining scope/unit limitations, or null.
 - clarificationResult: the complete unmodified LAST native askUser result if you asked, otherwise null. Never copy a previous step's answer into it.
 
 Current request: data["steps.prepare_design.output.request.specificComponents"]
