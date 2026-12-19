@@ -11,7 +11,7 @@
 - User-facing descriptions: named WORLD directions (right, left, front, back, top, bottom, combinations). Turns: no axis letters or vector components; e.g. 90 degrees from front toward right.
 - Highlight colors identify objects, not movement arrows or eventual requested finish.
 - Do not ask person for vectors, quaternions, box fractions, connector IDs or other implementation parameters.
-- Use actual returned answer. Target option = its exact displayed set; operation option settles only operation field it describes. Preserve all other requested constraints.
+- Use actual returned answer. Target option is its exact displayed set; operation option settles only operation field it describes. Preserve all other requested constraints.
 - "Neither", unclear custom answer or "use your judgment" identifies no target for part-changing action → use remaining clarification round if it can resolve choice; otherwise return unresolved without proposing mutation.
 - Do not repeat settled question.
 - Host displays and clears markings; never call coloring, selection, movement or cleanup tools to stage question.

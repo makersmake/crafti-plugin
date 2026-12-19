@@ -19,7 +19,7 @@ When the person did not say which part moves or which is the reference, or more 
 - Attempts that were unmet or unverified may leave changes; inspect them before planning again. An unsupported or contradictory measurement is never a success. A preview is never reported as a verified placement.
 - A length change: geometricEdit. A turn: rotateParts. A joint: connectParts, and a part it joins needs no positioning step of its own.
 
-**Answer ahead (optional).** This call, or the first call (with "request"), may also carry the answer of phase position_parts_verify.read_request: add "ahead" = {"position_parts_verify.read_request": <that phase's answer>} (its "Answer shape" is at the end of this Skill). That phase reads data["inputs.intent"] and data["inputs.settledClarifications"], which Crafti fills from the inputs you choose here and the design shown. When to send it: crafti-shared-phases/references/clarifying.md, **Answer ahead**.
+**Answer ahead (optional).** This call, or the first call (with "request"), may also carry the answer of phase position_parts_verify.read_request: add "ahead" as {"position_parts_verify.read_request": <that phase's answer>} (its "Answer shape" is at the end of this Skill). That phase reads data["inputs.intent"] and data["inputs.settledClarifications"], which Crafti fills from the inputs you choose here and the design shown. When to send it: crafti-shared-phases/references/clarifying.md, **Answer ahead**.
 
 ## position_parts.ask_spot
 

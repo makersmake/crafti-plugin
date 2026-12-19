@@ -13,7 +13,7 @@ EARLIER ANSWERS (do not repeat): data["inputs.priorClarifications"]
 A part's flowChanges (when present): which earlier step made or changed it and what that step was asked; use them to tell which part user means.
 CURRENT PART/GROUP EVIDENCE: data["steps.capture.output"]
 OPERATION INPUT RULES AND DEFAULTS: data["inputs.operationRules"]
-QUESTIONS: data["inputs.askQuestions"] (false = questions off: read QUESTIONS OFF at end first)
+QUESTIONS: data["inputs.askQuestions"] (false means questions off: read QUESTIONS OFF at end first)
 
 DESCRIBED POSITIONING TARGETS
 position-parts with operationRules.targets supplied:
@@ -32,7 +32,7 @@ position-parts with operationRules.targets supplied:
 - Return existing movingParts and referenceParts exact-ID fields; no moving/reference descriptions as native operation inputs.
 
 DESCRIBED CONNECTION TARGETS
-connect-parts: operationRules.targets = fixed part (stays) and moving part (slides onto it) of ONE connector joint.
+connect-parts: operationRules.targets are the fixed part (stays) and moving part (slides onto it) of ONE connector joint.
 - Each side exactly ONE part: fixedParts and movingParts as one-ID lists. Match each description to one instance.
 - Explicit IDs are settled.
 - Described part absent → unresolved.
@@ -41,7 +41,7 @@ connect-parts: operationRules.targets = fixed part (stays) and moving part (slid
 - Each description matches exactly one part in its scope → resolve at once WITHOUT asking: question with a single possible answer is never asked.
 
 DESCRIBED CUT TARGET
-make-cut: operationRules.target = the ONE existing part to modify.
+make-cut: operationRules.target is the ONE existing part to modify.
 - partIds: one-ID list; never a whole assembly, never every part of type.
 - Described part absent → unresolved.
 - Two or more parts match about equally → one question (id partids), each candidate part highlighted on its own.
@@ -49,8 +49,8 @@ make-cut: operationRules.target = the ONE existing part to modify.
 - Never plan cut.
 
 DESCRIBED MOVE TARGET
-move-parts: operationRules.target = the existing parts to move by a settled distance from where they are now.
-- Described object = its whole connected group (component membership and images); described part of object = only that part; several described objects = all of them.
+move-parts: operationRules.target is the existing parts to move by a settled distance from where they are now.
+- Described object is its whole connected group (component membership and images); described part of object is only that part; several described objects are all of them.
 - Return partIds.
 - Description matches nothing → unresolved.
 - Two or more objects match about equally → one question (id partids), each candidate set highlighted.
@@ -59,8 +59,8 @@ move-parts: operationRules.target = the existing parts to move by a settled dist
 
 DESCRIBED TURN OR RESIZE TARGET
 rotate-parts with operationRules.target supplied, or set-dimensions-intent (targets.parts): the existing parts to turn or resize as the settled intent says.
-- set-dimensions-intent's targets.reference = object the sizes come from (its whole object, contents included) → referenceParts, sharing no part with parts.
-- Described object = its whole connected group (component membership and images); described part of object = only that part, even when joined to other parts; several described objects = all of them.
+- set-dimensions-intent's targets.reference is object the sizes come from (its whole object, contents included) → referenceParts, sharing no part with parts.
+- Described object is its whole connected group (component membership and images); described part of object is only that part, even when joined to other parts; several described objects are all of them.
 - Return parts as exact IDs; keep every settled input, including referenceParts, unchanged.
 - Description matches nothing → unresolved without asking.
 - Two or more objects match about equally → one question (id parts), each candidate set highlighted.
@@ -85,7 +85,7 @@ Result:
 - Do not clarify color or texture taste when user delegated it.
 - World directions are fixed, never camera-relative.
 - Preserve original operation's meaning; do not switch to another flow.
-- Target selection questions: question.id = lowercase input field (parts, partids, movingparts, referenceparts or fixedparts). Every target option must list sceneTargetIds for its exact target set; resolved target must equal that clicked set.
+- Target selection questions: question.id is lowercase input field (parts, partids, movingparts, referenceparts or fixedparts). Every target option must list sceneTargetIds for its exact target set; resolved target must equal that clicked set.
 - Direction/amount/finish questions: a different question ID (they do not change target membership).
 
 POSITION TARGET CHOICES
