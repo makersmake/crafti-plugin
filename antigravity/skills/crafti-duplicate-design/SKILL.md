@@ -5,11 +5,11 @@ description: Save a copy of a whole design and keep working in the copy. Has eac
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-# duplicateDesign (`crafti_duplicate_design`)
+# duplicateDesign (crafti_duplicate_design)
 
 Saves the whole current design as a new copy and keeps working in the copy. The original stays as it was. Resume with runId. The same request on this connection within 24 hours is a retry; for a separate copy, wait for an explicit request and use a distinct name or wording.
 
-If the first result has `data.status` = `blocked`, give only `data.message` and stop. Never try another tool.
+If the first result's data.status is "blocked", give only data.message and stop. Never try another tool.
 
 ## duplicate_design.choose_inputs
 
@@ -26,10 +26,10 @@ Overview: Duplicate before edits when creating a variant that preserves the orig
 
 No naming model call.
 
-**Inputs** (`answer` fields):
+**Inputs** ("answer" fields):
 
-- `designDescription`: Optional few words saying what the design is, when you know it. Only used if the design was never saved: saveDesign then names the original from these words and a picture of it before the copy is made.
-- `name`: The title requested by the user, used directly without a copy suffix; omit or use null otherwise. Do not invent a name. Blank strings and names over 140 characters are invalid. Default: current scene title plus " - copy", or "Untitled design - copy", bounded to the 140-character limit.
+- designDescription: Optional few words saying what the design is, when you know it. Only used if the design was never saved: saveDesign then names the original from these words and a picture of it before the copy is made.
+- "name": The title requested by the user, used directly without a copy suffix; omit or use null otherwise. Do not invent a name. Blank strings and names over 140 characters are invalid. Default: current scene title plus " - copy", or "Untitled design - copy", bounded to the 140-character limit.
 
 **Bad examples**
 

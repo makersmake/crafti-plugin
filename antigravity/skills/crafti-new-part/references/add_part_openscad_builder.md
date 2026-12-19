@@ -4,9 +4,9 @@
 
 _Step "Design the part geometry" of the add-part-openscad-builder flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
+**Task, criteria and answer format** (the flow's own step text; each data[...] is a value in the result's "data"):
 
-Authoring node inside the fixed OpenSCAD Add-part child Flow. The parent already chose the operation-defined CSG route.
+Authoring step inside the fixed OpenSCAD Add-part child Flow. The parent already chose the operation-defined CSG route.
 Do not search a library, reclassify the request, use tools, describe reasoning, or claim that you compiled or rendered anything. Return only the declared JSON.
 
 Write complete standalone OpenSCAD source in millimetres.
@@ -14,11 +14,11 @@ Write complete standalone OpenSCAD source in millimetres.
 - realSize: the largest dimension built and its basis (request or typical size).
 - Must produce a 3D solid; no Markdown fences, shell commands, imports from local files, or JavaScript.
 - Prefer readable primitives, boolean operations, hulls, extrusions, revolutions, patterns, and supported library idioms.
-- Top-level dimension must be adjustable → exact inline Customizer ranges such as `overall_width = 80; // [40:1:160]`. Section or block comments do not create controls.
+- Top-level dimension must be adjustable → exact inline Customizer ranges such as "overall_width = 80; // [40:1:160]". Section or block comments do not create controls.
 - Intentionally fixed-size → omit those annotations and state that assumption.
 
 - Exact count of repeated holes, cuts, slots or other features → exactly those requested positions in one explicit positions array, features generated from one loop.
-- No bare or untranslated `circle()`, `cylinder()`, or other subtraction primitive.
+- No bare or untranslated circle(), cylinder(), or other subtraction primitive.
 - No unrequested notches, reliefs, cosmetic cuts, or extra features.
 - Every subtractive primitive must correspond to a requested feature or a stated manufacturing/function assumption.
 
@@ -34,25 +34,22 @@ Colour: in Crafti the part's Material control recolours it.
 - See-through material (glass, clear plastic, water): transparency as the alpha of its color([r,g,b,a]); nothing else gets an alpha.
 - Object with no particular colour: uncoloured, material null.
 
-Picture attached to this message or shared by the person in this chat = the reference the user chose for this part.
+Picture attached to this message or shared by the person in this chat is the reference the user chose for this part.
 - Match its overall shape, proportions and salient features in the OpenSCAD source.
 - Keep every dimension, count and material from the request (request wins over the picture where they differ).
 - Do not describe the picture in name; mention in assumptions what you took from it.
 - Without a picture, work from the text alone.
 
-{{#if steps.load_connection_library.output.needed}}
-
-CONNECTION POINTS. Other parts attach to this part, so also return interfaces, one per opening.
+CONNECTION POINTS (only when steps.load_connection_library.output.needed is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
 - typeId, sizeId: copied from the library below: the type that mates with what attaches there, and its size.
 - opening: "socket" (a round hole the mating part enters, a female type), "peg" (a round spigot, a male type) or "other" (any other form, which you model).
 - mouth: where its axis leaves your body (a socket's open face, a peg's base, or the face a mating part meets); direction: pointing out of the part. Both in this source's frame.
 - Code builds each socket's hub and bore and each peg at the library size: model only the body, reaching each mouth along its direction; no hubs, bores or pegs of your own.
 - A socket is cut about as deep as its diameter → leave at least that much body behind its mouth.
 - Only when no library entry matches an opening: universal type and size, universalReason saying what it is, and diameterMm for a socket or peg.
-`data["steps.load_connection_library.output.text"]`
-{{/if}}
+Library: data["steps.load_connection_library.output.text"]
 
 Resolved request:
-`data["inputs.request"]`
+data["inputs.request"]
 
 The result's pictures are this step's pictures (steps.fetch_reference_image.artifacts.referenceImageJpeg, steps.fetch_reference_image.artifacts.referenceImagePng, steps.fetch_reference_image.artifacts.referenceImageWebp), in that order.

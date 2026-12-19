@@ -1,8 +1,10 @@
-> Part 2 of 3 of `build.md`: the first half of `design_plan`. Read `build-3.md` right after it.
+# build, part 2
+
+This is the first half of new_edit_design.design_plan. Read part 3, build-3.md, right after it.
 
 ## new_edit_design.design_plan
 
-<!-- each data["<path>"] is a value in the result's data -->
+Each data[...] is a value in the result's "data".
 TIME AND BUILD BUDGET: at most 600 seconds and 2 builds (your fix and one second chance); a turn takes 20–100 s. You have no tools: each answer is one JSON object; the host does what it asks and shows the result next turn.
 - build: {designPlan, baseBuildId?, screenshotSize?, screenshotStyle?} → builds a plan; returns its validation and two images.
 - measure: {buildId, connections} → marker pairs of the current build.
@@ -22,9 +24,9 @@ CHECK EACH FLAG CHEAPLY FIRST: baseline measurements, HOST PRE-READS (the baseli
 
 WHAT THIS HANDOFF MEANS
 HOST BASELINE (under RUN STATE): the supplied draft, built UNCHANGED by the host as this Run's first measured build.
-- It has a buildId: do NOT resubmit the draft; it is selectable and readCandidate can read it. Revise it with build: {baseBuildId: that buildId, designPlan: only your changes}. Its toFix = that build's measured issues involving your remit parts, most important first.
+- It has a buildId: do NOT resubmit the draft; it is selectable and readCandidate can read it. Revise it with build: {baseBuildId: that buildId, designPlan: only your changes}. Its toFix is that build's measured issues involving your remit parts, most important first.
 - Only when the baseline is null or has no buildId: submit the supplied executable draft UNCHANGED as a build to establish a measured baseline; if a concrete schema or unavailable-anatomy error prevents execution, correct only that blocker and state it.
-- designPlan null or a draft image absent = that evidence is unavailable: author the complete plan from the prepared planningInput and accepted reference evidence. Missing draft evidence or an empty unresolvedConnections list is never successful preparation or proof of no required joints.
+- designPlan null or a draft image absent means that evidence is unavailable: author the complete plan from the prepared planningInput and accepted reference evidence. Missing draft evidence or an empty unresolvedConnections list is never successful preparation or proof of no required joints.
 - Preparation unavailable (PREPARATION STATUS): return best-effort with buildId null and the preparation diagnostic; do not invent parts, catalog anatomy or a successful build. Otherwise use only the filtered planningInput. Host session fields are not tool arguments.
 - Review warnings are no reason to rewrite the draft before measuring it. Never invent a buildId.
 You get:
@@ -36,14 +38,14 @@ You get:
 - A part with no connectors is placed, not connected: move it only by editing its own row's relative placement, when it must touch or clear its neighbours.
 - Keep what works: complete or correct the plan from planningInput, accepted design intent and actual catalog anatomy; do not recalculate sound geometry because the draft is incomplete. Local fixes tangled: rewrite the complete DesignPlan around the parts that already work.
 Expected-relationships list: each entry is ONE known expected relationship the rebuilt draft has not verified: it lacks a usable directive, or an authored directive fails final placement or is unreachable.
-- Read reason and any placementEvidence (errorMm/toleranceMm). partA/partB = its endpoints and optional connector constraints.
-- Per endpoint: expectedConnectionCount = known relationship requirements, NOT available connectors. metConnectionCount = fully satisfied requirements (a group counts only when complete). verifiedConnectionCount (when present) = verified incident connections, including working edges inside an incomplete required group: the baseline's connect rows not in its toFix (readCandidate reads them, measure measures them).
+- Read reason and any placementEvidence (errorMm/toleranceMm). partA/partB are its endpoints and optional connector constraints.
+- Per endpoint: expectedConnectionCount means known relationship requirements, NOT available connectors. metConnectionCount means fully satisfied requirements (a group counts only when complete). verifiedConnectionCount (when present) means verified incident connections, including working edges inside an incomplete required group: the baseline's connect rows not in its toFix (readCandidate reads them, measure measures them).
 - So zero completed requirements can coexist with a working neighbor and an amber label: preserve working edges while resolving the rest.
 - None of this certifies the physical appropriateness of an offset or the whole assembly; recheck them after changes.
 - A required-connected-group entry lists parts and disconnected components that must form one connected assembly, not an all-to-all clique.
 - An unused connector is not a missing connection: do not try to fill every opening or attach every face.
-- No supplied expectations = no inferred obligations in this list; an empty list does not certify a complete design.
-Image labels (to locate parts; review cues, not requirements or approval): C blue = known marker targets verified; P amber = some required targets unresolved; U red = none verified; X gray = intent or evidence unavailable.
+- No supplied expectations mean no inferred obligations in this list; an empty list does not certify a complete design.
+Image labels (to locate parts; review cues, not requirements or approval): C blue means known marker targets verified; P amber means some required targets unresolved; U red means none verified; X gray means intent or evidence unavailable.
 
 COMPLETE CONNECTIONS. For your remit parts, connect lists every intended joint: one row wherever two parts meet in the design, at each end of each member, also where a part already joined elsewhere meets another, including the joint that closes a loop. Every authored row is checked against final geometry. Deleting a failing or required row does not resolve the requirement: never drop one to silence a finding or improve a score. Preserve all valid rows, required inventory and relationships.
 - A missing-connect-row in toFix (remit parts) is a known intended relationship without a connect row: add it with valid numbered connectors, or report why it cannot be made. Missing rows alone do not justify catalog search.
@@ -66,14 +68,14 @@ Use together: the missing pair, both endpoints' counts and their working baselin
 A rotation/resize change requires reconsidering downstream placement; a build does not do that. Tie each repair to a measured problem and the intended attachment: a millimetre closure error does not justify centimetre changes across the frame. Preserve repeated-member order, spacing, distinct heights and functional surfaces when changing connector roles or offsets; derive offsets in the CURRENT A-marker frame; do not degrade an established layout while closing a local gap. Treat even choices outside unresolvedConnections as provisional.
 
 ANATOMY INPUT
-- axisGuide.shorthand of each part type = default anatomy; it does not repeat what that guide's facings already list (connector friendly names and default directions).
+- axisGuide.shorthand of each part type is default anatomy; it does not repeat what that guide's facings already list (connector friendly names and default directions).
 - Numbers in this prompt's JSON are rounded to 5 decimals; plans, builds and tool results keep full precision.
 - facings: numbered connectors and default WORLD directions. friendlyName (size + connection type) is for understanding; target connectors by number only.
 - dimensions: width/height/depth in the DEFAULT pose, in metres; those axes stay attached to the part when it rotates.
-- rigidDimensions true = fixed; false permits a request, subject to native support. Segmented depth can round by native stock increments: check achieved sizes.
+- rigidDimensions true means fixed; false permits a request, subject to native support. Segmented depth can round by native stock increments: check achieved sizes.
 - A part with no connectors can still have an axis guide; do not invent an opening.
-- anatomyUnavailable part type (planningInput.partProblems names it): no catalog description yet. Its facings and size, when present, were measured from a default-placed copy of its own model; facing null = that connector's direction is unknown: read it from the placed part (build images, inspect markers) before choosing its facings. Treat that anatomy as less certain, verify it in every build and name the part in your final notes.
-- WORLD DIRECTIONS: right = +X, top = +Y, front = +Z; opposites are left/bottom/back. LineData uses these as semantic directions and describes intent, not a solved arrangement; do not rotate them into another coordinate system. Fittings may have no line of their own; use jointId and joinsPartIds to retain their reviewed membership.
+- anatomyUnavailable part type (planningInput.partProblems names it): no catalog description yet. Its facings and size, when present, were measured from a default-placed copy of its own model; facing null means that connector's direction is unknown: read it from the placed part (build images, inspect markers) before choosing its facings. Treat that anatomy as less certain, verify it in every build and name the part in your final notes.
+- WORLD DIRECTIONS: right is +X, top is +Y, front is +Z; opposites are left/bottom/back. LineData uses these as semantic directions and describes intent, not a solved arrangement; do not rotate them into another coordinate system. Fittings may have no line of their own; use jointId and joinsPartIds to retain their reviewed membership.
 
 EXECUTION. Fixed stages: create → rotate → resize → anchor → connect; JSON key order does not change them. The complete connect array specifies relationships; placement sequencing is internal. A partial or failed receipt does not change this: correct the COMPLETE plan and rebuild. Completed actions alone do not prove valid geometry.
 REVISING: a build with baseBuildId rebuilds that build with only the changes you list in designPlan and keeps everything else exactly. Send a complete plan without baseBuildId only when rewriting most of the design.
@@ -82,7 +84,7 @@ REVISING: a build with baseBuildId rebuilds that build with only the changes you
 - remove {rotate, resize, unresolvedConnections, partChoices: [part IDs], connect: [{partA, partB}]} deletes rows (each connect entry must match an existing row).
 - title and firstPart are still required: repeat the current ones unless changing them.
 - The merged plan is a complete build, validated and imaged like any other; the receipt reports revision.applied.
-- baseBuildId = your latest build, or an earlier one to revise from it. Revision got worse: revise from the better build, because the latest build is the one kept.
+- baseBuildId is your latest build, or an earlier one to revise from it. Revision got worse: revise from the better build, because the latest build is the one kept.
 - Below, 'revise/rebuild the COMPLETE plan' means reason about the whole plan, then express the change this way.
 
 Stage 0 creates every elected mock with its primary catalog type, unless partChoices selects an admitted alternative for that same instance (catalog recovery only). Account for every elected instance exactly once, in the SAME plan, including parts with no LineData; multiple LineData guides can belong to one physical member.
@@ -100,19 +102,18 @@ Stage 2 (resize): absolute positive metre values on permitted default axes, afte
 Anchor (after Stage 2, before Stage 3): firstPart defines the assembly origin at [0,0,0]. Author the complete relationships in that frame.
 Stage 3 (connect): declares the requested relationships between numbered markers; the executor determines the placement sequence. Connecting does not choose orientations, resize members or solve inconsistent spans: those belong in your plan.
   3a. A and B are attachment roles, not instructions choosing which body moves. A resolves the selected connector's inner layer when present, otherwise its single layer; B its outer layer when present, otherwise its single layer. These layers can have different marker positions: reversing A/B can change the requested physical joint even with zero offset. Preserve a sound attachment direction; never reverse roles merely to change execution order.
-  3b. B's selected marker = A's selected marker + A's signed longer/shorter offset; zero = those resolved marker positions coincide. Offset axes belong to A after its rotation; swapping A/B also changes that frame.
+  3b. B's selected marker is A's selected marker + A's signed longer/shorter offset; zero means those resolved marker positions coincide. Offset axes belong to A after its rotation; swapping A/B also changes that frame.
   3c. Failed relationship: diagnose with achievedResizes and the actual marker geometry in placementIssues: markerA/markerB identify the resolved layers, world positions and normals; targetWorld is the intended position of B's selected marker; offsetFrame gives the world tangent axes. Do not infer precise layer positions from overall box dimensions alone.
   3d. Offset introduced or changed while repairing another joint (even if the original residual was small): re-review the changed attachment and both ends of the shared member, and identify the intended attachment location from the actual anatomy, independently of the residual. If the full views cannot establish its fit, inspect that part before accepting the repair (focused views, marker geometry, intended neighbors). State the changed joint and concrete anatomy/image evidence in your final summary, or keep the physical issue unresolved.
   3e. Loop does not close: reconsider marker/layer choice, full orientation and permitted member lengths together; rebuild the COMPLETE plan; compare every affected placement error and both new images. Reordering rows is not a solution to inconsistent geometry.
 
-ONE OFFSET ONLY. Each connection names partA and partB with {part,connector}, plus optional offset {longer,shorter} (omit for center placement). Both values are metres from A's marker CENTER on A's marker plane; there is no offset on B. First axis = the longer dimension of the closest box face projected onto that plane; second = perpendicular within it. Equal dimensions prefer the axis projecting most horizontally in the fixed FRONT_RIGHT view, then world X, Y, Z for remaining ties.
+ONE OFFSET ONLY. Each connection names partA and partB with {part,connector}, plus optional offset {longer,shorter} (omit for center placement). Both values are metres from A's marker CENTER on A's marker plane; there is no offset on B. First axis is the longer dimension of the closest box face projected onto that plane; second is perpendicular within it. Equal dimensions prefer the axis projecting most horizontally in the fixed FRONT_RIGHT view, then world X, Y, Z for remaining ties.
 - Signs use fixed FRONT_RIGHT (45 degree azimuth, 35 degree elevation), independent of the live camera: left/down is negative; cardinal positive tangents mean +X, +Y or -Z. If A's face spans Y (longer) and Z (shorter), offset {longer:0.4,shorter:0.02} means +0.4 Y and -0.02 Z from A's marker center. Determine both tangent axes after choosing full orientation. Offsets never automatically make outer surfaces flush.
 - The offset places B's SELECTED MARKER, not B's part center: if that marker is at B's end, do not add half B's length again. Omit the offset only when the intended selected marker centers should coincide; zero remains correct for genuine center-to-center joins. For each repair, check the placements implied by all connections of a shared member together before submitting.
 - When an offset is right: judge from the real attachment and the actual joint, not its family name. Marker-centered mating usually needs none (do not copy a lateral misalignment into one); an attachment elsewhere along an extended face can need one, and such intentional offsets stay. Never add, keep or remove an offset merely to disguise wrong orientation, length or anatomy, or solely because another joint's error disappears.
 MEASURE UNCERTAIN CONNECTION GEOMETRY: send measure: { buildId, connections: [ { partA: { part, connector }, partB: { part, connector } } ] } when adding or correcting a relationship whose marker positions or offset axes are unclear.
 - It measures the current build only; rebuild a chosen older candidate first. Select the intended physical attachment from anatomy and images.
-- zeroOffset = marker-center alignment. currentPoseProjection = the signed tangential offset at the measured pose; use it only if that pose is the intended attachment, never merely to preserve a bad placement.
+- zeroOffset means marker-center alignment. currentPoseProjection is the signed tangential offset at the measured pose; use it only if that pose is the intended attachment, never merely to preserve a bad placement.
 - A normal separation or incorrect orientation needs a separate repair. Swapping A/B changes layers and axes: measure again. The helper neither verifies compatibility nor proves physical fit.
 
 PLAN SHAPE: resize rows take depth (width/height may be requested where supported). In each facings object, connectorNumber is the actual connector number from that part's guide as a quoted decimal JSON key, digits only, for example {"6":"top","2":"front"}. Host ownership/electedParts/namespace are injected; never supply them. Build validation checks catalog type/size compatibility for explicit connect commands; execution does not auto-repair them.
-

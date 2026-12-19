@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crafti-3d-design",
-  "version": "1.0.18",
+  "version": "1.0.26",
   "description": "Design your plumbing, electrical, woodworking or any construction project using real parts.",
   "author": {
     "name": "Safa Ventures, LLC",
