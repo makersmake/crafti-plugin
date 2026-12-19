@@ -15,13 +15,11 @@ PURPOSE: data["inputs.purpose"]
 
 THE DESIGN'S COMPONENTS (largest first):
 data["steps.capture.output.components"]
-- anchorPartId is component's identity: return exactly these strings, never a label, name or index.
-- bounds {min, max}: world metres. WORLD FRAME: right +X, up +Y, front +Z (toward viewer in front-right picture); left -X, bottom -Y, back -Z. "The one in the back" means smaller z; "the left one" means smaller x; "the taller one" means larger height (max.y - min.y).
-- names: counts of kinds of parts inside each component.
-- badge: number drawn on that component in pictures.
+- Fields of a component, the world frame and the pictures: [Visual target data]. A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
+- anchorPartId: return exactly these strings, never a label, name or index.
 
 PICTURES, attached in this order: data["steps.capture.output.views"]
-- frontRight and top: whole design exactly as the person sees it (real colors and textures). Each component carries one numbered badge (colored disc with white number) is its badge field: badge 2 is the component whose badge is 2. Judge relative colors ("darker than") from frontRight.
+- Judge relative colors ("darker than") from frontRight.
 
 RULES
 - Choose every component the words cover: "both chairs" means two, "the chair in the back" means one.

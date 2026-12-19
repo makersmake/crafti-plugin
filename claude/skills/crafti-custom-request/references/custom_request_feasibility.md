@@ -1,6 +1,6 @@
 # custom_request: feasibility, confirm_app, reply
 
-A section named here that is not in this file is in the crafti-custom-request Skill itself.
+A section named here that is not in this file is in the crafti-custom-request Skill itself. A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
 
 ## custom_request.feasibility
 
@@ -44,14 +44,7 @@ Read here: section "Catalog search and app intents".
 - Native confirmation needed: empty flowInputs; the app determines the exact input from the confirmed choice. Do not ask the app question yourself.
 - Decline exportGuidance with no flowId.
 - Scoped request is the task; original request is required evidence for app intent.
-- Every declined action: reasonCode is the single most specific code below; reason stays the separate human-readable explanation. Every other decision: reasonCode null. Only these fixed codes; never put a part name, identifier, or request text in reasonCode.
-no_method: the requested operation has no supported method or handoff
-part_kind_unsupported: the operation exists but cannot act on this kind of part
-needs_view_focus: the request needs a view focused on specific parts
-needs_part_rename: the request needs to rename placed parts
-ambiguous_target: the intended target is still ambiguous
-unsafe_scope: the operation would exceed the confirmed or allowed scope
-other: no more specific code applies
+- Every declined action: reasonCode is the single most specific code of [Decline codes]; reason stays the separate human-readable explanation. Every other decision: reasonCode null. Only these fixed codes; never put a part name, identifier, or request text in reasonCode.
 Read here: section "Size display and drawn labels".
 - Size-display hide → doable if the facade toolbox lists showDimensions; scope empty, expectedCreatedParts:0.
 - Removal of drawn labels from an earlier run → declined, reason prior_run_drawings, reasonCode no_method.
@@ -61,7 +54,7 @@ Read here: section "Size display and drawn labels".
 - Request requires preserving relationships such as joints → require methods that preserve them; keep every affected part in scope.
 - Assess the complete requested effect, including any changes the available methods cannot express.
 
-**Asking the person.** Where the text above allows a question, send "answer" with the one field "questions", a list (one question, 2–3 options). Crafti shows it and returns phase "question"; after the person's answer the same phase returns with data.questionResult; then send the step's answer.
+**Asking the person.** Where the text above allows a question: crafti-shared-phases, **Asking the person from a phase**.
 
 "review" is the person's answer copied exactly. Asked nothing in this step → Crafti fills it itself and accepts the answer without it.
 

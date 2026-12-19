@@ -3,7 +3,7 @@ name: crafti-upload-part
 description: Upload the person's own 3D model file (GLB, OBJ, ZIP, STL, STEP) to Crafti via a one-time link.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
 What it covers and the fields of its first step: the tool's own description and "answer" field.
 

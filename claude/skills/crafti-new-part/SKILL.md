@@ -3,9 +3,9 @@ name: crafti-new-part
 description: Add a part to a design, from the catalog or newly made. Has each phase's task, criteria and answer format for the crafti_new_part tool. Use whenever a crafti_new_part result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and "answer" field.
+What it covers and the fields of its first step: the tool's own description and "answer" field. A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
 
 # newPart (crafti_new_part)
 
@@ -76,7 +76,7 @@ Classify ALL four gates for the same effective request, even if the later graph 
 - Do not output g1, g1b, g7, g8, an outcome, a tool, a route, an object type, or hidden reasoning.
 - g7 is deterministic state derived from g2; g8 belongs exclusively to the later Part Importer.
 - subTag: only an optional non-binding hint when g2 is yes; cannot decide a final part type.
-  - Exactly "connector", "segmented_tube" or null, never any other word: "connector" means a part other parts attach to through its own interfaces; "segmented_tube" means a length of tube or pipe cut to size; null when g2 is no or neither fits.
+  - Its values, never any other word: [Gate answer].
 
 CONFIDENCE AND CLARIFICATION
 - Every gate: short factual reason and a 0 to 1 confidence.
@@ -94,7 +94,7 @@ CONFIDENCE AND CLARIFICATION
   - Once at most; on a rerun, or once the operator has delegated the choice, take typical values instead of asking.
 
 OUTPUT VERSION
-- schemaVersion: exactly "add-part.gate-classification.v1". A generic "add-part.classifier-response.v1" or any other version is invalid.
+- schemaVersion: [Gate answer].
 
 UPSTREAM LIBRARY DECISION AND REQUEST:
 data["inputs.request"]
@@ -118,16 +118,13 @@ LOOK AGAIN: no candidate is the requested thing itself (only variants, or nothin
 - Never repeat a search the "searched" lines show.
 - Still present what is plausible now; the second look sees these candidates again with the new ones.
 
-reason: one short line on what you saw and chose.
-confidence: how sure you are the presented list holds the part the person wants (0 to 1; 0 when you present none).
-
 THE REQUEST:
 data["inputs.request"]
 
 THE CANDIDATES:
 data["steps.library_candidates.output.table"]
 
-Return only the declared JSON: presented (cids, best first, at most 7), reason, confidence, and moreSearches only when you ask for another look.
+Return only the declared JSON: presented, reason, confidence ([Library answer]), and moreSearches only when you ask for another look.
 
 ## add_part_library_search.library_repick
 
@@ -139,8 +136,6 @@ Read here: section "Reading the candidate list".
 There is no further search.
 
 Read here: section "Which candidates to present".
-reason: one short line on what you saw and chose.
-confidence: how sure you are the presented list holds the part the person wants (0 to 1; 0 when you present none).
 
 THE REQUEST:
 data["inputs.request"]
@@ -148,7 +143,7 @@ data["inputs.request"]
 THE CANDIDATES:
 data["steps.library_second_search.output.table"]
 
-Return only the declared JSON: presented (cids, best first, at most 7), reason, confidence.
+Return only the declared JSON: presented, reason, confidence ([Library answer]).
 
 ## add_part_library_search.choose_candidate
 
@@ -158,11 +153,7 @@ Crafti shows this prepared question itself (phase "question"); answer with the p
 
 ## Reading the candidate list
 
-Candidates, one per line, with a vertical bar between the fields: cid; catalog name; the catalog's kind of part; box W x H x D in mm; fixed axes; openings (count, sizes, connection types); material > sub-material; "plain match" or "other", and "pre-shaped".
-- Kind of part: tube, segmentedTube: stock; connector: a fitting or hardware with connection points; modelo: a modelled object.
-- "plain match": name says the kind of thing asked for, a stated size fits, and one more detail agrees; otherwise "other".
-- "pre-shaped": stock already cut to a shape.
-After them come the searches that ran, with their hit counts (~ marks the search by meaning).
+The candidate lines, their fields and marks, and the search lines after them: [Candidate list].
 
 Your job: choose which candidates the person sees. A later step shows them with their catalog pictures and asks whether to use one or make a new part; you never decide reuse and never invent a part.
 
@@ -186,7 +177,7 @@ Do not search a library, reclassify the request, use tools, describe reasoning, 
 
 Write complete standalone OpenSCAD source in millimetres.
 - Real thing at real-world size (a dog is dog-sized, a chair chair-sized), never a scaled-down model, unless the request gives other dimensions; a picture shows shape, not size.
-- realSize: the largest dimension built and its basis (request or typical size).
+- realSize: [OpenSCAD part].
 - Must produce a 3D solid; no Markdown fences, shell commands, imports from local files, or JavaScript.
 - Prefer readable primitives, boolean operations, hulls, extrusions, revolutions, patterns, and supported library idioms.
 - Top-level dimension must be adjustable → exact inline Customizer ranges such as "overall_width = 80; // [40:1:160]". Section or block comments do not create controls.
@@ -197,11 +188,10 @@ Write complete standalone OpenSCAD source in millimetres.
 - No unrequested notches, reliefs, cosmetic cuts, or extra features.
 - Every subtractive primitive must correspond to a requested feature or a stated manufacturing/function assumption.
 
-material: null or a strict seed with all three keys: color (a CSS/hex string or null), colorOptions and textureIds (empty arrays when unused); never invent texture IDs.
+material: [OpenSCAD part]; never invent texture IDs.
 Include it when the request or the object has a natural colour or material, noting conservative choices in assumptions; otherwise null.
 
-Colour: in Crafti the part's Material control recolours it.
-- Faces without color() take the Material colour (material.color, or what the user picks), and so does the part's largest opaque color(); every other color() keeps its own colour.
+Colour: how the part's Material control recolours it: [OpenSCAD part].
 - So colour the main material once: no color() on it, its colour as material.color.
 - color() only for a part that really is a different material, or a small detail that must keep its own colour (a screen, a rubber foot, a printed label, a leaf).
 - Each coloured detail is its own solid, not merged flush into another solid of a different colour (inside union() a face flush with the body's face takes the body's colour); a detail that must show its colour stands proud of or sits below the surface it is on.
@@ -216,9 +206,7 @@ Picture attached to this message or shared by the person in this chat is the ref
 - Without a picture, work from the text alone.
 
 CONNECTION POINTS (only when steps.load_connection_library.output.needed is true; ends at the library below). Other parts attach to this part, so also return interfaces, one per opening.
-- typeId, sizeId: copied from the library below: the type that mates with what attaches there, and its size.
-- opening: "socket" (a round hole the mating part enters, a female type), "peg" (a round spigot, a male type) or "other" (any other form, which you model).
-- mouth: where its axis leaves your body (a socket's open face, a peg's base, or the face a mating part meets); direction: pointing out of the part. Both in this source's frame.
+- typeId, sizeId, opening, mouth and direction: [Part interfaces]. typeId and sizeId are copied from the library below; an "other" opening you model.
 - Code builds each socket's hub and bore and each peg at the library size: model only the body, reaching each mouth along its direction; no hubs, bores or pegs of your own.
 - A socket is cut about as deep as its diameter → leave at least that much body behind its mouth.
 - Only when no library entry matches an opening: universal type and size, universalReason saying what it is, and diameterMm for a socket or peg.
@@ -252,23 +240,16 @@ Crafty scene coordinates are meters.
 - Declare a const mm set to 0.001 and convert every millimetre dimension or spacing before it reaches BoxGeometry, CylinderGeometry, transforms, or positions.
 - E.g. width is cs.ui.get(name, 'width_mm') made a Number, times mm; keep raw millimetres only for UI validation.
 
-Controls use a normalized draft shape: every control has all these keys: id, type, label, description, defaultNumber, defaultBoolean, defaultString, min, max, step, unit, options.
-Fields not used by that control type: null; options: [] except on dropdowns.
-- slider: defaultNumber, min, max and positive step are numbers; defaultBoolean/defaultString null; options [].
-- number-input: defaultNumber a number; bounds, step and unit numbers/string or null; defaultBoolean/defaultString null; options [].
-- toggle: defaultBoolean boolean; every numeric/string default, bound, step and unit field null; options [].
-- dropdown: defaultString a value from a nonempty options array of {value,label}; numeric/defaultBoolean/bounds/step/unit null.
+Controls use a normalized draft shape: [Part controls].
 
-Tag the pieces for the Parts List: it shows this part as one row and, under it, what it is made of, read from userData on the objects in your group.
-Before group.add(mesh), give every piece a person would buy or cut:
-- mesh.userData.partId: short kebab-case slug that includes the size, never a generated id
-- mesh.userData.partName: readable label with the piece's real metric dimensions, x as × and lowercase m, two significant digits, built from the same values that size its geometry so it follows the controls
-- mesh.userData.quantity (default 1)
+Tag the pieces for the Parts List ([Piece tags]).
+Before group.add(mesh), give every piece a person would buy or cut its partId, partName and quantity:
+- partId is never a generated id
+- partName is built from the same values that size its geometry so it follows the controls
 
-- Same item → one shared partId, summed into one row; different sizes → different partIds.
-- Optional: list related pieces together with the same mesh.userData.groupId (kebab-case) and groupName on each of them.
-- Leave decorative or internal geometry untagged; untagged objects are not listed.
-- A tag on a THREE.Group covers everything under it; an InstancedMesh counts once per instance.
+- Same item → one shared partId; different sizes → different partIds.
+- Optional: groupId and groupName for related pieces.
+- Leave decorative or internal geometry untagged.
 - A single solid piece needs no tags.
 
 Do not put script IDs into controls; the deterministic Crafty method wires them after it creates the part.

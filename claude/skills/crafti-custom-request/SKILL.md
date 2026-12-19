@@ -3,7 +3,7 @@ name: crafti-custom-request
 description: Make a change no other Crafti tool covers, or look up a part in the catalog. Has each phase's task, criteria and answer format for the crafti_custom_request tool. Use whenever a crafti_custom_request result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
-Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
+Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
 
 What it covers and the fields of its first step: the tool's own description and "answer" field.
 
@@ -24,7 +24,7 @@ Choose sidebar or PDF: Crafti shows this prepared question itself (phase "questi
 
 The sections custom_request.feasibility, custom_request.confirm_app and custom_request.reply are in references/custom_request_feasibility.md. The custom_request_action sections, with the guides for labels and adjustable designs, are in references/custom_request_action.md.
 
-A name in square brackets such as [Script grammar] is a block in the "answer" field description of crafti_custom_request: read it there, also in a run of crafti_how_do_i (load that tool's description if it is not loaded; do not call it for this).
+A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
 
 ## custom_request.understand
 
@@ -99,7 +99,7 @@ Read here: section "Size display and drawn labels".
 - Keep existing part IDs in scope even if an earlier action edits them; scopeFromActions is for IDs created by that action.
 - Clarify only a genuinely unresolved target, change, or joint effect.
 
-**Asking the person.** Where the text above allows a question, send "answer" with the one field "questions", a list (one question, 2–3 options). Crafti shows it and returns phase "question"; after the person's answer the same phase returns with data.questionResult; then send the step's answer.
+**Asking the person.** Where the text above allows a question: crafti-shared-phases, **Asking the person from a phase**.
 
 "review" is the person's answer copied exactly. Asked nothing in this step → Crafti fills it itself and accepts the answer without it.
 

@@ -2,7 +2,7 @@
 
 A section named here that is not in this file is in the crafti-custom-request Skill itself.
 
-A name in square brackets such as [Script grammar] is a block in the "answer" field description of crafti_custom_request: read it there, also in a run of crafti_how_do_i (load that tool's description if it is not loaded; do not call it for this).
+A name in square brackets is a block of formats in the "answer" field description of the tool you are using: read it there.
 
 ## custom_request_action.write
 

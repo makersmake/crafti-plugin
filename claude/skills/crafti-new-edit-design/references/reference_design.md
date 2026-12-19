@@ -106,11 +106,11 @@ SKETCH FIRST (this concept round): the user sees the build you return as a draft
 
 ### Earlier rounds (revise_concept, revise_polish)
 Your phase's section names the key that carries them.
-EARLIER ROUNDS OF THIS REQUEST (oldest first; empty when this is the first revision). Each line is a candidate you proposed and the user's verbatim answer after seeing it: background for the change asked now.
+EARLIER ROUNDS OF THIS REQUEST ([Reference history]): background for the change asked now.
 - A reading of the request the user already corrected must not come back.
 - A change they asked for earlier stays applied unless a later answer reverses it: preserve the positions, elevations, orientations, counts and clearances established in the previous candidate's code rather than recomputing them from scratch, and verify in the built geometry and coordinates that earlier requested changes actually stayed applied.
 - Never claim in summary that an earlier requested change was preserved unless the new build's geometry keeps it.
-PICTURES OF EARLIER CANDIDATES: after the pictures described above come two pictures of each candidate so far, oldest candidate first: the upper front-right picture the user was shown with the question, then the same candidate from the back. The last pair is the candidate the user just answered about. The user reviews the pictures in chat. Look at the pictures with the answers: they show what the user was reacting to.
+PICTURES OF EARLIER CANDIDATES: [Reference history]. The user reviews the pictures in chat. Look at the pictures with the answers: they show what the user was reacting to.
 
 ### Approved revisions (polish_concept and the last-change phases)
 Your phase's section names the key that carries them.
@@ -118,13 +118,13 @@ APPROVED CONCEPT REVIEW REVISIONS (oldest first; empty when the first draft was 
 
 ### Findings after approval (polish_concept, revise_polish)
 A finding is fixed in the geometry: never change a part's kind or openings to make a finding go away. A part that connects members stays a fitting; move each member end inside it.
-If the design deliberately needs an arrangement a consistency finding reports, keep it and list it in keptFindings as {flag, parts (the finding's part ids), reason (one plain sentence)}.
+If the design deliberately needs an arrangement a consistency finding reports, keep it and list it in keptFindings ([Reference results]).
 
 ### Last-change phases
 Edit the current complete physical reference using Three.js code ([Reference code]). Preserve the model's axes and referencePart metadata. Preserve design requirements, retained parts and sound interfaces. Keep the entire resulting design in the returned geometry.
 The original request is data["inputs.prompt"]; the catalog summary is data["inputs.catalogSummary"].
 Use the measured evidence and both previews to locate the affected geometry. Change the code and send it as your answer {code}; the host builds it and shows the response in the next turn. Inspect the returned views, inventory and contacts. Verify affected dimensions, orientations and interfaces. Use the build response's inventory to verify a change in overlap and its contact findings to verify contact.
-Fix open findings in the geometry. Carry intentional arrangements in keptFindings as {flag, parts, reason} when they still apply.
+Fix open findings in the geometry. Carry intentional arrangements in keptFindings ([Reference results]) when they still apply.
 Return {referenceId, summary, keptFindings (only when applicable)}. State what actually changed and any verified constraints. Do not ask questions.
 
 ### Data values, by the last word of the key
@@ -143,13 +143,13 @@ WORKING METHOD
    - root is a new THREE.Group; the code ends by returning root.
    - The helper part takes object, id, role, designation, material, nominalSize, kind, openings. It sets object.userData.referencePart to an object with id, role and ideal (designation, material, nominalSize, plus kind and openings only when given), adds object to root and returns object.
    - One-piece part: call part on its new THREE.Mesh. ONE part built from several meshes: call part on the Group of that part's meshes. Several separate items, even identical ones made in a loop: several part calls, never one tagged Group.
-5. After each build, read its result first: inventory, contact counts, partsWithoutMeasuredContact, separateContactGroups, jointFindings and both images. jointFindings lists the places where the joint review that follows will see an inconsistency, each with what it means; correct them in the next rebuild unless the design deliberately needs that arrangement. Check the contact findings when parts join through connectors or other intermediate parts; a measured contact between two parts that should meet only through a third part is a defect, like any other pattern above.
+5. After each build, read its result first, every field and both images ([Reference results]). Correct what jointFindings lists in the next rebuild unless the design deliberately needs that arrangement. Check the contact findings when parts join through connectors or other intermediate parts; a measured contact between two parts that should meet only through a third part is a defect, like any other pattern above.
 6. Correct by small edits: change only the constants, rows or helpers behind the defects found, fix every known defect in one rebuild, and send only those changes as edits; no renaming, restyling, recoloring or reorganizing of parts that were already correct.
 
 You have five builds.
 
 FINISH
-referenceId is that build's ID; the host selects it with the small preview captured from that build (name an earlier build's ID only to choose that one instead).
+referenceId: [Reference results].
 
 ## create_reference_design_concept_round.author_concept
 
