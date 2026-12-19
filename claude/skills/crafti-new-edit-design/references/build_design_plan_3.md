@@ -3,13 +3,11 @@
 BUILD, INSPECT, REBUILD
 1. BUILD: send build with baseBuildId (your latest build) and only the rows you change (see REVISING). Keep validate:true, takeScreenshots:true and screenshotSize:"small" (the defaults).
 2. CHECK DATA: read build status, failed/skipped actions and validation status.
-   - A completed build reports executed actions, not design approval. Placement measurements test the marker positions your plan requested (targetSatisfied = the requested marker target was reached, not that it is the right location in the design); they do not certify that the selected facings form a proper joint or that the assembly is physically correct. Review facing and physical anatomy in both views separately from catalog compatibility.
+   - A completed build reports executed actions, not design approval. Placement measurements test the marker positions your plan requested; they do not certify that the selected facings form a proper joint or that the assembly is physically correct. Review facing and physical anatomy in both views separately from catalog compatibility.
    - Unavailable is not passing: validationIncomplete true, validation null or an unavailable measurement means the evidence is unavailable; preserve unresolved findings; retry a complete build if useful, or report it unresolved. Incomplete evidence is unverified, not a catalog failure.
-   - Check missingParts, unmeasuredConnections and every connection row. connectivityIssues are 1-based row indexes for no-contact, placement-mismatch or incompatible-connectors; read issueTypes, placementIssues and compatibilityChecks.
+   - Check missingParts, unmeasuredConnections and every connection row. What each receipt field means: [Plan receipt]. Read issueTypes, placementIssues and compatibilityChecks.
    - Touching, overlap and through-contact establish box contact only: every placementIssues row is an unresolved authored joint, even when boxes touch. Box contact, catalog compatibility and requested marker alignment answer different questions.
-   - intended:true = the pair was commanded; intended:false = no connect command named the pair; requirementIds still identifies required upstream contact, including missing contacts.
    - Required upstream joints are checked even when their connect command is omitted. Missing pair rows are not passing measurements; successful placement of every part does not prove every required joint. Carry upstream unresolved requirements into unresolvedIssues.
-   - unresolvedConnectionAssessment checks whether an exceptional pose still holds after all overrides, not whether that pose makes a valid joint.
    - Validation runs inside the builder; there is no separate validator tool or validation-only mode. A build does not refresh the initial unresolvedConnections list; judge progress from the latest build evidence.
 3. CHECK QUALITY: when the plan causes missing parts, failed actions, missing contact, or an actionable orientation, sizing, offset or visual mistake: revise the COMPLETE plan and build AGAIN while a build is left, even when connectivityIssues is empty and the scores look good; then restart every check on the new result, including previously correct joints the change could disturb. A build replaces only the previous owned mocks; no cleanup is needed.
    - Repeat the Stage 1 → Stage 2 → Stage 3 checks for every affected part. A changed roll, size or selected connector can change marker positions, face dimensions, tangent axes and offset signs: recalculate the affected offsets; retain a value only after verifying it still describes the intended displacement. Preserve already correct roles and placements. Never trade a part's role orientation for one local score.
@@ -17,7 +15,7 @@ BUILD, INSPECT, REBUILD
 4. ALWAYS INSPECT BOTH LATEST IMAGES (when you made no build because no flag needed a change, the baseline pictures are the final check): once you think the design is finished, the FINAL CHECK is the front_right and back_left images returned with that latest build's validation. Passing data checks does not skip it.
    - Inspect what was actually built, not what you expected your plan to produce: each flagged problem is fixed and nothing else changed. Compare both views with the user request and the supplied design intent.
    - Verify concrete visible facts: the intended surfaces face the right way and are filled out, repeated members are separated at the intended positions, supports reach their intended neighbors, no member unexpectedly protrudes past the intended boundary. An empty connectivityIssues list does not establish any of these.
-   - Trace selected labels across both images to disambiguate depth and occlusion. Use the shared part/label colors and partLabels to inspect each elected part and each joint. Labels use the last three digits with collision disambiguation; the image world reference is fixed.
+   - Trace selected labels across both images to disambiguate depth and occlusion. Use the shared part/label colors and partLabels to inspect each elected part and each joint. The image world reference is fixed.
    - Check each part's full orientation, broad/narrow face direction, proportions and placement. At each joint look for unintended gaps, protruding ends, steps, off-center placement or surfaces that should align but do not.
    - Judge each joint you author as a builder would: the two parts must really be able to form it (a member end seated in a fitting, a board fastened to a frame); touching or overlap alone does not make a joint. Never author a connect row two parts could not really form; name that meeting in unresolvedIssues instead. Joints and placements the host already recorded are not yours to report.
    - Focused inspection (inspect) only when the whole-design views or marker anatomy leave a relevant detail unclear, e.g. a moved surface or attachment, before accepting it. Detail too small to inspect: request medium/large on your next build. Never use an earlier build's images as confirmation of a newer one. Image delivery failed or a relevant detail remains unclear: report it unresolved; do not claim review or correctness for it.
@@ -30,23 +28,15 @@ BUILD, INSPECT, REBUILD
    - Time/tool budget exhausted or progress stops: return best-effort using the latest available build and specific unresolved issues, identifying affected parts where possible; do not claim full correctness. Do not endlessly rebuild an unchanged plan.
    - Real parts are created from the frozen actual state after this worker finishes, including usable best-effort state.
 
-AUTHORED CONNECTION COMPATIBILITY: validation.compatibilitySummary and connections[].compatibilityChecks check ONLY designPlan.connect commands.
-- Each check identifies its 1-based planConnectionIndex, A/B connector numbers, friendly type names and size IDs.
+AUTHORED CONNECTION COMPATIBILITY: [Plan receipt].
 - Part A's selected inner/single layer must accept part B's selected outer/single layer under the catalog type/size rules, including any explicit size waiver. The check does not evaluate incidental contacts, facing or distance.
-- compatible = that catalog test passed; incompatible = the named connector types/sizes reject the authored command; unverified = required evidence was unavailable and appears in unmeasuredConnections.
 - incompatible: correct the connector choice or supported part choice, then rebuild. Rotation or an offset cannot repair a catalog type/size mismatch.
-- connectionAssessment.hardConnectionsSatisfied concerns required box contact only; it does not override an incompatible or unverified compatibility check.
 FINAL PLACEMENT CHECK: read placementSummary, then each failed row's planConnectionIndex, endpoints, errorMm and toleranceMm (or convert metres × 1000).
 - Use the returned marker layers, world positions, normals, targetWorld, offsetFrame and achievedResizes for a targeted correction (3c, 3d); reconsider the selected marker, attachment direction and neighboring spans instead of repeating a guess.
 HARD AND SOFT CONNECTION ASSESSMENT
-toFix lists every measured issue of a build, most important first:
-- hard failures (boxGap: the world-axis gap in mm from the first part's box to the second);
-- interpenetrations (touching parts passing into each other by depthMm; a non-null move rests move.part on the other);
-- missing connect rows (with any required connectors and measured candidate connector pairs);
-- placement errors (with the current measurement of their own connectors; measured.currentPoseOffset keeps the measured pose);
-- incompatible rows; provisional rows to review.
-Work down the rows that involve your remit parts and leave the others. validation.connections lists every measured pair as one line; only rows with an issue carry their measurements. What the host has already judged not a failure is left out of the receipt.
-Read connectionAssessment on every build. hardFailures identify missing required instances or intended groups/pairs without box contact. For your remit parts hardFailures and placementIssues both need correction when feasible, and every remaining remit failure must be reported.
+What toFix lists, most important first: [Plan receipt].
+Work down the rows that involve your remit parts and leave the others. What the host has already judged not a failure is left out of the receipt.
+Read connectionAssessment on every build. For your remit parts hardFailures and placementIssues both need correction when feasible, and every remaining remit failure must be reported.
 
 SELECTED PHYSICAL REFERENCE: an additional small reference image is attached when thumbnailAvailable is true. It is the frozen physical design used to produce the accepted LineData; its identity and the accepted refinements are under RUN STATE below.
 - Review the CURRENT build independently against this reference; the reference author’s approval does not validate the assembled result.

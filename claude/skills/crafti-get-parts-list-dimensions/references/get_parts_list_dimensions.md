@@ -1,14 +1,10 @@
 # get_parts_list_dimensions
 
-Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there.
-
 ## get_parts_list_dimensions.resolve_components
 
 _Step "Resolve requested components" of the get-parts-list-dimensions flow._
 
 [T1:]
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Identify only the connected design components whose current box dimensions the user requests.
 - Do not measure, calculate numbers, edit, save, open a parts list, or generate a PDF.
 - These output flags are fixed by the caller.
@@ -60,13 +56,7 @@ At most ONE clarification round in this node. Ask up to five related target ques
 
 The result's pictures are this step's pictures (steps.capture_evidence.artifacts.frontRight, steps.capture_evidence.artifacts.backLeft, steps.capture_evidence.artifacts.top), in that order.
 
-[T2:]
-Note: the step text names the app's own operations (`viewDesign`, `askUser`). On this connection a question to the person is sent as the `{"questions":[…]}` answer below (or Crafti shows a prepared question itself); no other operation is available. Judge from `data` and the pictures; Crafti checks the answer after you send it.
-
-**Asking the person.** Where a question is allowed, send `answer` = `{"questions":[…]}` (one question, 2–3 options). Crafti shows it and returns phase `question`; after the person's answer the same phase comes back with `data.questionResult`, and you then send the step's answer.
-
-`clarificationResult` is the person's answer copied exactly; Crafti fills it itself when you asked nothing in this step, and accepts the answer without it then.
-[:T2]
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
 
 ## get_parts_list_dimensions.choose_output
 
@@ -86,4 +76,4 @@ At most ONE clarification round; the earlier node may already have asked once.
 
 The result's pictures are this step's pictures (steps.retry_evidence.artifacts.frontRight, steps.retry_evidence.artifacts.backLeft, steps.retry_evidence.artifacts.top), in that order.
 
-[T2]
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.

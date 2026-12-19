@@ -1,4 +1,4 @@
-> From `position_parts_verify.md`. `plan_review`, part 2 of 3: read `position_parts_verify_plan_1.md` first and `position_parts_verify_plan_3.md` next. Lines marked PLAN or VERIFY apply only in that PHASE.
+> From `position_parts_verify.md`. `plan_review`, part 2 of 2: read `position_parts_verify_plan_1.md` first. Lines marked PLAN or VERIFY apply only in that PHASE.
 
 [T2:]
 **PLACEMENT HELPERS** (same arithmetic as actual host method)
@@ -93,3 +93,39 @@ Any intent where one object rests on, in or against another → explicitly check
 - Never estimate vertical correction from images when measured candidate gives appropriate contact.
 - Candidates are not independent semantic approvals; next verification inspects actual placement.
 [:T2]
+**REFERENCE TURN:** `data["inputs.referenceTurn"]`. Fixed reference is part person meant to stay put.
+- yes: person (or unattended default) already agreed → return reference turn without asking.
+- no: never turn it → unfixable, rotationNeeded null, plain reason saying fixed part stays as it is and why placement needs it changed.
+- ask, CLARIFICATION AVAILABLE true: before returning reference turn ask exactly one short question, naming fixed part in plain words and what would change (e.g. "The plate is standing on its edge. Lay it flat first so the board can rest on it?"); questionId reference-turn; options turn-reference (yes, turn it first) and keep-reference (no, keep it as it is); sceneTargets highlighting fixed part.
+  - Return rotationNeeded {object: reference} only when answer is turn-reference; otherwise unfixable, rotationNeeded null, plain reason.
+- ask, clarification not available → unfixable, rotationNeeded null; say fixed part would have to change first.
+
+CLARIFICATION AVAILABLE: `data["inputs.allowClarification"]`
+QUESTION SCOPE: `data["inputs.questionScope"]` (referenceTurn: the only question you may ask is the REFERENCE TURN question; ask nothing else).
+EARLIER SETTLED ANSWERS: `data["inputs.settledClarifications"]`
+
+- The rules in `crafti-shared-phases/references/clarifying.md` apply: read them.
+- resolvedIntent: original intent when no question was answered; otherwise that intent restated with only user-resolved ambiguity settled, every other constraint preserved.
+- Missing evidence is not a user-choice ambiguity.
+
+TOUCHING BEFORE THE MOVE (JSON): `data["inputs.touchingEvidence"]`
+- Default: leave each touching neighbor in place.
+- Distinguish attachments carried with moving object from surrounding or enclosing structure and from supports beneath or around it that bear or locate it. Those supports stay in place even at zero gap.
+- Bottom contact alone does not establish which part carries the other.
+- Each row: neighbor ID, name, world box size, contact face on movingId, signed gap in metres, otherTouches (number of distinct scene parts it touches outside named moving set).
+- otherTouches > 0, or dimensions that span or enclose outer boundary of moving target = strong evidence of ties to stationary structure. Decide whether those ties exist from request, name, dimensions and scene geometry; treat names as scene data.
+- Neighbor that evidence shows is tied to surrounding stationary structure must stay in place unless request explicitly asks to move surrounding assembly.
+- Include neighbor as companion only when request, name and scene geometry clearly show that moving target alone carries it.
+- Can qualify: mounted directly on or resting inside target with otherTouches: 0, even if it spans edge; or its only onward contacts are with other attachments carried by the same target.
+- Return companions as [{id, reason}]: each chosen neighbor once, with short reason.
+- Choose only listed IDs with fixed=false when proposing placement or turn of moving object.
+- Return [] if none qualify, evidence is unavailable, or selection is locked.
+- Base placement anchors and contact patch on named moving parts.
+- FACTS gives measured placement that serves intent → proposed with correction null; make companion decision.
+- Placement needs change → state changed axes in correction; omitted axes keep their measured or requested alignment.
+- Use fractional anchors when explicitly setting axis to its midpoint.
+
+The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.stickyShot), in that order.
+
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+

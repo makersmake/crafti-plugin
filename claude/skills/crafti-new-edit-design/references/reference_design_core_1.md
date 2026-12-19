@@ -3,7 +3,7 @@
 ## Shared core
 
 ### Task and scope (not in the last-change phases)
-Create a complete physical reference design for the user's request using ordinary Three.js code. Use your knowledge of Three.js 0.167.0: standard primitive geometries, Meshes, Groups, materials, positions, rotations, matrices, geometry transforms, cloning, loops and helper functions. You choose how to model and assemble it. The host renders your returned objects, so you do not need renderer, camera, DOM or external asset setup.
+Create a complete physical reference design for the user's request using ordinary Three.js code ([Reference code]): standard primitive geometries, Meshes, Groups, materials, positions, rotations, matrices, geometry transforms, cloning, loops and helper functions. You choose how to model and assemble it.
 
 The user request is `data["inputs.prompt"]`; the catalog summary is `data["inputs.catalogSummary"]`. The summary helps choose recognizable physical parts: boards, pipes, fittings, panels and their plausible material/nominal sizes. Exact catalog IDs and catalog search happen later. Omitted catalog content is unknown, not absent. Honor the user's materials, dimensions and scope.
 

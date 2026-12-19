@@ -1,4 +1,4 @@
-> From `position_parts_verify.md`. A line `[T1]`, `[T2]` or `[T3]` stands for the whole text marked so: `[T1]` in `position_parts_verify_plan_1.md`, `[T2]` in `position_parts_verify_plan_2.md`, `[T3]` in `position_parts_verify_plan_3.md`. Read them there. Lines marked PLAN or VERIFY apply only in that PHASE.
+> From `position_parts_verify.md`. A line `[T1]` or `[T2]` stands for the whole text marked so: `[T1]` in `position_parts_verify_plan_1.md`, `[T2]` in `position_parts_verify_plan_2.md`. Read them there. Lines marked PLAN or VERIFY apply only in that PHASE.
 
 ## position_parts_verify.review
 
@@ -15,5 +15,3 @@ PHASE: `data["inputs.phase"]`. The placement below has been applied; check it.
 clarificationResult must be null and resolvedIntent must equal the supplied intent.
 
 The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.overviewShot, steps.capture_evidence.artifacts.stickyShot), in that order.
-
-[T3]

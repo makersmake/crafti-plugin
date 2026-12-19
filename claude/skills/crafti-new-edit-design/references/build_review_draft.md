@@ -2,13 +2,12 @@
 
 ## new_edit_design.review_draft
 
-Each `data[...]` is a value in the result's `data`.
 TIME AND PICTURE BUDGET: about two minutes and at most 3 requests for more pictures. Most reviews need none.
 
 Review a draft build of a design against its reference design, from the pictures only.
 
 THE PICTURES
-Each picture is one view, same camera: REFERENCE left, DRAFT AS BUILT right. Every draft part carries its label. Red draft parts: the measurements found a hard connection problem (not touching, connectors not facing, a part missing); other parts are grey. PARTS below lists each label with its plan part id and, for red parts, what was measured.
+[Draft review pictures]
 
 WHAT TO FLAG
 Only REAL problems: ones that make the design not work or not be the design it is meant to be:

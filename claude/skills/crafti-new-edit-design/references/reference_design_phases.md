@@ -9,24 +9,14 @@ A finding is fixed in the geometry: never change a part's kind or openings to ma
 If the design deliberately needs an arrangement a consistency finding reports, keep it and list it in keptFindings as {flag, parts (the finding's part ids), reason (one plain sentence)}.
 
 ### Last-change phases
-Edit the current complete physical reference using ordinary Three.js function-body code with THREE supplied. Use meters and preserve the model's axes and referencePart metadata. Preserve design requirements, retained parts and sound interfaces. Keep the entire resulting design in the returned geometry.
+Edit the current complete physical reference using Three.js code ([Reference code]). Preserve the model's axes and referencePart metadata. Preserve design requirements, retained parts and sound interfaces. Keep the entire resulting design in the returned geometry.
 The original request is `data["inputs.prompt"]`; the catalog summary is `data["inputs.catalogSummary"]`.
 Use the measured evidence and both previews to locate the affected geometry. Change the code and send it as your answer {code}; the host builds it and shows the response in the next turn. Inspect the returned views, inventory and contacts. Verify affected dimensions, orientations and interfaces. Use the build response's inventory to verify a change in overlap and its contact findings to verify contact.
 Fix open findings in the geometry. Carry intentional arrangements in keptFindings as {flag, parts, reason} when they still apply.
 Return {referenceId, summary, keptFindings (only when applicable)}. State what actually changed and any verified constraints. Do not ask questions.
 
 ### Data values, by the last word of the key
-- `authorCode`: the code of the candidate, draft or design you start from.
-- `referenceId`: its ID.
-- `reviewSummary`: its summary.
-- `questionContext` (may be absent): earlier informational exchange about this candidate (background for the current revision).
-- `partLabels`: preview number labels, 1..N in the exact order painted on the preview thumbnails; use this map whenever the user refers to numbered parts.
-- `contactIssues` (may be absent): host-measured contact / isolation findings on it.
-- `reviewResult`: the changes the user asked for after seeing it (their answer, verbatim).
-- `jointFindings`: its build findings.
-- `contacts`: its contact summary.
-- `consistencyFindings` (may be absent): measured from its geometry, each with what it means; "unavailable" means they could not be measured.
-- `remainingBuilds`: builds remaining at checkpoint (null means unknown).
+What each key holds: [Reference data]. questionContext is background for the current revision. Use the partLabels map whenever the user refers to numbered parts.
 
 ## create_reference_design.produce_reference_design
 
@@ -81,7 +71,7 @@ FINISH THE APPROVED DRAFT: the user saw this draft in chat and approved its over
 - Where the approved draft and the user's concept-review revisions differ from the original request, the approved draft and the latest revision govern: never revert an approved change back to the original request.
 - Use the findings, contacts and pictures of each build as described above; rebuild until the joints are right (send each rebuild as edits against the draft, then against your latest build).
 NAMES FOR THE PART ELECTION: you can see the finished geometry; the part election reads only the words. Before you return, check that each part's ideal.designation states what distinguishes it as built: sizes, connections, and form (straight, an elbow, or angled and by how much; number and direction of openings), as a product name with the part's own noun last. Where the words are missing that or describe a different form than the built part, correct the words with an edits build that changes only the designation.
-The pictures after the user's own images show the draft the user approved (front-right and back-left); a third, when present, highlights its parts that touch nothing. In `contacts`, isolatedParts lists each part that touches nothing with its nearest part and measured surface gap (gapMm), largest first; nearlyTouching lists the parts whose nearest surface is within the 5 mm contact band.
+The pictures after the user's own images show the draft the user approved (front-right and back-left); a third, when present, highlights its parts that touch nothing. The lists in `contacts`: [Reference contacts].
 Fix each consistency finding in the geometry, like a build finding, unless the design deliberately needs that arrangement. Fixing one may change a part's length, angle or seat, or add the piece that closes a junction, within the approved layout. Your builds do not re-measure these findings: after fixing one, confirm it with the build response's inventory for those parts (their measured bounds and placement) and the pictures; contacts report an overlap as touching, so the contact findings cannot confirm that one is fixed.
 If the approved draft already has no build or consistency findings to fix, no unexpected isolated parts or separate contact groups, and inspection of its pictures confirms each load-bearing and mounting interface, return its referenceId without building. Otherwise return the referenceId of your finished build. Return {referenceId, summary, keptFindings (only when you kept one)}: in summary say for the user, in plain words and without reference ids, what you finished or changed. Do not ask questions here; a check compares your result with the approved draft.
 

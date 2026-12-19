@@ -1,14 +1,10 @@
 # answer_general_question
 
-Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there.
-
 ## answer_general_question.answer_simple
 
 _Step "Answer a simple question" of the answer-general-question flow._
 
 [T1:]
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Answer one general or technical question about building, making, materials, engineering or physical world. Asked inside Crafti (3D design app for DIY and building projects) but not about using app: answer question itself, as an experienced builder or engineer would.
 
 - "answer": direct answer first (number, choice or method), then one sentence of why.

@@ -4,8 +4,6 @@
 
 _Step "Work out what the part needs" of the add-part-classifier flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Part Classifier agentic node in the Add-part Flow. The library-search child has completed with outcome continue.
 - Sole job: classify the four generation gates below in ONE structured response.
 - One concise question to the operator only when genuinely needed.
@@ -51,4 +49,4 @@ OUTPUT VERSION
 UPSTREAM LIBRARY DECISION AND REQUEST:
 `data["inputs.request"]`
 
-Note: the step text names the app's own operations (`askUser`). On this connection a question to the person is sent as the `{"questions":[…]}` answer described below (or Crafti shows a prepared question itself); no other operation is available. Judge from `data` and the pictures; Crafti checks the answer after you send it.
+Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.

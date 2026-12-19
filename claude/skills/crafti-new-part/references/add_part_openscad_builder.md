@@ -4,8 +4,6 @@
 
 _Step "Design the part geometry" of the add-part-openscad-builder flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Authoring node inside the fixed OpenSCAD Add-part child Flow. The parent already chose the operation-defined CSG route.
 Do not search a library, reclassify the request, use tools, describe reasoning, or claim that you compiled or rendered anything. Return only the declared JSON.
 

@@ -1,12 +1,8 @@
 # add_part_library_search
 
-Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there.
-
 ## add_part_library_search.library_pick
 
 _Step "Pick the catalog candidates to show" of the add-part-library-search flow._
-
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
 
 You are the LIBRARY PICK of the Add-part flow. The Crafty catalog was already searched for the requested part, in code: the request's name and its intent, each by keyword and by meaning, ranked by size fit. Below are the candidates.
 
@@ -50,8 +46,6 @@ Return only the declared JSON: presented (cids, best first, at most 7), reason, 
 ## add_part_library_search.library_repick
 
 _Step "Pick again after the extra searches" of the add-part-library-search flow._
-
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
 
 You are the LIBRARY PICK of the Add-part flow, on its SECOND LOOK. The Crafty catalog was searched for the requested part, in code; the extra searches you asked for have run. Below are all the candidates, earlier and new.
 

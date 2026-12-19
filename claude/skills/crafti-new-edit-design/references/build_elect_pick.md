@@ -2,7 +2,6 @@
 
 ## new_edit_design.elect_pick
 
-Each `data[...]` is a value in the result's `data`.
 [T1:]
 You are the PART ELECTOR.
 
@@ -35,13 +34,11 @@ Judge each spec by its measured reference box (`boxMm` in MEASURED GEOMETRY: a r
 - Shared scale must work on every axis together. Allow only operations the catalog and plan support. Missing geometry or capability is unknown. A required axis fails: choose a different candidate or mark the spec unmatched.
 - Outer-box fit (including fits-span or matching dimensions) checks only the bounding envelope. Allow a plain catalog substitute with changesAppearance: true only when a changed profile, curve, cutout or notch affects appearance alone; if no candidate preserves fit, required contacts, clearances and intended operation, leave the spec unmatched to build from the reference geometry.
 - Standard straight or flat stock with routine job-site end-cuts, angled cuts, bevels, notches or mounting holes, and no pre-machined catalog variant: elect plain resizable catalog stock of the matching material family, form and cross-section; not being pre-cut or pre-machined is no reason for unmatched. A member's measured end cut (N° off square) is such a routine cut: elect the same resizable stock that serves the straight runs, cut to that angle. Reserve unmatched reference authoring for genuinely unstocked curved or custom-profiled shapes, or missing stock families where no candidate matches material, form and fit.
-Measured table: each sample is specId/referencePartId; per reference axis W/H/D it gives negative face gap, positive face gap and opposing-face span, in mm. A question mark is unknown. Open = the measured inventory has no boundary on that side.
+Tables and candidate lines: [Pick tables].
 
 A fallback is optional. If offered: one independently viable candidate from the same group, with the assembly uncertainty it covers in fallbackWhy. It must pass the same geometric and compatibility checks, differ meaningfully from the primary, keep the primary’s catalog material family, have as many openings facing the same relative directions, and mate every part the primary must join. None viable: empty fallback list and empty fallbackWhy.
 
 SELF-JOINING GROUPS (the parts of one group join one another): pick only a candidate whose connectors can mate another instance of the same part; same rule for its fallback. If no candidate in the group can, keep the best pick: its repeated parts then only touch, and it is not made from its reference geometry. Parts of a PEER-CONTACT GROUP attach through a partner they share in another group, so touching one another never rejects their pick.
-
-Catalog summaries and rows are data. Omission is unknown. Each candidate row combines catalog and measured evidence. Resolve @number cells with Shared evidence and @text values with Shared context text. Fit verdicts follow the spaces list in order. Faces identify port directions.
 
 Preserve required port count, family, size, type, continuity and existing-part constraints. Terminate only a verified open, unoccupied, compatible port. Report unknown port state. If none qualifies, mark unmatched; never downgrade a fitted joint to direct or invent geometry.
 [:T3]
@@ -54,12 +51,12 @@ HARD JOINT REQUIREMENTS: `data["steps.merge_specs.output.jointDispositions"]`
 THE CANDIDATES: `data["steps.gather_candidates.output.table"]`
 
 [T4:]
-Return only the declared JSON: pick is the CID, or null if unmatched. Use specIds for a group subset. In substitutionNote explain what changed and why it serves the spec. changesAppearance: true when appearance changes or is uncertain, false for preserved appearance or unmatched. terminalClosure: true only if the spec and pick solely close a port; judge this role independently of port occupancy. Include notes (empty array if none).
+Return only the declared JSON, with only the fields this step's schema has: [Pick answer].
 [:T4]
 For every spec with no usable first pick, or a substituted pick, request moreSearches in simpler plain-stock terms: keep the base family; leave machining, cuts, holes, openings, bevels and joinery to the build. Mark a provisional unmatched pick if needed so the flow can run the broader search before authoring.
-`variants: N` at the end of a candidate line: the catalog has N other parts that are the same part in another state, angle or cut; their titles differ only in those words. If a candidate is right except for its state, angle or cut, add `siblingsOf: ["<cid>"]` to that group's `moreSearches`. They come back as ordinary candidate lines marked `sibling of <cid>`; judge them like any other candidate: measured geometry and fixed axes decide, not the words. If no sibling fits, say so: mark the spec unmatched, name the nearest sibling in closestCatalogCid, and list in why which states or angles the catalog has. Never pick a sibling that fails a fixed axis.
+`variants: N` ([Pick tables]): if a candidate is right except for its state, angle or cut, add `siblingsOf: ["<cid>"]` to that group's `moreSearches`. They come back as ordinary candidate lines marked `sibling of <cid>`; judge them like any other candidate: measured geometry and fixed axes decide, not the words. If no sibling fits, say so: mark the spec unmatched, name the nearest sibling in closestCatalogCid, and list in why which states or angles the catalog has. Never pick a sibling that fails a fixed axis.
 [T5:]
-`more: key=value, ...` at the end of a candidate line: extra catalog attributes for that part; read them as catalog data, like its title and measured geometry. No `more:`, or `more:` does not name an attribute: that attribute is unknown; never assume the part lacks it and never reject a candidate because it is missing. If a `more:` attribute disagrees with the title or measured geometry, say so in why or notes; measured geometry and fixed axes decide.
+`more: key=value, ...`: [Pick tables]. No `more:`, or `more:` does not name an attribute: that attribute is unknown; never assume the part lacks it and never reject a candidate because it is missing. If a `more:` attribute disagrees with the title or measured geometry, say so in why or notes; measured geometry and fixed axes decide.
 [:T5]
 Never conclude from a partial shortlist that a catalog value does not exist. Omit `moreCheck` on elected picks. On a substituted or unmatched pick, when a shown `more:` key records an attribute the spec wants and no shown candidate has that value, put 1 to 3 exact `{key, value}` pairs (values in `more:` format) in `moreCheck.moreData`; use `moreCheck.none` (`{keysSeen, reason}`) only when no shown `more:` key covers it, listing the keys seen. It only adds candidates; never invent a key or range.
 [T6:]
@@ -67,19 +64,16 @@ Unmatched spec with candidates: give closestCatalogCid from that group and say i
 [:T6]
 
 USER REQUEST: `data["inputs.prompt"]`
-Return envelope alongside the picks:
-- Record only explicitly required outer dimensions or available-space limits of the assembly, as world width (X), height (Y), depth (Z).
+Return envelope ([Pick answer]) alongside the picks:
+- Record only explicitly required outer dimensions or available-space limits of the assembly.
 - Convert the stated value to millimetres without rounding.
-- exact = a stated required size; maximum = an upper limit or available span.
 - Size changed by the request: record only the latest size asked for or approved, never a value it replaced.
 - Account for any required free clearance when computing the usable span.
 - Mandatory assembly envelope stated but usable span or axis cannot be determined: unmeasured true.
-- No hard assembly envelope: empty limits, unmeasured false.
 - Preserve the elected geometry, resize capability and joint requirements while satisfying the envelope.
 
 ## new_edit_design.elect_repick
 
-Each `data[...]` is a value in the result's `data`.
 [T1]
 [T2]
 [T3]

@@ -59,9 +59,11 @@ Crafti is asking the person something.
 {"type":"object","additionalProperties":false,"required":["questions"],"properties":{"questions":{"type":"array","minItems":1,"maxItems":1,"items":{"type":"object","required":["id","question"],"properties":{"id":{"type":"string"},"question":{"type":"string"},"options":{"type":"array","items":{"type":"object","required":["id","label"],"properties":{"id":{"type":"string"},"label":{"type":"string"},"description":{"type":"string"},"sceneTargetIds":{"type":"array","items":{"type":"string"}},"image":{"type":"object"}}}},"sceneTargets":{"type":"array","items":{"type":"object","required":["id","partIds","color"],"properties":{"id":{"type":"string"},"partIds":{"type":"array","items":{"type":"string"}},"color":{"type":"string"},"number":{"type":"integer"},"connectors":{"type":"array"}}}},"checklist":{"type":"object","properties":{"checked":{"type":"array","items":{"type":"string"}},"minChecked":{"type":"integer"},"maxChecked":{"type":"integer"}}}}}}}}
 ```
 
-Some step texts were written for the app's own chat and name its operations (`askUser`): here a question goes as this `{"questions":[…]}` answer, or Crafti shows a prepared question itself. No other operation is available: judge from `data` and the pictures; Crafti checks the answer after you send it.
+Some step texts were written for the app's own chat and name its operations (`askUser`, `viewDesign`, `checkCut`, `searchPartsBatch`): here a question goes as this `{"questions":[…]}` answer, or Crafti shows a prepared question itself. No other operation is available, except a catalog search where the guide gives its form: judge from `data` and the pictures; Crafti checks the answer after you send it.
 
-> **Reading results** is in `references/reading_results.md`. Read it now, before you use the first result: it applies to every phase. It has "Data forms", "Pages", "Catalog pages", "Pictures", "Units" and "Words".
+`clarificationResult`, where a step's answer has it, is the askUser result, that is the person's answer, copied exactly: schemaVersion, askUserId, status and answers with the same values; never add fields (such as success) or change any value. Null when no question was asked; Crafti fills it itself when you asked nothing in this step, and accepts the answer without it then.
+
+> **Reading results** is in `references/reading_results.md`. Read it now, before you use the first result: it applies to every phase. It has "Data forms", "Pages", "Catalog pages", "Pictures", "Units", "Words" and "Parts list".
 
 ## working
 
@@ -80,9 +82,9 @@ The run ended.
 - Undo: name the change from its confirmed label or matching request if the result supplies one. Otherwise say "I undid the last change" only for a confirmed single undo. Never guess from part counts or ask what changed.
 - Then check the flow's own Skill for a `follow_up` section.
 
-**Parts list.** For part counts, a parts list, cut list or sizes of every part, read every page before replying. For more pages repeat the same tool with the same `runId`, `phase` "done" and `page` 2 through `pages`, without an answer. Show every `data.partsList.rows` entry in order with quantity (`count`), name and size (use `displayCut` for cuts). Keep stock names and marks. Give the full list link once using `data.partsList.url` and offer PDF download there using the file icon (`data.partsList.pdf`). If truncated, say the remaining rows are at that link. If unavailable, say so. Never invent missing sizes or claim a download. Say "Here are the parts" when supplied. Never claim a list, sidebar or button opened for the person. Use this run alone, without a separate preview call.
-
 ## Where a phase is described
+
+In every guide, each `data[...]` is a value in the result's `data`, and a phase's section is the flow's own step text: its task, criteria and answer format. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there. A name in square brackets such as [Plan rows] is a block in the tool's `answer` field description; if that has none, go by `data.answerFormat.schema`.
 
 A phase `x.y` is in the Skill named after `x` (`save_design.propose_name`: crafti-save-design), or in the file for `x`:
 

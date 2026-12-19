@@ -1,4 +1,4 @@
-> From `position_parts_verify.md`. `plan_review`, part 1 of 3: read `position_parts_verify_plan_2.md` and `position_parts_verify_plan_3.md` next, before you answer. Lines marked PLAN or VERIFY apply only in that PHASE.
+> From `position_parts_verify.md`. `plan_review`, part 1 of 2: read `position_parts_verify_plan_2.md` next, before you answer. Lines marked PLAN or VERIFY apply only in that PHASE.
 
 ## position_parts_verify.plan_review
 

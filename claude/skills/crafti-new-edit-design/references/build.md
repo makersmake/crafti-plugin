@@ -1,7 +1,6 @@
 # build
 
-Phase guides. `[T1:]` … `[:T1]` marks a text that several phases use; a line `[T1]` stands for that whole text: read it there.
-
+A name in square brackets such as [Plan rows] is a block of formats in the `answer` field description of `crafti_new_edit_design`: read it there.
 > Each section is in its own file, in this folder. Open the file of your section:
 > - `new_edit_design.classify_joint_overlay`: `build_classify_joint_overlay.md`
 > - `new_edit_design.elect_pick` and `new_edit_design.elect_repick`: `build_elect_pick.md`, which also marks the texts `[T1]` to `[T6]`

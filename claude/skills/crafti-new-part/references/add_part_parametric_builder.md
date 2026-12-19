@@ -4,8 +4,6 @@
 
 _Step "Author the parametric definition" of the add-part-parametric-builder flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Authoring node inside the fixed Parametric Add-part child Flow. The parent already chose this route for a part built from geometric primitives and intended to be adjustable.
 Do not search a library, reclassify the request, use tools, describe reasoning, or claim that you rendered anything. Return only the declared JSON.
 

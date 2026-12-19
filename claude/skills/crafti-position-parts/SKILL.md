@@ -19,7 +19,7 @@ When the person did not say which part moves or which is the reference, or more 
 - Attempts that were unmet or unverified may leave changes; inspect them before planning again. An unsupported or contradictory measurement is never a success. A preview is never reported as a verified placement.
 - A length change: geometricEdit. A turn: rotateParts. A joint: connectParts, and a part it joins needs no positioning step of its own.
 
-**Answer ahead (optional).** This call, or the first call (with `request`), may also carry the answer of phase `position_parts_verify.read_request`: add `ahead` = `{"position_parts_verify.read_request": <that phase's answer>}` (its "Answer shape" is at the end of this Skill). That phase reads `data["inputs.intent"]` and `data["inputs.settledClarifications"]`, which Crafti fills from the inputs you choose here and the design shown. Send it only when what you already have answers that phase as well as its own data would; otherwise send this phase's answer alone. Crafti checks it against that phase's answer shape when the run gets there and uses it (a later result says `"ahead": {"<phase>": "used"}`); if it does not fit, that phase comes back as usual (`"not used: …"`) and nothing is lost.
+**Answer ahead (optional).** This call, or the first call (with `request`), may also carry the answer of phase `position_parts_verify.read_request`: add `ahead` = `{"position_parts_verify.read_request": <that phase's answer>}` (its "Answer shape" is at the end of this Skill). That phase reads `data["inputs.intent"]` and `data["inputs.settledClarifications"]`, which Crafti fills from the inputs you choose here and the design shown. When to send it: `crafti-shared-phases/references/clarifying.md`, **Answer ahead**.
 
 ## position_parts.ask_spot
 
@@ -28,8 +28,6 @@ _Step "Ask about the taken spot"._ Crafti shows this prepared question itself (p
 ## position_parts_verify.read_request
 
 _Step "Read the placement request". If its answer came with `position_parts.choose_inputs` (`ahead`), this phase does not come back._
-
-**Task, criteria and answer format** (each `data[...]` is a value in the result's `data`):
 
 Read ONE placement request. You see only its words, not the objects: do not guess what they are, their shape or how they stand.
 REQUEST: `data["inputs.intent"]`

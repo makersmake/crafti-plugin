@@ -4,8 +4,6 @@
 
 _Step "List the design's part kinds, mark the functional ones and label them from the catalog summary" of the design-feasibility flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 FEASIBILITY SCREEN for parts-library design tool: list ideal catalog parts a design needs and label each from catalog SUMMARY below (library has it or not). The summary is your only evidence.
 
 THE DESIGN (complete clarified design; for revised copy: whole revised component, existing members and additions):

@@ -4,8 +4,6 @@
 
 _Step "Choose the best matching catalog texture" of the select-texture flow._
 
-**Task, criteria and answer format** (the flow's own step text; each `data[...]` is a value in the result's `data`):
-
 Decide requested texture action: select catalog record or explicit clear action; change no design. Concise reason in every case.
 
 - clear: ONLY on explicit intent to clear/remove texture or restore untextured surface → status "clear", textureId:null, concise reason. Old texture removed to replace it with specified new finish → select that finish. Never turn missing match, vague request or catalog label into clear.
