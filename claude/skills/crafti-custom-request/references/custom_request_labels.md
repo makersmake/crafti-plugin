@@ -2,7 +2,7 @@
 
 Part of `[T7]` in `custom_request_action.md`. Its code is told in words; write it as normal CraftyScript. Methods are named without their object: each is called on cs (applyCut is cs.applyCut).
 
-### On-screen text annotations: only when the action's kind is "onscreenDrawing"
+### On-screen text annotations
 
 Use text on the existing 3D design for part labels and measured dimensions. Lines, arrows, highlights and dimension-arrow geometry are unavailable; decline missing methods honestly. Do not substitute a document.
 

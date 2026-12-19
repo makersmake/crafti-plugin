@@ -2,7 +2,7 @@
 
 Part of `[T7]` in `custom_request_action.md`. Its code is told in words; write it as normal CraftyScript. Methods are named without their object: each is called on cs (applyCut is cs.applyCut).
 
-### Saved design configurators: only when the action's kind is "configurator"
+### Saved design configurators
 
 Every handler must compute absolute target dimensions and positions from control values and creation-time baseline constants. Never add a delta to the current position or multiply the current size: handlers run repeatedly on the scene left by the previous value. Preserve the existing connection pairs and physical contacts at every allowed value. Run defaults, minimum, maximum, the same value twice, and minimum → maximum → minimum; reject drift, broken contacts or lost pairs.
 
