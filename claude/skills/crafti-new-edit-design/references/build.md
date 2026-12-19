@@ -229,16 +229,17 @@ ANATOMY INPUT
 - Fields, axes and world directions: [Plan anatomy]. Target connectors by number only; check achieved sizes of segmented depth.
 - A part with no connectors can still have an axis guide; do not invent an opening.
 - anatomyUnavailable part type (planningInput.partProblems names it): no catalog description yet. Its facings and size, when present, were measured from a default-placed copy of its own model; facing null = that connector's direction is unknown: read it from the placed part (build images, inspect markers) before choosing its facings. Treat that anatomy as less certain, verify it in every build and name the part in your final notes.
-- Do not rotate LineData's world directions into another coordinate system.
+- Do not rotate LineData's world directions into another coordinate system. Fittings may have no line of their own; use jointId and joinsPartIds to retain their reviewed membership.
 
 EXECUTION. Stages and row formats: [Plan rows]. The complete connect array specifies relationships; placement sequencing is internal. A partial or failed receipt does not change this: correct the COMPLETE plan and rebuild. Completed actions alone do not prove valid geometry.
 REVISING: a build with baseBuildId rebuilds that build with only the changes you list in designPlan and keeps everything else exactly. Send a complete plan without baseBuildId only when rewriting most of the design.
-- How rows replace, are added or are removed: [Plan revisions]. Repeat the current title and firstPart unless changing them.
+- How rows replace, are added or are removed: [Plan revisions]. Each connect entry in remove must match an existing row. Repeat the current title and firstPart unless changing them.
 - baseBuildId = your latest build, or an earlier one to revise from it. Revision got worse: revise from the better build, because the latest build is the one kept.
 - Below, 'revise/rebuild the COMPLETE plan' means reason about the whole plan, then express the change this way.
 
 Stage 0 creates every elected mock with its primary catalog type, unless partChoices selects an admitted alternative for that same instance (catalog recovery only). Account for every elected instance exactly once, in the SAME plan, including parts with no LineData; multiple LineData guides can belong to one physical member.
 Stage 1 (rotate): each entry has part and EXACTLY ONE of facings or turns.
+- All facings on one part must be mutually achievable.
 - Each complete build starts from default mocks. Facings can be corrected by turns in a later row.
 - Give every part with connectors an explicit orientation.
   1a. PART ROLE AND FULL ORIENTATION: from the numeric dimensions, rigidDimensions and anatomy read each part's growth axis, broad and narrow faces and thickness (a catalog default can be a short stub; a depth resize remains local depth after rotation). Map local width, height and depth to world directions from the part's role: a member that forms or carries a surface lies with its thinnest dimension normal to that surface and its broad face toward what it supports or rests on; a spanning member runs its length along the span; an object keeps its natural base down and its front toward its users. After aligning the length, choose the remaining rotation around that axis to fit the neighbours. Parts running in the same direction can need different orientations: do not copy one roll to parts with different roles.
@@ -268,7 +269,7 @@ Never supply host ownership/electedParts/namespace. Build validation checks cata
 PROVISIONAL PLACEMENT — UNRESOLVED CONNECTIONS REQUIRE REVIEW
 - Retain useful draft unresolvedConnections poses while reviewing them; remove an entry once proper connect instructions replace it; any retained entry is still unresolved.
 - Add one only for a named part with no usable connection, or a placement normal connection methods cannot adequately express after checking orientation, permitted resizing and available anatomy. Explain the limitation; any incompatible expected relationship remains unresolved even if this improves alignment.
-- What an override can do and its format: [Plan provisional placement]. Keep all intended connections and review the final result as usual.
+- What an override can do and its format: [Plan provisional placement]. Choose perpendicular direction pairs even for 180 degrees. Keep all intended connections and review the final result as usual.
 - Read unresolvedConnectionAssessment when present; failed or unmeasured overrides are unresolved.
 - Do not copy reference-scene poses into the builder.
 - A later override moves its target: review the final assessment's expectedOffsets, actualOffsets, correction and distanceMeters; revise the complete plan if needed.
