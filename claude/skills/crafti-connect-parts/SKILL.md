@@ -24,10 +24,10 @@ When the person did not clearly say which part moves or which stays and more tha
 _Step "Do the words say which part moves" of the connect-parts-plan flow._
 
 Decide ONE thing: does the request say which of two existing parts moves?
-REQUEST: data["inputs.intent"]
-PART data["steps.capture.output.fixedPartId"]: the caller described it as "data["inputs.fixedDescription"]".
-PART data["steps.capture.output.movingPartId"]: the caller described it as "data["inputs.movingDescription"]".
-BOTH PARTS WITH THEIR NAMES AND CONNECTORS: data["steps.capture.output.parts"]
+REQUEST: data value inputs intent
+PART data value steps capture output fixedPartId: the caller described it as "data value inputs fixedDescription".
+PART data value steps capture output movingPartId: the caller described it as "data value inputs movingDescription".
+BOTH PARTS WITH THEIR NAMES AND CONNECTORS: data value steps capture output parts
 
 Moving part slides onto the other, keeps rotation; the other stays.
 - rolesSaidInRequest: true only when the WORDS say which part goes to which.
@@ -46,12 +46,12 @@ Crafti shows these prepared questions itself (phase "question"); answer with the
 _Step "Choose the connector pair and slide" of the connect-parts-plan flow._
 
 Choose ONE connector joint between two existing parts. You cannot change the design: you choose, parent joins.
-REQUEST: data["inputs.intent"]
-FIXED PART A (stays): data["steps.candidates.output.fixedName"], id data["steps.candidates.output.fixedPartId"].
-MOVING PART B (slides): data["steps.candidates.output.movingName"], id data["steps.candidates.output.movingPartId"].
-Which part moves is already settled (data["steps.roles_gate.output.source"]); never swap the roles.
-CONNECTORS OF BOTH PARTS (number, color, facing, type, size, free): data["steps.capture.output.parts"]
-CANDIDATE PAIRS, best first: data["steps.candidates.output.candidates"]
+REQUEST: data value inputs intent
+FIXED PART A (stays): data value steps candidates output fixedName, id data value steps candidates output fixedPartId.
+MOVING PART B (slides): data value steps candidates output movingName, id data value steps candidates output movingPartId.
+Which part moves is already settled (data value steps roles_gate output source); never swap the roles.
+CONNECTORS OF BOTH PARTS (number, color, facing, type, size, free): data value steps capture output parts
+CANDIDATE PAIRS, best first: data value steps candidates output candidates
 
 Fields of a candidate and the pictures: [Joint candidates]. A name in square brackets is a block of formats in the "answer" field description of crafti_connect_parts: read it there.
 Connector with a color is drawn in that colour → name by number AND colour ("#2 (blue)") in reasoning and output; check number and colour agree in the picture. color null → number only.
@@ -91,23 +91,23 @@ Return:
 - pairInWords: chosen joint, both connectors by number and colour when known, e.g. "elbow #1 (red, male end facing right) into tee #2 (blue, socket facing left)".
 - reason: one or two plain sentences naming the connectors (number and colour).
 
-The result's pictures are this step's pictures (steps.capture.artifacts.view0, steps.capture.artifacts.view1), in that order.
+The result's pictures are this step's pictures (steps capture artifacts view0, steps capture artifacts view1), in that order.
 
 ## connect_parts_plan.review
 
 _Step "Check the joint against the request" of the connect-parts-plan flow._
 
 Check ONE connector joint that was just made. You are a read-only reviewer.
-REQUEST: data["inputs.intent"]
-FIXED PART A (stayed): "data["inputs.fixedDescription"]", connector #data["inputs.fixedConnector"] (colour data["inputs.fixedConnectorColor"]).
-MOVING PART B (slid): "data["inputs.movingDescription"]", connector #data["inputs.movingConnector"] (colour data["inputs.movingConnectorColor"]).
+REQUEST: data value inputs intent
+FIXED PART A (stayed): "data value inputs fixedDescription", connector #data value inputs fixedConnector (colour data value inputs fixedConnectorColor).
+MOVING PART B (slid): "data value inputs movingDescription", connector #data value inputs movingConnector (colour data value inputs movingConnectorColor).
 Name connectors by number and colour when the colour is known, by number only when it is null.
-CONNECTORS OF BOTH PARTS NOW (number, facing, type, size, status, place, alongLength, fromEnd): data["steps.capture.output.parts"]
-RECEIPT OF THE JOIN: data["inputs.receipt"]
-MEASURED NOW: data["steps.capture.output.measurementWords"]
-MEASURED JOINT (decided from the numbers above, before any picture): data["steps.capture.output.jointWords"]
-EARLIER ATTEMPTS: data["inputs.priorAttempts"]
-BEFORE THE JOIN (null when nothing was turned and nothing moved along): data["inputs.turnMade"]
+CONNECTORS OF BOTH PARTS NOW (number, facing, type, size, status, place, alongLength, fromEnd): data value steps capture output parts
+RECEIPT OF THE JOIN: data value inputs receipt
+MEASURED NOW: data value steps capture output measurementWords
+MEASURED JOINT (decided from the numbers above, before any picture): data value steps capture output jointWords
+EARLIER ATTEMPTS: data value inputs priorAttempts
+BEFORE THE JOIN (null when nothing was turned and nothing moved along): data value inputs turnMade
 - B turned first → the request's facing words ("the right-facing socket") describe B BEFORE the turn; that connector now faces the fixed connector, as it must.
 - Judge connectors by number, not by the facing words.
 - Parts listed as moving with B moved on purpose and stay joined to it.
@@ -133,7 +133,7 @@ Return:
 - unverifiedBecause: with "unverified" only; null with any other verdict:
   the codes: [Joint review]
 
-The result's pictures are this step's pictures (steps.capture.artifacts.view0, steps.capture.artifacts.view1), in that order.
+The result's pictures are this step's pictures (steps capture artifacts view0, steps capture artifacts view1), in that order.
 
 ## Parts A and B of the joint
 

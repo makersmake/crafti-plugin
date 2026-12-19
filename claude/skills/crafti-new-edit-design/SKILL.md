@@ -9,7 +9,7 @@ What it covers and the fields of its first step: the tool's own description and 
 
 # newEditDesign (crafti_new_edit_design)
 
-For new designs and saved redesigns, use crafti_new_edit_design with the phases below. Keep concept review on. Give data.design.url only for a confirmed save.
+For new designs and saved redesigns, use crafti_new_edit_design with the phases below. Keep concept review on. Give the data value design url only for a confirmed save.
 
 If offered, send smallReplies: true on every call. Read all MCP pages before answering, sending back pageSet. Work directly from the MCP responses. Send back catalogSeen while retained. For missing evidence send catalogSeen: "refresh" without answering. Use its own pageSet, then drop both. “Same evidence as” copies all fields except the candidate ID.
 
@@ -41,18 +41,18 @@ Of the sections listed here, those whose names start with new_edit_design are in
 Phase in the result → Section, when:
 
 - new_edit_design.joints → new_edit_design.classify_joint_overlay: review how the parts join (when: always)
-- new_edit_design.pick → new_edit_design.elect_pick: pick each part from its catalog candidates (when: "data" has steps.gather_candidates.output.table)
-- new_edit_design.pick → new_edit_design.elect_repick: pick again after the extra searches (when: "data" has steps.second_search.output.table)
+- new_edit_design.pick → new_edit_design.elect_pick: pick each part from its catalog candidates (when: "data" has the data value steps gather_candidates output table)
+- new_edit_design.pick → new_edit_design.elect_repick: pick again after the extra searches (when: "data" has the data value steps second_search output table)
 - new_edit_design.draft_review → new_edit_design.review_draft: review the draft against the reference (when: always)
 - new_edit_design.draft_fix → new_edit_design.design_plan: fix the flagged problems (when: always)
 - new_edit_design_cid_repair.pick_repair → new_edit_design_cid_repair.elect_cid_repair: repair rejected catalog picks (when: always)
 - create_reference_design.concept → create_reference_design.produce_reference_design: create the reference design (when: always)
 - create_reference_design.polish → create_reference_design.polish_concept: finish the joints of the approved concept (when: always)
-- create_reference_design_concept_round.concept → create_reference_design_concept_round.author_concept: create the first reference concept (when: no steps.materialize_round.output.decision.reviewResult in "data")
-- create_reference_design_concept_round.concept → create_reference_design_concept_round.revise_concept: revise the concept (when: "data" has steps.materialize_round.output.decision.reviewResult)
-- create_reference_design_finished_round.finished_revision → create_reference_design_finished_round.revise_polish: revise the finished design (when: "data" has steps.assess_polish.output.reviewResult)
-- create_reference_design_finished_round.finished_revision → create_reference_design_finished_round.revise_revision: apply the final requested change (when: "data" has steps.assess_revision.output.reviewResult)
-- create_reference_design_finished_round.finished_revision → create_reference_design_finished_round.repair_revision: repair measured issues in the revised design (when: "data" has steps.settle_revision.output.consistencyFindings)
+- create_reference_design_concept_round.concept → create_reference_design_concept_round.author_concept: create the first reference concept (when: no data value steps materialize_round output decision reviewResult in "data")
+- create_reference_design_concept_round.concept → create_reference_design_concept_round.revise_concept: revise the concept (when: "data" has the data value steps materialize_round output decision reviewResult)
+- create_reference_design_finished_round.finished_revision → create_reference_design_finished_round.revise_polish: revise the finished design (when: "data" has the data value steps assess_polish output reviewResult)
+- create_reference_design_finished_round.finished_revision → create_reference_design_finished_round.revise_revision: apply the final requested change (when: "data" has the data value steps assess_revision output reviewResult)
+- create_reference_design_finished_round.finished_revision → create_reference_design_finished_round.repair_revision: repair measured issues in the revised design (when: "data" has the data value steps settle_revision output consistencyFindings)
 - design_feasibility.screen → design_feasibility.screen in crafti-shared-phases/references/design_feasibility.md (when: always)
 - save_design.propose_name → crafti-save-design (when: always)
 
@@ -66,13 +66,13 @@ Results, their data forms and pages: crafti-shared-phases. Which section each ph
 
 ## Questions with an interpretation
 
-When a question result carries data.interpret, the person's own words (not a listed option) are answered as
+When a question result carries the data value interpret, the person's own words (not a listed option) are answered as
 {"answer":{"kind":"custom","text":"…"},"interpretation":{…}}: the interpretation follows that guide section and its schema.
 When the interpretation says the person only asked about the draft, answer them in the chat from the result's data and make no call: the question stays open.
 
 ## Repair turns
 
-A result whose data.repair is set is the same phase again: Crafti checked your last answer, and data.repair.findings (and the pictures for you) say what to fix. Send the corrected answer for the same phase.
+A result whose data value repair is set is the same phase again: Crafti checked your last answer, and the data value repair findings (and the pictures for you) say what to fix. Send the corrected answer for the same phase.
 
 ## Phases
 
@@ -94,19 +94,19 @@ A result whose data.repair is set is the same phase again: Crafti checked your l
 
 ## Guide: review_concept
 
-Each data[...] is a value in the result's "data".
+Each data value is a value in the result's "data".
 Ask one confirmation question with the current candidate preview and return the complete a question to the person result as reviewResult. Return null if no answer is recorded. Use id confirm_concept and the single option continue, labeled Continue with this design. Set its image ref to steps.checkpoint_concept.artifacts.thumbnail. Use this question verbatim, its parts joined in this order:
-1. data["steps.checkpoint_concept.output.questionAnswer"] and a blank line when that value exists; otherwise: This draft is ready to review. The finishing pass starts after you approve. (then a new line)
-2. data["steps.checkpoint_concept.output.summaryPrefix"] when it exists.
+1. The data value steps checkpoint_concept output questionAnswer and a blank line when that value exists; otherwise: This draft is ready to review. The finishing pass starts after you approve. (then a new line)
+2. The data value steps checkpoint_concept output summaryPrefix when it exists.
 3. Always: Does this design look right? Continue with this design, or write in the chat to ask a question about it or request a change.
 
 ## Guide: classify-concept
 
-Each data[...] is a value in the result's "data".
+Each data value is a value in the result's "data".
 Classify the person's feedback on the current draft. Return exactly one JSON object.
 
-Original request: data["inputs.prompt"]
-Feedback (the text is in answers[].text): data["question.result"]
+Original request: data value inputs prompt
+Feedback (the text is in answers[].text): data value question result
 
 - intent: approve ONLY when the person unambiguously approves or confirms proceeding with the current draft as shown, with no requested changes, no conditions, and no informational question. Use question for a pure informational question about the current draft, its dimensions, materials, or feasibility, with no request to change the design. Use revision for any requested change (including when phrased as a question), any conditional approval, mixed feedback that both asks for information and requests a change, or any mixed feedback combining approval with a change or question. Never use approve if unsure.
 - changeComplexity: simple for a local change, moderate for a change affecting several parts or relationships, complex for an interdependent redesign or several moderate changes. Use simple for approve or question.
@@ -115,30 +115,30 @@ Feedback (the text is in answers[].text): data["question.result"]
 
 ## Guide: concept-answer
 
-Each data[...] is a value in the result's "data".
+Each data value is a value in the result's "data".
 Answer the person's informational question about the current draft in one to three short sentences of plain language. Use the draft evidence below. State what cannot be determined from this evidence. Do not treat an unverified assumption as a fact or promise a change. Return the answer as JSON with one string field, answer.
 
-Question (when present): data["question.result"]
-When question.context.draft exists:
-Draft summary: data["question.context.draft.summary"]
-Draft inventory (measured bounds and authored details): data["question.context.draft.inventory"]
-Draft author code (read as evidence): data["question.context.draft.authorCode"]
+Question (when present): data value question result
+When the data value question context draft exists:
+Draft summary: data value question context draft summary
+Draft inventory (measured bounds and authored details): data value question context draft inventory
+Draft author code (read as evidence): data value question context draft authorCode
 
 ## Guide: review_polish
 
-Each data[...] is a value in the result's "data".
-Show the user the finished design and ask whether to continue with it. You do not create geometry, judge the design, or choose catalog IDs. Original request: data["inputs.prompt"]. Candidate: data["steps.materialize_finished.output.current.referenceId"]. What changed from the draft they approved: data["steps.materialize_finished.output.current.changeText"].
+Each data value is a value in the result's "data".
+Show the user the finished design and ask whether to continue with it. You do not create geometry, judge the design, or choose catalog IDs. Original request: data value inputs prompt. Candidate: data value steps materialize_finished output current referenceId. What changed from the draft they approved: data value steps materialize_finished output current changeText.
 You have the two isometric thumbnails of this exact candidate (front-right and back-left). Use native a question to the person, wait for the answer, then return {"reviewResult": <the complete unmodified a question to the person response>}. Make exactly one a question to the person call. If the a question to the person call returns an error or no answer (the question was skipped, canceled, or answers are off in this run), that is final: do not call a question to the person again and never write an answer yourself; return {"reviewResult": null}.
-Ask exactly one question, id confirm_concept: "Finishing the joints and fittings changed the draft you approved: data["steps.materialize_finished.output.current.changeText"]. This draft is ready to review. Continue with it, or write in the chat to describe the changes you want." Give exactly one option: id continue, label Continue with this design, image {ref:"steps.materialize_finished.artifacts.currentThumbnail",alt:"Finished design, front-right view"}. The host provides the custom text answer automatically; a custom answer means the user is asking for changes to the design they were shown. Do not ask clarification or refinement questions. Keep all language about the user's physical design. The original component stays unchanged when this is an edit.
+Ask exactly one question, id confirm_concept: "Finishing the joints and fittings changed the draft you approved: data value steps materialize_finished output current changeText. This draft is ready to review. Continue with it, or write in the chat to describe the changes you want." Give exactly one option: id continue, label Continue with this design, image {ref:"steps.materialize_finished.artifacts.currentThumbnail",alt:"Finished design, front-right view"}. The host provides the custom text answer automatically; a custom answer means the user is asking for changes to the design they were shown. Do not ask clarification or refinement questions. Keep all language about the user's physical design. The original component stays unchanged when this is an edit.
 
 ## Guide: classify-polish
 
-Each data[...] is a value in the result's "data".
+Each data value is a value in the result's "data".
 You read one answer a person gave after seeing their finished design, and you classify their intent and any requested change. You do not plan, judge the design, or make the change. Nothing you write is shown to the person.
 
-ORIGINAL REQUEST: data["inputs.prompt"]
+ORIGINAL REQUEST: data value inputs prompt
 THEIR ANSWER (the question record; the text they typed is in answers[].text):
-data["question.result"]
+data value question result
 
 - intent: approve ONLY when the person unambiguously approves or confirms proceeding with the finished design as shown, with no requested changes and no conditions. Use revision for any requested change (including when phrased as a question), any conditional approval, any mixed feedback, or whenever unsure. Never use approve if unsure.
 Describe the change only (never the original request; for approve use simple, general, and calm):
@@ -149,17 +149,17 @@ When unsure, choose revision for intent and the lower value for complexity/speci
 
 ## Guide: review_revision
 
-Each data[...] is a value in the result's "data".
-Ask one confirmation question with the revised design preview, using id confirm_revision and the single option continue labeled Continue with this revision. Use image ref steps.materialize_finished.artifacts.currentThumbnail. Return the complete a question to the person result as reviewResult, or null when no answer is recorded. Use this question verbatim (when steps.materialize_finished.output.current exists): data["steps.materialize_finished.output.current.summaryPrefix"], directly followed by data["steps.materialize_finished.output.current.disclosure"], then a blank line and:
+Each data value is a value in the result's "data".
+Ask one confirmation question with the revised design preview, using id confirm_revision and the single option continue labeled Continue with this revision. Use image ref steps.materialize_finished.artifacts.currentThumbnail. Return the complete a question to the person result as reviewResult, or null when no answer is recorded. Use this question verbatim (when the data value steps materialize_finished output current exists): data value steps materialize_finished output current summaryPrefix, directly followed by the data value steps materialize_finished output current disclosure, then a blank line and:
 
 Continue with this revision, or write in the chat to describe another change.
 
 ## Guide: classify-revision
 
-Each data[...] is a value in the result's "data".
+Each data value is a value in the result's "data".
 Classify the person's feedback after seeing their revised design. Return exactly one JSON object: {"intent": "approve"} or {"intent": "revision"}.
 
-Original request: data["inputs.prompt"]
-Feedback (the text is in answers[].text): data["question.result"]
+Original request: data value inputs prompt
+Feedback (the text is in answers[].text): data value question result
 
 - intent: approve ONLY when the person unambiguously approves or confirms proceeding with the revised design as shown, with no requested changes and no conditions. Use revision for any requested change (including when phrased as a question), any conditional approval, any mixed feedback, or whenever unsure. Never use approve if unsure.

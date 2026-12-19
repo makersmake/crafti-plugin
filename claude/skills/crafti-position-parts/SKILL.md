@@ -19,7 +19,7 @@ When the person did not say which part moves or which is the reference, or more 
 - Attempts that were unmet or unverified may leave changes; inspect them before planning again. An unsupported or contradictory measurement is never a success. A preview is never reported as a verified placement.
 - A length change: geometricEdit. A turn: rotateParts. A joint: connectParts, and a part it joins needs no positioning step of its own.
 
-**Answer ahead (optional).** This call, or the first call (with "request"), may also carry the answer of phase position_parts_verify.read_request: add "ahead" as {"position_parts_verify.read_request": <that phase's answer>} (its "Answer shape" is at the end of this Skill). That phase reads data["inputs.intent"] and data["inputs.settledClarifications"], which Crafti fills from the inputs you choose here and the design shown. When to send it: crafti-shared-phases/references/clarifying.md, **Answer ahead**.
+**Answer ahead (optional).** This call, or the first call (with "request"), may also carry the answer of phase position_parts_verify.read_request: add "ahead" as {"position_parts_verify.read_request": <that phase's answer>} (its "Answer shape" is at the end of this Skill). That phase reads the data value inputs intent and the data value inputs settledClarifications, which Crafti fills from the inputs you choose here and the design shown. When to send it: crafti-shared-phases/references/clarifying.md, **Answer ahead**.
 
 ## position_parts.ask_spot
 
@@ -30,8 +30,8 @@ _Step "Ask about the taken spot"._ Crafti shows this prepared question itself (p
 _Step "Read the placement request". If its answer came with position_parts.choose_inputs ("ahead"), this phase does not come back._
 
 Read ONE placement request. You see only its words, not the objects: do not guess what they are, their shape or how they stand.
-REQUEST: data["inputs.intent"]
-ANSWERS THE PERSON ALREADY GAVE: data["inputs.settledClarifications"]
+REQUEST: data value inputs intent
+ANSWERS THE PERSON ALREADY GAVE: data value inputs settledClarifications
 
 Say whether it is a plain side-by-side placement that measured boxes alone can carry out.
 

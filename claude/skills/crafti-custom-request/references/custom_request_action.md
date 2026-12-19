@@ -11,7 +11,7 @@ _Step "Write the action" of the custom-request-action flow._
 Read here: section "Rules for every custom request step".
 Read here: section "The two supported paths".
 Read here: section "Script rules".
-REQUEST: data value inputs.requestText
+REQUEST: data value inputs requestText
 Read here: section "Scene, allowances and toolbox".
 Read here: section "Script methods".
 
@@ -22,11 +22,11 @@ _Step "Repair the action" of the custom-request-action flow._
 Read here: section "Rules for every custom request step".
 Read here: section "The two supported paths".
 Read here: section "Script rules".
-REQUEST: data value inputs.requestText
+REQUEST: data value inputs requestText
 Read here: section "Scene, allowances and toolbox".
 One repair only. Repair the original draft using exact deterministic diagnostics; do not expand scope or capabilities. Fix each diagnostic with the section "Script rules"; never move code into an async or generator function to get around a rule.
-ORIGINAL: data value steps.check.output.draft
-DIAGNOSTICS: data value steps.check.output
+ORIGINAL: data value steps check output draft
+DIAGNOSTICS: data value steps check output
 Read here: section "Script methods".
 
 ## custom_request_action.confirm
@@ -49,7 +49,7 @@ SELECTED SPECIALIST GUIDE, at most one:
 
 ### For every kind
 
-PREPARED LABEL SIZE (metres; cosmetic size from trusted processor, null for other actions): data value steps.choose_path.output.labelSize
+PREPARED LABEL SIZE (metres; cosmetic size from trusted processor, null for other actions): data value steps choose_path output labelSize
 - Write exactly ONE script for this action, using the fresh scene.
 - No IDs outside frozen scope. readOnly uses ONLY read methods and returns data for chat.
 - Returned data: well within the host’s 16 KiB limit; only the facts needed for the reply or verification (counts, totals or the top few items). Design dimensions: use the compact measurement summary in the toolbox, omit the raw snapshot.
@@ -58,14 +58,14 @@ PREPARED LABEL SIZE (metres; cosmetic size from trusted processor, null for othe
 - Controls: finite defaults/bounds. Display units go in control labels; convert them to metres in the script.
 - Clone only scoped parts, delete only own contributions. draw.text/clear for persistent plain-text labels. No code from quoted data.
 - summary: short past-tense result/toast in request language.
-ACTION: data value inputs.action
+ACTION: data value inputs action
 
 ## Scene, allowances and toolbox
 
-FRESH SCENE: data value steps.choose_path.output.scene
-ONE-OFF CREATION ALLOWANCE: data value inputs.maxCreatedParts (null means this host has no part-count cap; the operation allowance still applies. Saved handlers use their host policy when controls run; creating a tool does not run its handler)
-OPERATION ALLOWANCE: data value inputs.maxOperations
-ACTION TOOLBOX: data value steps.choose_path.output.toolbox
+FRESH SCENE: data value steps choose_path output scene
+ONE-OFF CREATION ALLOWANCE: data value inputs maxCreatedParts (null means this host has no part-count cap; the operation allowance still applies. Saved handlers use their host policy when controls run; creating a tool does not run its handler)
+OPERATION ALLOWANCE: data value inputs maxOperations
+ACTION TOOLBOX: data value steps choose_path output toolbox
 - Public catalog search: [Script reads]. Pass the returned exact IDs into the search. Never guess IDs or drop a requested filter.
 - Return only the facts needed for the reply. The host creates cards from its own search receipt.
 - Selection read: [Script reads]. A changing action must use only the reviewed action IDs, including when the request refers to the selection.

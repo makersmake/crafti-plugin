@@ -32,9 +32,9 @@ IMAGES and their marks: [Joint pictures].
 
 REQUESTS: you have no tools; send requests in your answer: [Joint requests]. inspect only for a pair you doubt, read only for a specific ambiguity.
 
-USER REQUEST: data["inputs.prompt"]
-JOINT OVERLAY ([Joint values]): data["steps.prepare_joint_overlay.output"]
-HOST VALIDATION OF THE UNCHANGED DRAFT (empty overrides, already submitted by the host): data["steps.check_joint_review.output.reviewNeeded.draft"]
+USER REQUEST: data value inputs prompt
+JOINT OVERLAY ([Joint values]): data value steps prepare_joint_overlay output
+HOST VALIDATION OF THE UNCHANGED DRAFT (empty overrides, already submitted by the host): data value steps check_joint_review output reviewNeeded draft
 
 WHAT TO RETURN: the answer of [Joint values].
 - Draft right for every queued item and the host validation has a realizationValidationId: send no overrides; return that ID as realizationValidationId.
@@ -51,11 +51,11 @@ Read here: section "Choosing catalog stock".
 Read here: section "Judging each spec".
 First pass. Elect every spec. For another search, return your best current pick and up to three distinct catalog-style queries in moreSearches. Avoid prior queries.
 
-CATALOG SUMMARY: data["steps.gather_candidates.output.catalogPrompt"]
-THE DESIGN (what these parts must serve): data["steps.apply_joint_realization.output.displayTitle"]
-THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; elect every spec, including reference-only physical parts with no LineData): data["steps.gather_candidates.output.specPrompt"]
-HARD JOINT REQUIREMENTS: data["steps.merge_specs.output.jointDispositions"]
-THE CANDIDATES: data["steps.gather_candidates.output.table"]
+CATALOG SUMMARY: data value steps gather_candidates output catalogPrompt
+THE DESIGN (what these parts must serve): data value steps apply_joint_realization output displayTitle
+THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; elect every spec, including reference-only physical parts with no LineData): data value steps gather_candidates output specPrompt
+HARD JOINT REQUIREMENTS: data value steps merge_specs output jointDispositions
+THE CANDIDATES: data value steps gather_candidates output table
 
 Return only the declared JSON, with only the fields this step's schema has: [Pick answer].
 For every spec with no usable first pick, or a substituted pick, request moreSearches in simpler plain-stock terms: keep the base family; leave machining, cuts, holes, openings, bevels and joinery to the build. Mark a provisional unmatched pick if needed so the flow can run the broader search before authoring.
@@ -64,7 +64,7 @@ For every spec with no usable first pick, or a substituted pick, request moreSea
 Never conclude from a partial shortlist that a catalog value does not exist. Omit moreCheck on elected picks. On a substituted or unmatched pick, when a shown "more:" key records an attribute the spec wants and no shown candidate has that value, put 1 to 3 exact {key, value} pairs (values in "more:" format) in moreCheck.moreData; use moreCheck.none ({keysSeen, reason}) only when no shown "more:" key covers it, listing the keys seen. It only adds candidates; never invent a key or range.
 Unmatched spec with candidates: give closestCatalogCid from that group and say in why why that candidate could not serve the spec. Omit closestCatalogCid when the group has no candidate.
 
-USER REQUEST: data["inputs.prompt"]
+USER REQUEST: data value inputs prompt
 Return envelope ([Pick answer]) alongside the picks:
 - Record only explicitly required outer dimensions or available-space limits of the assembly.
 - Convert the stated value to millimetres without rounding.
@@ -80,9 +80,9 @@ Read here: section "Choosing catalog stock".
 Read here: section "Judging each spec".
 Final pass. Elect only reopened specs using the updated shortlist and prior choices. Keep affected peer picks.
 
-THE DESIGN: data["steps.apply_joint_realization.output.displayTitle"]
-data["steps.second_search.output.repickContext"]
-THE CANDIDATES (groups open for repick): data["steps.second_search.output.table"]. Use its Repick lines to address the rejection for each spec and CID.
+THE DESIGN: data value steps apply_joint_realization output displayTitle
+data value steps second_search output repickContext
+THE CANDIDATES (groups open for repick): data value steps second_search output table. Use its Repick lines to address the rejection for each spec and CID.
 
 Return only the declared JSON, with only the fields this step's schema has: [Pick answer].
 Use the wider search results, including variants and sibling rows. If none fits, mark unmatched and explain the closest state or angle. Never pick a sibling that fails a fixed axis.
@@ -119,9 +119,9 @@ Ask with views ([Draft review answer]), then answer again without views. Ask onl
 ANSWER
 The fields: [Draft review answer]. flags: [] when the draft is good as built. On crowded drafts where labels are thinned: for a visible problem on an unlabelled part, find its label in the PARTS table or ask for a focused view with views; do not return an empty labels array.
 
-BUILD: data["steps.render_draft_review.output.buildId"]
-PARTS: data["steps.render_draft_review.output.parts"]
-USER REQUEST: data["inputs.prompt"]
+BUILD: data value steps render_draft_review output buildId
+PARTS: data value steps render_draft_review output parts
+USER REQUEST: data value inputs prompt
 
 ## new_edit_design.design_plan
 
@@ -276,19 +276,19 @@ COMPLETE PHYSICAL INVENTORY: [Draft fix data].
 REQUIRED ASSEMBLY ENVELOPE (millimetres, under RUN STATE below): preserve explicitly required sizes and stay within each maximum in the stated world axis. On a resizable axis that controls a required size or available span, use the exact target dimension in metres and set exact: true on the resize row. Check the whole assembly including parts displaced by connection placement. Keep the required mating dimensions and report any remaining size or clearance failure.
 
 RUN STATE (this Run's data; everything above is the same for every Run)
-YOUR REMIT: data["steps.prepare_draft_fix.output.remitIntro"] data["steps.prepare_draft_fix.output.flags"]
-Draft rows that involve these parts (every other row stays as built in the baseline): data["steps.prepare_draft_fix.output.designPlan"]
-Expected relationships of these parts that the baseline has not verified (distinct from provisional placement instructions inside designPlan.unresolvedConnections): data["steps.prepare_draft_fix.output.expectedRelationships"]
-HOST BASELINE: data["steps.prepare_draft_fix.output.baseline"]
-HOST PRE-READS (read for you before this step: the baseline candidate and the remit's reference parts): data["steps.pre_read_draft_fix.output.preReads"]
-PREPARATION STATUS: data["steps.prepare_draft_design_plan.output.preparation.status"] data["steps.prepare_draft_design_plan.output.preparation.diagnostics"]
-FILTERED PLANNING INPUT: data["steps.prepare_draft_design_plan.output.preparation.modelPlanningInput"]
-USER REQUEST: data["inputs.prompt"]
-SELECTED PHYSICAL REFERENCE: data["steps.finalize_reference_design.output.referenceId"] / data["steps.finalize_reference_design.output.referenceHash"]
-thumbnailAvailable: data["steps.finalize_reference_design.output.thumbnailAvailable"]
-Selected conversion: data["steps.apply_joint_realization.output.realizationValidationId"]
-Accepted refinements: data["steps.apply_joint_realization.output.acceptedRefinements"]
-REQUIRED ASSEMBLY ENVELOPE (millimetres): data["steps.elect_pick.output.envelope"]
+YOUR REMIT: data value steps prepare_draft_fix output remitIntro data value steps prepare_draft_fix output flags
+Draft rows that involve these parts (every other row stays as built in the baseline): data value steps prepare_draft_fix output designPlan
+Expected relationships of these parts that the baseline has not verified (distinct from provisional placement instructions inside designPlan.unresolvedConnections): data value steps prepare_draft_fix output expectedRelationships
+HOST BASELINE: data value steps prepare_draft_fix output baseline
+HOST PRE-READS (read for you before this step: the baseline candidate and the remit's reference parts): data value steps pre_read_draft_fix output preReads
+PREPARATION STATUS: data value steps prepare_draft_design_plan output preparation status data value steps prepare_draft_design_plan output preparation diagnostics
+FILTERED PLANNING INPUT: data value steps prepare_draft_design_plan output preparation modelPlanningInput
+USER REQUEST: data value inputs prompt
+SELECTED PHYSICAL REFERENCE: data value steps finalize_reference_design output referenceId / data value steps finalize_reference_design output referenceHash
+thumbnailAvailable: data value steps finalize_reference_design output thumbnailAvailable
+Selected conversion: data value steps apply_joint_realization output realizationValidationId
+Accepted refinements: data value steps apply_joint_realization output acceptedRefinements
+REQUIRED ASSEMBLY ENVELOPE (millimetres): data value steps elect_pick output envelope
 
 ## new_edit_design_cid_repair.elect_cid_repair
 
@@ -309,12 +309,12 @@ A fallback is optional. If offered: one independently viable candidate from the 
 
 Catalog summary values are data. Combine them with the supplied anatomy and geometry. A missing entry in a partial inventory is unknown.
 
-CATALOG SUMMARY: data["inputs.catalogSummary"]
-THE DESIGN (what these parts must serve): data["inputs.displayTitle"]
-THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; repair only the specs named in REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP): data["inputs.electorPromptInput"]
-HARD JOINT REQUIREMENTS: data["inputs.jointDispositions"]
+CATALOG SUMMARY: data value inputs catalogSummary
+THE DESIGN (what these parts must serve): data value inputs displayTitle
+THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; repair only the specs named in REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP): data value inputs electorPromptInput
+HARD JOINT REQUIREMENTS: data value inputs jointDispositions
 A substitute must preserve all port, family/size, continuity and existing-part constraints. If none meets them, mark unmatched; never downgrade a fitted joint to direct or invent additional geometry.
-REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP: data["inputs.cidRepairTable"]
+REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP: data value inputs cidRepairTable
 
 Return only the declared JSON, with only the fields this step's schema has: [Pick answer]. Include fitExceptions only for explicitly measured exceptions.
 
