@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.31 (2026-12-19)
+
+ChatGPT and Codex: the plugin now has the same Skills as the Claude plugin.
+
+Crafti no longer writes documents or 2D drawings from ChatGPT or Codex, and no longer answers general building questions there. Designs, parts, edits, labels, parts lists and assembly guides work as before. Please update, then start a new chat. Claude stays at 1.0.30, Antigravity at 1.0.18.
+
 ## 1.0.27 (2026-12-19)
 
 Claude only: the guides inside the plugin's Skills are shorter. More formats that belong to a Crafti tool are now in that tool's own description.

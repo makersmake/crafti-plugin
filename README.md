@@ -82,7 +82,7 @@ Crafti works in **ChatGPT desktop** and the **Codex** app (and Codex CLI). Insta
 
 4. **Sign in to Crafti**
 
-   Quit and reopen ChatGPT. Open Settings → Plugins → MCPs → crafti → Authenticate. Choose Log in, sign in to Crafti and choose Allow. You're done when you see 29 tools, even if it says 'Startup failed'.
+   Quit and reopen ChatGPT. Open Settings → Plugins → MCPs → crafti → Authenticate. Choose Log in, sign in to Crafti and choose Allow. You're done when Crafti's tools are listed, even if it says 'Startup failed'.
 
 5. **Try it**
 
