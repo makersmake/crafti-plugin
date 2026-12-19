@@ -89,35 +89,34 @@ Two read-only tools (no run started, nothing changed): crafti_list_designs and c
 
 What each tool is for, with examples, is in its own description. Load a tool before ruling it in or out. This list only says which one takes over. Flow ids in results (suggestedFlow) and in the Skills are the tool names without crafti_, in camelCase: geometricEdit is crafti_geometric_edit.
 
-Not here → But there:
+Not covered by a tool (its description says so) → the tool that takes over:
 
-- crafti_answer_or_write: measurements or part costs of the design → crafti_get_parts_list_dimensions
-- crafti_answer_or_write: labels, highlights, text dimensions or drawings shown on the 3D design; configurator controls; questions about selected parts; scene actions, app usage or unavailable features no dedicated flow covers → crafti_custom_request
-- crafti_color_parts: a material or finish (oak, brushed steel) → crafti_texture_parts; a bare color word goes the other way
-- crafti_color_parts: only seeing past parts from a viewpoint → crafti_set_camera_design_view
-- crafti_connect_parts: an assembly, or many joints that must fit together → crafti_new_edit_design
-- crafti_connect_parts: near, beside or on top, no joint → crafti_position_parts
-- crafti_connect_parts: a new part joined in one step → crafti_new_part (connectTo)
-- crafti_custom_request: anything a dedicated flow covers as a whole → that flow. Otherwise try it before any tutorial, including "how do I" phrasing
-- crafti_duplicate_design: copies within one design → crafti_duplicate_parts
-- crafti_duplicate_parts: several copies in a row or scattered → crafti_repeat_pattern; one copy with a given shift goes the other way
-- crafti_duplicate_parts, crafti_repeat_pattern, crafti_swap_parts, crafti_geometric_edit: members added, removed or rearranged → crafti_new_edit_design with targetComponent
-- crafti_generate_assembly_guide: how a Crafti feature works → crafti_how_do_i
-- crafti_generate_assembly_guide: no design yet → crafti_new_edit_design first
-- crafti_geometric_edit: a move or spacing without a length change → crafti_position_parts
-- crafti_geometric_edit: one part's size with nothing else following → crafti_set_dimensions; joints that should stay together go the other way
-- crafti_how_do_i: the model should change ("add the tank", "just do it for me") → crafti_new_part or the edit flow
-- crafti_make_cut: shorter or longer → crafti_set_dimensions or crafti_geometric_edit
-- crafti_make_cut: building with angled or notched members → crafti_new_edit_design, which picks pre-cut stock
-- crafti_move_parts: a place relative to another object → crafti_position_parts; no other object as the reference goes the other way
-- crafti_move_parts: resizing; joining → crafti_geometric_edit or crafti_set_dimensions; crafti_connect_parts
-- crafti_rotate_parts: moving or placing; reconnecting opened joints → crafti_move_parts or crafti_position_parts; crafti_connect_parts
-- crafti_move_parts, crafti_position_parts: turning, tilting, standing up → crafti_rotate_parts first
-- crafti_new_edit_design: one added part, even if it must fit or attach → crafti_new_part; several joined parts go the other way
-- crafti_remove_parts: something built or reshaped in its place → crafti_new_edit_design; another catalog type: crafti_swap_parts
-- crafti_set_dimensions: a fitting's size → crafti_swap_parts
-- crafti_set_render_options: part finishes; the camera → crafti_texture_parts; crafti_set_camera_design_view
-- crafti_swap_parts: only length, place or direction; parts to delete → crafti_geometric_edit, crafti_position_parts, crafti_rotate_parts; crafti_remove_parts
+- measurements or part costs of the design → crafti_get_parts_list_dimensions
+- labels, highlights, text dimensions or drawings shown on the 3D design; configurator controls; questions about selected parts; scene actions, app usage or unavailable features no dedicated flow covers → crafti_custom_request
+- a material or finish → crafti_texture_parts; a bare color word → crafti_color_parts
+- only seeing past parts from a viewpoint → crafti_set_camera_design_view
+- an assembly, or many joints that must fit together → crafti_new_edit_design
+- near, beside or on top, no joint → crafti_position_parts
+- a new part joined in one step → crafti_new_part (connectTo)
+- anything a dedicated flow covers as a whole → that flow; otherwise crafti_custom_request before any tutorial, including "how do I" phrasing
+- copies within one design → crafti_duplicate_parts
+- several copies in a row or scattered → crafti_repeat_pattern; one copy with a given shift → crafti_duplicate_parts
+- members added, removed or rearranged → crafti_new_edit_design with targetComponent
+- how a Crafti feature works → crafti_how_do_i
+- an assembly guide with no design yet → crafti_new_edit_design first
+- a move or spacing without a length change → crafti_position_parts
+- one part's size with nothing else following → crafti_set_dimensions; joints that should stay together → crafti_geometric_edit
+- a how-to where the model should change ("just do it for me") → crafti_new_part or the edit flow
+- a cut that makes a part shorter or longer → crafti_set_dimensions or crafti_geometric_edit
+- building with angled or notched members → crafti_new_edit_design
+- a place relative to another object → crafti_position_parts; no other object as the reference → crafti_move_parts
+- resizing → crafti_geometric_edit or crafti_set_dimensions; joining, or reconnecting opened joints → crafti_connect_parts; moving or placing → crafti_move_parts or crafti_position_parts
+- turning, tilting, standing up → crafti_rotate_parts first
+- one added part, even if it must fit or attach → crafti_new_part; several joined parts → crafti_new_edit_design
+- removed parts with something built or reshaped in their place → crafti_new_edit_design; with another catalog type → crafti_swap_parts
+- a fitting's size → crafti_swap_parts
+- part finishes → crafti_texture_parts; the camera → crafti_set_camera_design_view
+- a part type that should change only in length, place or direction → crafti_geometric_edit, crafti_position_parts, crafti_rotate_parts; parts to delete → crafti_remove_parts
 
 Order when one request needs several:
 

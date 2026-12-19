@@ -42,7 +42,7 @@ Crafti shows these prepared questions itself (phase "question"); answer with the
 _Step "Choose the connector pair and slide" of the connect-parts-plan flow._
 
 Choose ONE connector joint between two existing parts. You cannot change the design: you choose, parent joins.
-Data, how far B turns, the fields pairInWords and reason, and the result's pictures: [Joint choice]. Fields of a candidate and what the pictures show: [Joint candidates].
+Data, the fields pairInWords and reason, and the result's pictures: [Joint choice]. Fields of a candidate and what the pictures show: [Joint candidates].
 Which part moves is already settled (data["steps.roles_gate.output.source"]); never swap the roles.
 Connector with a color is drawn in that colour → name by number AND colour ("#2 (blue)") in reasoning and output; check number and colour agree in the picture. color null → number only.
 
@@ -76,6 +76,7 @@ Return:
   - unresolved, candidate null: only when no candidate can do what the words ask; say why in reason (e.g. two female sockets need a pipe between them).
 - alternatives: other candidate ids fitting the words ABOUT EQUALLY that differ in a way that matters (different socket, end or direction), so the person must choose; [] when words, facings or pictures settle it. Never list a candidate the words rule out.
 - turnInWords: true only when the person's own words already ask to turn B for this joint ("turn the elbow and plug it into the tee", "rotate it so it fits"); otherwise false → the flow asks before turning B.
+- Turn is always the smallest that lines B's connector up (the candidate's turn); how the rest of B ends up is not chosen here.
 - offset, offsetWords and offsetDirection: [Joint offset].
 - pairInWords and reason: [Joint choice].
 

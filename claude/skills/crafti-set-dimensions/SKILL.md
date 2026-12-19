@@ -22,8 +22,10 @@ When the person did not clearly say which part changes size (or which is the ref
 
 _Step "Read which sizes the request takes"._
 
-Read which sizes a request takes, for ONE resize of existing parts. Never compute or estimate a size: a deterministic step takes every number from the measurements below or the request's own numbers. You cannot change the scene.
+Read which sizes a request takes, for ONE resize of existing parts. Never compute or estimate a size: a deterministic step takes every number from the measurements in FACTS or the request's own numbers. You cannot change the scene.
 Data, and the fields relation, stated, axes and shares: [Size plan]. relation "unresolved": say why in reason.
+- axes: Filling or fitting a whole object is all three; a single extent (as wide, as tall, across) is only the axis that extent lies along in the world.
+- shares: only when the words ask for part of that size (half full is y 0.5); otherwise omit.
 
 - crossSection: true only when the request explicitly asks to change the thickness or width of a tube or board; otherwise false.
 - Never decide from part names what an object can do: the facts list what each part can change, and the check reports the rest.
