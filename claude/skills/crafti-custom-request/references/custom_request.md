@@ -401,7 +401,7 @@ One-off and readOnly grammar (the deterministic check refuses anything else, so 
 - Part ids: from what a cs read returned; never retype an id.
 
 SELECTED SPECIALIST GUIDE (data supplied by choose_path, at most one). Its code is told in words; write it as normal CraftyScript:
-### On-screen text annotations: only when data value steps.choose_path.output.kind is "onscreenDrawing"
+### On-screen text annotations: only when the action's kind is "onscreenDrawing"
 
 Use text on the existing 3D design for part labels and measured dimensions. Lines, arrows, highlights and dimension-arrow geometry are unavailable; decline missing methods honestly. Do not substitute a document.
 
@@ -431,7 +431,7 @@ dimensions: the same body, except:
 1. factor = 1 / 0.0254 when unit is 'in', otherwise 100; no metres or value.
 2. text = d.width, d.height and d.depth, each times factor with toFixed(1), joined by ' x ', then a space and unit.
 
-### Saved design configurators: only when data value steps.choose_path.output.kind is "configurator"
+### Saved design configurators: only when the action's kind is "configurator"
 
 Every handler must compute absolute target dimensions and positions from control values and creation-time baseline constants. Never add a delta to the current position or multiply the current size: handlers run repeatedly on the scene left by the previous value. Preserve the existing connection pairs and physical contacts at every allowed value. Run defaults, minimum, maximum, the same value twice, and minimum → maximum → minimum; reject drift, broken contacts or lost pairs.
 

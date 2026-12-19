@@ -73,7 +73,7 @@ COST TABLES USE STRUCTURED DATA, NEVER MARKDOWN:
 - Only appended table has heading; heading:null for table replacing existing target.
 - Translate six headings and new descriptions into the requested language; keep this fixed semantic column order.
 - EVERY unknown price: null. Never invent prices, retail ranges, cost estimates, or totals.
-- Provided price: {"value":"€5.00","source":"request","quote":"an exact actual request substring containing €5.00"}; or source existing with an exact substring of the saved source. No quote → null.
+- Provided price: {"value":"5.00 dollars","source":"request","quote":"an exact actual request substring containing 5.00 dollars"}; or source existing with an exact substring of the saved source. No quote → null.
 - Totals stay null unless explicitly provided with their own quote.
 - Never hide prices in descriptions or notes.
 - Never use quantity, part identifier or dimension as price source; design dimensions and counts are never price authority.
