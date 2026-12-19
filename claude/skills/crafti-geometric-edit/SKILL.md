@@ -5,16 +5,16 @@ description: Resize a joined section of a design while its parts stay connected.
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# geometricEdit (`crafti_geometric_edit`)
+# geometricEdit (crafti_geometric_edit)
 
 ## geometric_edit.choose_inputs
 
-- Bind only `intent` and `targetComponent`; never supply edits, part IDs or calculated values. Keep vague requests vague.
+- Bind only "intent" and targetComponent; never supply edits, part IDs or calculated values. Keep vague requests vague.
 - The resize half of a resize-then-add request is its own first step. Never split the sizes of one component across steps; another component gets its own step.
-- A move without a length change: positionParts. Replaced, added or removed parts: newEditDesign with `targetComponent`. A how-to about the same operation comes after this step: howDoI.
+- A move without a length change: positionParts. Replaced, added or removed parts: newEditDesign with targetComponent. A how-to about the same operation comes after this step: howDoI.
 
 ## geometric_edit_dimension.ask
 
-Which size should change: Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Which size should change: Crafti shows this prepared question itself (phase "question"); answer with the person's choice.

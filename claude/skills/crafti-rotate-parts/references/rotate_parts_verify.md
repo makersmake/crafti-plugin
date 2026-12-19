@@ -4,21 +4,21 @@
 
 _Step "Plan or review the orientation" of the rotate-parts-verify flow._
 
-PHASE `data["inputs.phase"]`. Infer and verify RIGID ORIENTATION, not a final position. You cannot mutate scene or change supplied scope. PLAN only: askUser can clarify unresolved user choice when enabled. VERIFY: assess already-resolved intent; never ask or redefine goal.
-ORIGINAL INTENT: `data["inputs.intent"]`
-IMMUTABLE ROTATING IDS: `data["inputs.parts"]`
-FIXED REFERENCE IDS: `data["inputs.referenceParts"]`
-CURRENT PROPOSED/APPLIED ROTATION: `data["inputs.rotation"]`
-NATIVE RECEIPT: `data["inputs.receipt"]`
-ORIGINAL POSES (null for plan): `data["inputs.baseline"]`
-CARRY FROM EARLIER REVIEWS (lean on this; in VERIFY re-judge criteria that failed first, then confirm rest; pictures from before latest rotation do not show current scene): `data["inputs.carry"]`
+PHASE data["inputs.phase"]. Infer and verify RIGID ORIENTATION, not a final position. You cannot mutate scene or change supplied scope. PLAN only: askUser can clarify unresolved user choice when enabled. VERIFY: assess already-resolved intent; never ask or redefine goal.
+ORIGINAL INTENT: data["inputs.intent"]
+IMMUTABLE ROTATING IDS: data["inputs.parts"]
+FIXED REFERENCE IDS: data["inputs.referenceParts"]
+CURRENT PROPOSED/APPLIED ROTATION: data["inputs.rotation"]
+NATIVE RECEIPT: data["inputs.receipt"]
+ORIGINAL POSES (null for plan): data["inputs.baseline"]
+CARRY FROM EARLIER REVIEWS (lean on this; in VERIFY re-judge criteria that failed first, then confirm rest; pictures from before latest rotation do not show current scene): data["inputs.carry"]
 PREVIOUS ATTEMPTS (summary; host already refuses repeated pose):
-`data["steps.capture_evidence.output.historyText"]`
+data["steps.capture_evidence.output.historyText"]
 FACTS (current, measured; exact localAxes, this structure table and 24 candidates stay primary, pictures confirm meaning such as upright and facing):
-`data["steps.capture_evidence.output.facts"]`
-ORIENTATION DATA (current, measured): `data["steps.capture_evidence.output.orientation"]`
-LABELS (image label to full part ID): `data["steps.capture_evidence.output.labels"]`
-`data["steps.capture_evidence.output.shotsText"]`
+data["steps.capture_evidence.output.facts"]
+ORIENTATION DATA (current, measured): data["steps.capture_evidence.output.orientation"]
+LABELS (image label to full part ID): data["steps.capture_evidence.output.labels"]
+data["steps.capture_evidence.output.shotsText"]
 Cite: captured view or sheet panel = its view name; judgement from numbers alone = FACTS. A criterion you cannot judge from FACTS and SHOTS is never fulfilled: return unverified.
 
 Pictures:
@@ -82,11 +82,11 @@ Criteria and answer:
 - PLAN: this classification freezes initial requested turns as a numerical target.
 - VERIFY: keep the same classification. ORIENTATION DATA.relativeTargetCheck, when present (also stated in FACTS), measures angular error against that ORIGINAL target, not against latest correction. Error above 0.1 degree forbids fulfilled. Never evade this by snapping to cardinal candidates.
 
-CLARIFICATION AVAILABLE: `data["inputs.allowClarification"]`
-EARLIER SETTLED ANSWERS: `data["inputs.settledClarifications"]`
-- The rules in `crafti-shared-phases/references/clarifying.md` apply: read them.
+CLARIFICATION AVAILABLE: data["inputs.allowClarification"]
+EARLIER SETTLED ANSWERS: data["inputs.settledClarifications"]
+- The rules in crafti-shared-phases/references/clarifying.md apply: read them.
 
-QUESTIONS: `data["inputs.askQuestions"]`
+QUESTIONS: data["inputs.askQuestions"]
 Only when QUESTIONS is false (questions off: person will not see any question), this rule overrides clarification rules above, including "a genuine choice between supported facing directions may be clarified" and "otherwise return unresolved".
 - Never call askUser.
 - PLAN: settle choice left open by the words, from request and measured evidence (never from part names), propose correction, and name choice in automaticChoice: one short plain sentence in WORLD words saying what was chosen (which axis and which way it turns, or which facing) and that request did not say.
@@ -103,4 +103,4 @@ Answer fields:
 
 The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.stickyShot), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

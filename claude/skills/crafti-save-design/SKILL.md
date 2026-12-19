@@ -5,16 +5,16 @@ description: Save a design to your Crafti account. Has each phase's task, criter
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# saveDesign (`crafti_save_design`)
+# saveDesign (crafti_save_design)
 
 ## save_design.choose_inputs
 
 - Only for an explicit save, save-and-rename, or saving completed requested edits. Never add saves to ordinary edits. newEditDesign saves itself: save after it only for a name the person asked for.
 - Save As that keeps an owned original: duplicateDesign.
 - Earlier edits must be verified complete; stop or replan after partial, mocked-only or failed creation before saving.
-- Do not invent a `name`. A new design saved here becomes the design of later steps.
+- Do not invent a "name". A new design saved here becomes the design of later steps.
 - Never retry an uncertain write: reconcile the known destination first. Never delete or retry on your own. Only claim no change on save confirmation. Report parts saved separately.
 - **Denials**: explain them, give held deadlines and use the reported limit (crafti-shared-phases, "Crafti Pro limits").
 
@@ -31,6 +31,6 @@ Name a design that has no title yet. Reply with a short, plain name a person wou
 
 A picture of the design (isometric view, steps.prepare_design.artifacts.thumbnail) is attached when one could be taken: name what it shows.
 
-What it is, in the person's words (may be empty): `data["inputs.designDescription"]`
+What it is, in the person's words (may be empty): data["inputs.designDescription"]
 
-Its parts (what it is made of), as counts by catalog name: `data["steps.prepare_design.output.partSummary"]`
+Its parts (what it is made of), as counts by catalog name: data["steps.prepare_design.output.partSummary"]

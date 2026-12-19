@@ -5,9 +5,9 @@ description: Make a change no other Crafti tool covers, or look up a part in the
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# customRequest (`crafti_custom_request`)
+# customRequest (crafti_custom_request)
 
 ## custom_request.choose_inputs
 
@@ -18,4 +18,4 @@ What it covers and the fields of its first step: the tool's own description and 
 
 ## generate_parts_list.choose_output
 
-Choose sidebar or PDF: Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Choose sidebar or PDF: Crafti shows this prepared question itself (phase "question"); answer with the person's choice.

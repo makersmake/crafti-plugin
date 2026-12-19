@@ -5,9 +5,9 @@ description: Remove parts from a design. Has each phase's task, criteria and ans
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# removeParts (`crafti_remove_parts`)
+# removeParts (crafti_remove_parts)
 
 ## remove_parts.choose_inputs
 

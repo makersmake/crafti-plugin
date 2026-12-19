@@ -17,4 +17,4 @@
 - Host displays and clears markings; never call coloring, selection, movement or cleanup tools to stage question.
 - Live presentation fails → use permitted current labeled image and refer explicitly to it; otherwise return unresolved. Never claim user can see highlights that failed.
 
-**Answer ahead.** Where a Skill lets a call carry a later phase's answer in `ahead`: send it only when what you already have answers that phase as well as its own data would; otherwise send this phase's answer alone. Crafti checks it against that phase's answer shape when the run gets there and uses it (a later result says `"ahead": {"<phase>": "used"}`); if it does not fit, that phase comes back as usual (`"not used: …"`) and nothing is lost.
+**Answer ahead.** Where a Skill lets a call carry a later phase's answer in "ahead": send it only when what you already have answers that phase as well as its own data would; otherwise send this phase's answer alone. Crafti checks it against that phase's answer shape when the run gets there and uses it (a later result says "ahead": {"<phase>": "used"}); if it does not fit, that phase comes back as usual ("not used: …") and nothing is lost.

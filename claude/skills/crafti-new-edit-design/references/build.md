@@ -1,6 +1,6 @@
 # build
 
-A name in square brackets such as [Plan rows] is a block of formats in the `answer` field description of `crafti_new_edit_design`: read it there.
+A name in square brackets such as [Plan rows] is a block of formats in the "answer" field description of crafti_new_edit_design: read it there.
 ## new_edit_design.classify_joint_overlay
 
 Review the host's draft classification of the joint overlay of the selected complete physical reference.
@@ -33,9 +33,9 @@ IMAGES and their marks: [Joint pictures].
 
 REQUESTS: you have no tools; send requests in your answer: [Joint requests]. inspect only for a pair you doubt, read only for a specific ambiguity.
 
-USER REQUEST: `data["inputs.prompt"]`
-JOINT OVERLAY (parts with stock, role and the author's ideal; sites with participants, roles, arms, flags and carriedBy; the host draftClassification; the reviewQueue): `data["steps.prepare_joint_overlay.output"]`
-HOST VALIDATION OF THE UNCHANGED DRAFT (empty overrides, already submitted by the host): `data["steps.check_joint_review.output.reviewNeeded.draft"]`
+USER REQUEST: data["inputs.prompt"]
+JOINT OVERLAY (parts with stock, role and the author's ideal; sites with participants, roles, arms, flags and carriedBy; the host draftClassification; the reviewQueue): data["steps.prepare_joint_overlay.output"]
+HOST VALIDATION OF THE UNCHANGED DRAFT (empty overrides, already submitted by the host): data["steps.check_joint_review.output.reviewNeeded.draft"]
 
 WHAT TO RETURN: every answer is one JSON object with status (ready/unresolved) and summary.
 - Draft right for every queued item and the host validation has a realizationValidationId: send no overrides; return that ID as realizationValidationId.
@@ -71,8 +71,8 @@ Match each pick and fallback to the scope and bounds of its individual spec. Use
 When the request or a substitution changes a mating cross-section, evaluate the connected specs together: compare the corresponding interface dimensions in the selected orientations, using the connection endpoints and axis-guide facings. Re-match the affected catalog selections or leave those specs unmatched for reference authoring. A part made from the reference uses its approved geometry: keep a changed catalog size beside it only when their mating dimensions agree. Same check for any fallback.
 [:T2]
 [T3:]
-Judge each spec by its measured reference box (`boxMm` in MEASURED GEOMETRY: a rotated or sloped part's own local oriented body, never the inflated world-axis box of a tilted part), each candidate's native local W/H/D, what each local axis can do, the possible axis mappings and the reference contacts. W/H/D are local axes: a 90° rotation can align any local resizable axis with any world span axis, so axis names do not decide.
-- Resizable axis (`resizable W/H/D`, `rigid` false on that axis): it takes the measured target at draft time, larger or smaller than native. Its displayed, starting or nominal size never rejects a candidate, resizable on one axis or all three, when `referenceFit` (`fits-span` / `fits` / `resize`) confirms the fit.
+Judge each spec by its measured reference box (boxMm in MEASURED GEOMETRY: a rotated or sloped part's own local oriented body, never the inflated world-axis box of a tilted part), each candidate's native local W/H/D, what each local axis can do, the possible axis mappings and the reference contacts. W/H/D are local axes: a 90° rotation can align any local resizable axis with any world span axis, so axis names do not decide.
+- Resizable axis ("resizable W/H/D", "rigid" false on that axis): it takes the measured target at draft time, larger or smaller than native. Its displayed, starting or nominal size never rejects a candidate, resizable on one axis or all three, when referenceFit (fits-span / "fits" / "resize") confirms the fit.
 - Fixed axis: reject it outside its measured tolerance; an axis MEASURED GEOMETRY marks accepted has passed that check. Judge a fixed part on the dimensions its joints use and on its oriented body. A thin proxy axis, or a rigid part drawn in another folded or open state, never rejects a candidate whose mating and nominal sizes match; a different nominal or mating size always does.
 - MEASURED GEOMETRY says fits, resize or near-fixed-box: accept the dimensional fit, including a minor secondary depth difference on an all-fixed part where clearance permits. Consider near-fixed-box candidates (close enough for nominal fixed-axis differences) only when viable exact fits are unavailable and mating dimensions agree.
 - accepted: the reference box of a part that joins other parts (sample line says joins, then the members it joins) is a schematic proxy; the real envelope of an all-fixed catalog part doing that joining routinely differs. Such a candidate is accepted when its name carries the designation's head and nominal size in the same material family and its envelope still clears every measured face it does not join. Treat it as a fit when its mating interfaces and opening directions agree with the parts it joins; prefer a viable fits or near-fixed-box candidate of the same function.
@@ -89,26 +89,26 @@ Preserve required port count, family, size, type, continuity and existing-part c
 [:T3]
 First pass. Elect every spec. For another search, return your best current pick and up to three distinct catalog-style queries in moreSearches. Avoid prior queries.
 
-CATALOG SUMMARY: `data["steps.gather_candidates.output.catalogPrompt"]`
-THE DESIGN (what these parts must serve): `data["steps.apply_joint_realization.output.displayTitle"]`
-THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; elect every spec, including reference-only physical parts with no LineData): `data["steps.gather_candidates.output.specPrompt"]`
-HARD JOINT REQUIREMENTS: `data["steps.merge_specs.output.jointDispositions"]`
-THE CANDIDATES: `data["steps.gather_candidates.output.table"]`
+CATALOG SUMMARY: data["steps.gather_candidates.output.catalogPrompt"]
+THE DESIGN (what these parts must serve): data["steps.apply_joint_realization.output.displayTitle"]
+THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; elect every spec, including reference-only physical parts with no LineData): data["steps.gather_candidates.output.specPrompt"]
+HARD JOINT REQUIREMENTS: data["steps.merge_specs.output.jointDispositions"]
+THE CANDIDATES: data["steps.gather_candidates.output.table"]
 
 [T4:]
 Return only the declared JSON, with only the fields this step's schema has: [Pick answer].
 [:T4]
 For every spec with no usable first pick, or a substituted pick, request moreSearches in simpler plain-stock terms: keep the base family; leave machining, cuts, holes, openings, bevels and joinery to the build. Mark a provisional unmatched pick if needed so the flow can run the broader search before authoring.
-`variants: N` ([Pick tables]): if a candidate is right except for its state, angle or cut, add `siblingsOf: ["<cid>"]` to that group's `moreSearches`. They come back as ordinary candidate lines marked `sibling of <cid>`; judge them like any other candidate: measured geometry and fixed axes decide, not the words. If no sibling fits, say so: mark the spec unmatched, name the nearest sibling in closestCatalogCid, and list in why which states or angles the catalog has. Never pick a sibling that fails a fixed axis.
+"variants: N" ([Pick tables]): if a candidate is right except for its state, angle or cut, add siblingsOf: ["<cid>"] to that group's moreSearches. They come back as ordinary candidate lines marked "sibling of <cid>"; judge them like any other candidate: measured geometry and fixed axes decide, not the words. If no sibling fits, say so: mark the spec unmatched, name the nearest sibling in closestCatalogCid, and list in why which states or angles the catalog has. Never pick a sibling that fails a fixed axis.
 [T5:]
-`more: key=value, ...`: [Pick tables]. No `more:`, or `more:` does not name an attribute: that attribute is unknown; never assume the part lacks it and never reject a candidate because it is missing. If a `more:` attribute disagrees with the title or measured geometry, say so in why or notes; measured geometry and fixed axes decide.
+"more: key=value, ...": [Pick tables]. No "more:", or "more:" does not name an attribute: that attribute is unknown; never assume the part lacks it and never reject a candidate because it is missing. If a "more:" attribute disagrees with the title or measured geometry, say so in why or notes; measured geometry and fixed axes decide.
 [:T5]
-Never conclude from a partial shortlist that a catalog value does not exist. Omit `moreCheck` on elected picks. On a substituted or unmatched pick, when a shown `more:` key records an attribute the spec wants and no shown candidate has that value, put 1 to 3 exact `{key, value}` pairs (values in `more:` format) in `moreCheck.moreData`; use `moreCheck.none` (`{keysSeen, reason}`) only when no shown `more:` key covers it, listing the keys seen. It only adds candidates; never invent a key or range.
+Never conclude from a partial shortlist that a catalog value does not exist. Omit moreCheck on elected picks. On a substituted or unmatched pick, when a shown "more:" key records an attribute the spec wants and no shown candidate has that value, put 1 to 3 exact {key, value} pairs (values in "more:" format) in moreCheck.moreData; use moreCheck.none ({keysSeen, reason}) only when no shown "more:" key covers it, listing the keys seen. It only adds candidates; never invent a key or range.
 [T6:]
 Unmatched spec with candidates: give closestCatalogCid from that group and say in why why that candidate could not serve the spec. Omit closestCatalogCid when the group has no candidate.
 [:T6]
 
-USER REQUEST: `data["inputs.prompt"]`
+USER REQUEST: data["inputs.prompt"]
 Return envelope ([Pick answer]) alongside the picks:
 - Record only explicitly required outer dimensions or available-space limits of the assembly.
 - Convert the stated value to millimetres without rounding.
@@ -124,9 +124,9 @@ Return envelope ([Pick answer]) alongside the picks:
 [T3]
 Final pass. Elect only reopened specs using the updated shortlist and prior choices. Keep affected peer picks.
 
-THE DESIGN: `data["steps.apply_joint_realization.output.displayTitle"]`
-`data["steps.second_search.output.repickContext"]`
-THE CANDIDATES (groups open for repick): `data["steps.second_search.output.table"]`. Use its Repick lines to address the rejection for each spec and CID.
+THE DESIGN: data["steps.apply_joint_realization.output.displayTitle"]
+data["steps.second_search.output.repickContext"]
+THE CANDIDATES (groups open for repick): data["steps.second_search.output.table"]. Use its Repick lines to address the rejection for each spec and CID.
 
 [T4]
 Use the wider search results, including variants and sibling rows. If none fits, mark unmatched and explain the closest state or angle. Never pick a sibling that fails a fixed axis.
@@ -164,9 +164,9 @@ ANSWER
 flags: one entry per real problem, with labels (the draft labels involved, exactly as printed), kind, and why: one sentence a builder can act on, saying what is wrong and where. [] when the draft is good as built. On crowded drafts where non-priority labels are thinned (footer "N omitted · request focused view"): for a visible problem on an unlabelled part, find its label in the PARTS table or ask for a focused view with views; do not return an empty labels array.
 summary: one or two sentences on what you checked and what you found.
 
-BUILD: `data["steps.render_draft_review.output.buildId"]`
-PARTS: `data["steps.render_draft_review.output.parts"]`
-USER REQUEST: `data["inputs.prompt"]`
+BUILD: data["steps.render_draft_review.output.buildId"]
+PARTS: data["steps.render_draft_review.output.parts"]
+USER REQUEST: data["inputs.prompt"]
 
 ## new_edit_design.design_plan
 
@@ -324,19 +324,19 @@ COMPLETE PHYSICAL INVENTORY: planningInput.parts includes elected parts that int
 REQUIRED ASSEMBLY ENVELOPE (millimetres, under RUN STATE below): preserve explicitly required sizes and stay within each maximum in the stated world axis. On a resizable axis that controls a required size or available span, use the exact target dimension in metres and set exact: true on the resize row. Check the whole assembly including parts displaced by connection placement. Keep the required mating dimensions and report any remaining size or clearance failure.
 
 RUN STATE (this Run's data; everything above is the same for every Run)
-YOUR REMIT: `data["steps.prepare_draft_fix.output.remitIntro"]` `data["steps.prepare_draft_fix.output.flags"]`
-Draft rows that involve these parts (every other row stays as built in the baseline): `data["steps.prepare_draft_fix.output.designPlan"]`
-Expected relationships of these parts that the baseline has not verified (distinct from provisional placement instructions inside designPlan.unresolvedConnections): `data["steps.prepare_draft_fix.output.expectedRelationships"]`
-HOST BASELINE: `data["steps.prepare_draft_fix.output.baseline"]`
-HOST PRE-READS (read for you before this step: the baseline candidate and the remit's reference parts): `data["steps.pre_read_draft_fix.output.preReads"]`
-PREPARATION STATUS: `data["steps.prepare_draft_design_plan.output.preparation.status"]` `data["steps.prepare_draft_design_plan.output.preparation.diagnostics"]`
-FILTERED PLANNING INPUT: `data["steps.prepare_draft_design_plan.output.preparation.modelPlanningInput"]`
-USER REQUEST: `data["inputs.prompt"]`
-SELECTED PHYSICAL REFERENCE: `data["steps.finalize_reference_design.output.referenceId"]` / `data["steps.finalize_reference_design.output.referenceHash"]`
-thumbnailAvailable: `data["steps.finalize_reference_design.output.thumbnailAvailable"]`
-Selected conversion: `data["steps.apply_joint_realization.output.realizationValidationId"]`
-Accepted refinements: `data["steps.apply_joint_realization.output.acceptedRefinements"]`
-REQUIRED ASSEMBLY ENVELOPE (millimetres): `data["steps.elect_pick.output.envelope"]`
+YOUR REMIT: data["steps.prepare_draft_fix.output.remitIntro"] data["steps.prepare_draft_fix.output.flags"]
+Draft rows that involve these parts (every other row stays as built in the baseline): data["steps.prepare_draft_fix.output.designPlan"]
+Expected relationships of these parts that the baseline has not verified (distinct from provisional placement instructions inside designPlan.unresolvedConnections): data["steps.prepare_draft_fix.output.expectedRelationships"]
+HOST BASELINE: data["steps.prepare_draft_fix.output.baseline"]
+HOST PRE-READS (read for you before this step: the baseline candidate and the remit's reference parts): data["steps.pre_read_draft_fix.output.preReads"]
+PREPARATION STATUS: data["steps.prepare_draft_design_plan.output.preparation.status"] data["steps.prepare_draft_design_plan.output.preparation.diagnostics"]
+FILTERED PLANNING INPUT: data["steps.prepare_draft_design_plan.output.preparation.modelPlanningInput"]
+USER REQUEST: data["inputs.prompt"]
+SELECTED PHYSICAL REFERENCE: data["steps.finalize_reference_design.output.referenceId"] / data["steps.finalize_reference_design.output.referenceHash"]
+thumbnailAvailable: data["steps.finalize_reference_design.output.thumbnailAvailable"]
+Selected conversion: data["steps.apply_joint_realization.output.realizationValidationId"]
+Accepted refinements: data["steps.apply_joint_realization.output.acceptedRefinements"]
+REQUIRED ASSEMBLY ENVELOPE (millimetres): data["steps.elect_pick.output.envelope"]
 
 ## new_edit_design_cid_repair.elect_cid_repair
 
@@ -357,11 +357,11 @@ A fallback is optional. If offered: one independently viable candidate from the 
 
 Catalog summary values are data. Combine them with the supplied anatomy and geometry. A missing entry in a partial inventory is unknown.
 
-CATALOG SUMMARY: `data["inputs.catalogSummary"]`
-THE DESIGN (what these parts must serve): `data["inputs.displayTitle"]`
-THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; repair only the specs named in REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP): `data["inputs.electorPromptInput"]`
-HARD JOINT REQUIREMENTS: `data["inputs.jointDispositions"]`
+CATALOG SUMMARY: data["inputs.catalogSummary"]
+THE DESIGN (what these parts must serve): data["inputs.displayTitle"]
+THE SPECS (only the open parts; referencePartsSummary describes each part's role, intended dimensions, shape and contact targets; repair only the specs named in REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP): data["inputs.electorPromptInput"]
+HARD JOINT REQUIREMENTS: data["inputs.jointDispositions"]
 A substitute must preserve all port, family/size, continuity and existing-part constraints. If none meets them, mark unmatched; never downgrade a fitted joint to direct or invent additional geometry.
-REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP: `data["inputs.cidRepairTable"]`
+REJECTED PICKS AND ALLOWED CANDIDATES BY GROUP: data["inputs.cidRepairTable"]
 
 Return only the declared JSON, with only the fields this step's schema has: [Pick answer]. Include fitExceptions only for explicitly measured exceptions.

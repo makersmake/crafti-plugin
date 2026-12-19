@@ -12,10 +12,10 @@ Answer one general or technical question about building, making, materials, engi
 - Answer depends on something the person did not say → choose reasonable value and list it in "assumptions" ("a 2,000 sq ft house in a mixed climate").
 - Never invent standard, product or figure; value varies by region, code or manufacturer → say so and give usual range.
 - Focus on building question.
-- When `inputs.safetySensitive` is true: safety or code-regulated work: "caveat" = one sentence on what to check, and with whom, before they build (local code, licensed electrician, plumber, HVAC contractor or engineer). Answer within applicable safety limits.
-- The planner's steer for this question (when present): `data["inputs.note"]`
+- When inputs.safetySensitive is true: safety or code-regulated work: "caveat" = one sentence on what to check, and with whom, before they build (local code, licensed electrician, plumber, HVAC contractor or engineer). Answer within applicable safety limits.
+- The planner's steer for this question (when present): data["inputs.note"]
 
-When `steps.design.output.available` is true, from here to DESIGN: the person has a design open: up to three pictures (front-right, back-left, top; each part carries small label) and DESIGN below.
+When steps.design.output.available is true, from here to DESIGN: the person has a design open: up to three pictures (front-right, back-left, top; each part carries small label) and DESIGN below.
 - Every part: "n", name, label, size in its own frame, centre.
 - Long members (timbers, pipes, rails): also "axis" (unit direction of its length) and "tiltFromVerticalDeg".
 - "memberAngles": angle in degrees between each pair of long members by their "n".
@@ -24,17 +24,17 @@ When `steps.design.output.available` is true, from here to DESIGN: the person ha
   - use its actual parts, sizes, spans and angles; take angle or distance from DESIGN, never estimate it from picture;
   - refer to parts by what they are and where they sit ("the two rear legs", "the 1/4 in plywood side panels"), never by a label, number or id.
 - Design has nothing to do with question → ignore it; "usedDesign" false.
-DESIGN: `data["steps.design.output"]`
+DESIGN: data["steps.design.output"]
 
 [:T1]
 Simple question: "answer" in two or three sentences, at most three points; "assumptions" empty unless one really matters.
 
 [T2:]
-"title", "answer", "points", "assumptions" and "caveat": in language with BCP-47 code "`data["inputs.language"]`". "title": topic, at most 60 characters. "caveat": null when there is nothing to check first.
+"title", "answer", "points", "assumptions" and "caveat": in language with BCP-47 code "data["inputs.language"]". "title": topic, at most 60 characters. "caveat": null when there is nothing to check first.
 
 Emit a single JSON object with "title", "answer", "points", "assumptions", "caveat" and "usedDesign" and nothing else.
 
-QUESTION: `data["inputs.requestText"]`
+QUESTION: data["inputs.requestText"]
 Measured design authority:
 - overallDimensions: host-measured world-axis overall width (x), height (y/up) and depth (z), with explicit units and status. Use it for overall sizes.
 - part.size: local to that part, not the assembled extent. combinedDimensions: different oriented-box frame.

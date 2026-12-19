@@ -5,9 +5,9 @@ description: Get a design's parts list, part counts, sizes and an estimate of wh
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# getPartsListDimensions (`crafti_get_parts_list_dimensions`)
+# getPartsListDimensions (crafti_get_parts_list_dimensions)
 
 ## Rules of this tool
 

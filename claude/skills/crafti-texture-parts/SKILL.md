@@ -5,13 +5,13 @@ description: Give parts a finish from the catalog, or remove one. Has each phase
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply to this tool. If Crafti tools are missing or Crafti is not connected, stop and follow the steps at the top of the crafti-planner Skill first.
 
-What it covers and the fields of its first step: the tool's own description and `answer` field.
+What it covers and the fields of its first step: the tool's own description and "answer" field.
 
-# textureParts (`crafti_texture_parts`)
+# textureParts (crafti_texture_parts)
 
 ## texture_parts.choose_inputs
 
-- A colour without a material: colorParts. Do not guess a `textureId`: give `textureDescription`.
-- With `visualReference`, put the person's words in verbatim and leave the selectors unbound; the flow asks one question only when two fit equally.
+- A colour without a material: colorParts. Do not guess a textureId: give textureDescription.
+- With visualReference, put the person's words in verbatim and leave the selectors unbound; the flow asks one question only when two fit equally.
 - A replacement request selects the new finish; only an explicit removal clears. No-match is never a clear.
 - No automatic retry; image loading is asynchronous.

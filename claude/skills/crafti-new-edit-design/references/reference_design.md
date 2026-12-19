@@ -1,15 +1,15 @@
 # reference_design
 
-A name in square brackets such as [Reference code] is a block of formats in the `answer` field description of `crafti_new_edit_design`: read it there.
+A name in square brackets such as [Reference code] is a block of formats in the "answer" field description of crafti_new_edit_design: read it there.
 Guide for seven phases. Read the shared core, then your phase's section. A core heading that names phases applies only in those phases. Sketch phases: author_concept, revise_concept. Last-change phases: revise_revision, repair_revision.
-Each `data["<path>"]` is a value in the result's data; "may be absent" marks one that is not always sent. `data["a.b.<name>"]` followed by names stands for one key per name.
+Each data["<path>"] is a value in the result's data; "may be absent" marks one that is not always sent. data["a.b.<name>"] followed by names stands for one key per name.
 
 ## Shared core
 
 ### Task and scope (not in the last-change phases)
 Create a complete physical reference design for the user's request using ordinary Three.js code ([Reference code]): standard primitive geometries, Meshes, Groups, materials, positions, rotations, matrices, geometry transforms, cloning, loops and helper functions. You choose how to model and assemble it.
 
-The user request is `data["inputs.prompt"]`; the catalog summary is `data["inputs.catalogSummary"]`. The summary helps choose recognizable physical parts: boards, pipes, fittings, panels and their plausible material/nominal sizes. Exact catalog IDs and catalog search happen later. Omitted catalog content is unknown, not absent. Honor the user's materials, dimensions and scope.
+The user request is data["inputs.prompt"]; the catalog summary is data["inputs.catalogSummary"]. The summary helps choose recognizable physical parts: boards, pipes, fittings, panels and their plausible material/nominal sizes. Exact catalog IDs and catalog search happen later. Omitted catalog content is unknown, not absent. Honor the user's materials, dimensions and scope.
 
 Model every physical piece of the design, including the fittings and functional hardware it uses and each repeated surface piece. The place the design is installed in or on (a building, its rooms, walls, floors, ceilings, the ground) is not part of the design: do not model it, not even as a guide or a marker, unless the request asks to build it. Use realistic proportions and thicknesses. Do not invent optional hidden reinforcements or add routine hidden fasteners (screws, nails, washers, dowels) unless the request asks for them or a bill of materials, or their geometry matters; if the joints rely on fasteners left out, say in summary the parts list omits them. Honor a no-fastener request with joints that need none.
 
@@ -122,7 +122,7 @@ If the design deliberately needs an arrangement a consistency finding reports, k
 
 ### Last-change phases
 Edit the current complete physical reference using Three.js code ([Reference code]). Preserve the model's axes and referencePart metadata. Preserve design requirements, retained parts and sound interfaces. Keep the entire resulting design in the returned geometry.
-The original request is `data["inputs.prompt"]`; the catalog summary is `data["inputs.catalogSummary"]`.
+The original request is data["inputs.prompt"]; the catalog summary is data["inputs.catalogSummary"].
 Use the measured evidence and both previews to locate the affected geometry. Change the code and send it as your answer {code}; the host builds it and shows the response in the next turn. Inspect the returned views, inventory and contacts. Verify affected dimensions, orientations and interfaces. Use the build response's inventory to verify a change in overlap and its contact findings to verify contact.
 Fix open findings in the geometry. Carry intentional arrangements in keptFindings as {flag, parts, reason} when they still apply.
 Return {referenceId, summary, keptFindings (only when applicable)}. State what actually changed and any verified constraints. Do not ask questions.
@@ -133,7 +133,7 @@ What each key holds: [Reference data]. questionContext is background for the cur
 ## create_reference_design.produce_reference_design
 
 Read Shared core above first.
-Existing component: `data["steps.prepare_reference_design.output.existingSource"]`.
+Existing component: data["steps.prepare_reference_design.output.existingSource"].
 
 WORKING METHOD
 1. Settle the design before the first build: overall dimensions, every physical part (id, role, designation, size), and where and how each part meets its neighbors. Check that list against the patterns above now, so the first build already follows them.
@@ -154,14 +154,14 @@ referenceId is that build's ID; the host selects it with the small preview captu
 ## create_reference_design_concept_round.author_concept
 
 Read Shared core above first.
-Existing component: `data["steps.materialize_round.output.reference.existingSource"]`.
+Existing component: data["steps.materialize_round.output.reference.existingSource"].
 
 ## create_reference_design_concept_round.revise_concept
 
 Read Shared core above first.
-Existing component: `data["steps.materialize_round.output.reference.existingSource"]`.
-Earlier rounds: `data["inputs.historyText"]`.
-Previous candidate, `data["steps.materialize_round.output.decision.<name>"]`: referenceId, authorCode, reviewSummary, questionContext, partLabels, contactIssues, reviewResult. The user saw its front-right and back-left thumbnails before answering the confirmation question. Resolve any unintended floating or disconnected parts in contactIssues while applying the requested changes.
+Existing component: data["steps.materialize_round.output.reference.existingSource"].
+Earlier rounds: data["inputs.historyText"].
+Previous candidate, data["steps.materialize_round.output.decision.<name>"]: referenceId, authorCode, reviewSummary, questionContext, partLabels, contactIssues, reviewResult. The user saw its front-right and back-left thumbnails before answering the confirmation question. Resolve any unintended floating or disconnected parts in contactIssues while applying the requested changes.
 The user has already seen the previous candidate; apply exactly the changes they describe and preserve everything else, including all explicit requirements from the original request. Do not invent new requirements or redesign unrelated parts. Keep or repair the physical interfaces required by the revised layout. Check the revised build's pictures before answering. The next node shows your updated thumbnails to the user for confirmation.
 Revision fidelity and support integrity:
 - User refers to numbered parts from the preview: resolve each number through the supplied 1..N preview label map instead of guessing.
@@ -174,26 +174,26 @@ Revision precedence: work from the immediately preceding candidate above. Relati
 ## create_reference_design.polish_concept
 
 Read Shared core above first.
-Existing component: `data["steps.prepare_reference_design.output.existingSource"]`.
-Approved revisions (may be absent): `data["steps.concept_loop.output.approvedRevisionsText"]`.
-Approved draft, `data["steps.approved_concept.output.<name>"]`: referenceId, authorCode, jointFindings, contacts, consistencyFindings, summary (what the user approved: the draft's description).
+Existing component: data["steps.prepare_reference_design.output.existingSource"].
+Approved revisions (may be absent): data["steps.concept_loop.output.approvedRevisionsText"].
+Approved draft, data["steps.approved_concept.output.<name>"]: referenceId, authorCode, jointFindings, contacts, consistencyFindings, summary (what the user approved: the draft's description).
 
 FINISH THE APPROVED DRAFT: the user saw this draft in chat and approved its overall design. Finish its joints and fittings and fix the physical problems the build reports, starting from its code (authorCode), without redesigning it.
 - Keep the overall size, the layout and the set of parts the user approved; change a part only where a joint needs it (for example a fitting, or a rail split into two pipes at a tee) and add any missing load-bearing or mounting interface within the approved layout. Add or remove nothing else.
 - Where the approved draft and the user's concept-review revisions differ from the original request, the approved draft and the latest revision govern: never revert an approved change back to the original request.
 - Use the findings, contacts and pictures of each build as described above; rebuild until the joints are right (send each rebuild as edits against the draft, then against your latest build).
 NAMES FOR THE PART ELECTION: you can see the finished geometry; the part election reads only the words. Before you return, check that each part's ideal.designation states what distinguishes it as built: sizes, connections, and form (straight, an elbow, or angled and by how much; number and direction of openings), as a product name with the part's own noun last. Where the words are missing that or describe a different form than the built part, correct the words with an edits build that changes only the designation.
-The pictures after the user's own images show the draft the user approved (front-right and back-left); a third, when present, highlights its parts that touch nothing. The lists in `contacts`: [Reference contacts].
+The pictures after the user's own images show the draft the user approved (front-right and back-left); a third, when present, highlights its parts that touch nothing. The lists in "contacts": [Reference contacts].
 Fix each consistency finding in the geometry, like a build finding, unless the design deliberately needs that arrangement. Fixing one may change a part's length, angle or seat, or add the piece that closes a junction, within the approved layout. Your builds do not re-measure these findings: after fixing one, confirm it with the build response's inventory for those parts (their measured bounds and placement) and the pictures; contacts report an overlap as touching, so the contact findings cannot confirm that one is fixed.
 If the approved draft already has no build or consistency findings to fix, no unexpected isolated parts or separate contact groups, and inspection of its pictures confirms each load-bearing and mounting interface, return its referenceId without building. Otherwise return the referenceId of your finished build. Return {referenceId, summary, keptFindings (only when you kept one)}: in summary say for the user, in plain words and without reference ids, what you finished or changed. Do not ask questions here; a check compares your result with the approved draft.
 
 ## create_reference_design_finished_round.revise_polish
 
 Read Shared core above first.
-Existing component: `data["steps.materialize_finished.output.reference.existingSource"]`.
-Earlier rounds: `data["inputs.revisionHistoryText"]`.
-Finished design, `data["steps.assess_polish.output.<name>"]`: partLabels, contactIssues, remainingBuilds, authorCode, reviewResult. Use the labels and measured gaps to locate and verify the affected interfaces.
-Consistency findings of the finished design (may be absent): `data["steps.materialize_finished.output.current.consistencyFindings"]`.
+Existing component: data["steps.materialize_finished.output.reference.existingSource"].
+Earlier rounds: data["inputs.revisionHistoryText"].
+Finished design, data["steps.assess_polish.output.<name>"]: partLabels, contactIssues, remainingBuilds, authorCode, reviewResult. Use the labels and measured gaps to locate and verify the affected interfaces.
+Consistency findings of the finished design (may be absent): data["steps.materialize_finished.output.current.consistencyFindings"].
 
 REVISE THE FINISHED DESIGN: the user approved a draft, its joints were finished, and seeing the finished design they asked for changes. Start from its code, apply exactly the changes they describe, keep everything else and the finished joints, and keep the joints right (use the findings, contacts and pictures of each build as described above).
 While making the changes, fix any finding still listed in the geometry unless the design deliberately needs that arrangement, and keep fixed ones fixed. Your builds do not re-measure them: confirm a fix with the build response's inventory for those parts and the pictures; contacts report an overlap as touching, so the contact findings cannot confirm one.
@@ -202,16 +202,16 @@ Return {referenceId, summary, keptFindings (only when you kept one)} for your re
 ## create_reference_design_finished_round.revise_revision
 
 Read Shared core above first.
-Approved revisions: `data["inputs.approvedRevisionsText"]`.
-Prior revision request: `data["inputs.priorRevisionRequest"]`.
-Final change request (takes precedence; may be absent): `data["steps.assess_revision.output.reviewResult"]`.
+Approved revisions: data["inputs.approvedRevisionsText"].
+Prior revision request: data["inputs.priorRevisionRequest"].
+Final change request (takes precedence; may be absent): data["steps.assess_revision.output.reviewResult"].
 Make that change, preserve the rest of the revised design, and resolve remaining findings.
-Current design (may be absent), `data["steps.materialize_finished.output.current.<name>"]`: authorCode, consistencyFindings, partLabels, contactIssues, remainingBuilds.
+Current design (may be absent), data["steps.materialize_finished.output.current.<name>"]: authorCode, consistencyFindings, partLabels, contactIssues, remainingBuilds.
 
 ## create_reference_design_finished_round.repair_revision
 
 Read Shared core above first.
-Approved revisions: `data["inputs.approvedRevisionsText"]`.
-Prior revision request: `data["steps.pending_revision.output.reviewResult"]`.
+Approved revisions: data["inputs.approvedRevisionsText"].
+Prior revision request: data["steps.pending_revision.output.reviewResult"].
 Resolve the measured open findings while preserving the requested revision. Keep unrelated geometry and working connections intact.
-Current design (may be absent), `data["steps.settle_revision.output.<name>"]`: authorCode, consistencyFindings, partLabels, contactIssues, remainingBuilds.
+Current design (may be absent), data["steps.settle_revision.output.<name>"]: authorCode, consistencyFindings, partLabels, contactIssues, remainingBuilds.

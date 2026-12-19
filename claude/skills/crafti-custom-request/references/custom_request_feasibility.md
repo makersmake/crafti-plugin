@@ -1,6 +1,6 @@
 # custom_request: feasibility, confirm_app, reply
 
-A line `[T1]` to `[T6]` or `[T10]` stands for the text marked so in `custom_request.md`: read it there.
+A line [T1] to [T6] or [T10] stands for the text marked so in custom_request.md: read it there.
 
 ## custom_request.feasibility
 
@@ -67,7 +67,7 @@ other: no more specific code applies
 
 _Step "confirm app" of the custom-request flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
 
 ## custom_request.reply
 

@@ -48,15 +48,15 @@ Identify only the connected design components whose current box dimensions the u
 - notes: short explanation of remaining scope/unit limitations, or null.
 - clarificationResult: the complete unmodified LAST native askUser result if you asked, otherwise null. Never copy a previous node's answer into it.
 
-Current request: `data["steps.prepare_design.output.request.specificComponents"]`
+Current request: data["steps.prepare_design.output.request.specificComponents"]
 [:T1]
-Snapshot: `data["steps.measurement_context.output.snapshot"]`
-Evidence: `data["steps.capture_evidence.output.evidence"]`
+Snapshot: data["steps.measurement_context.output.snapshot"]
+Evidence: data["steps.capture_evidence.output.evidence"]
 At most ONE clarification round in this node. Ask up to five related target questions in that round.
 
 The result's pictures are this step's pictures (steps.capture_evidence.artifacts.frontRight, steps.capture_evidence.artifacts.backLeft, steps.capture_evidence.artifacts.top), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
 ## get_parts_list_dimensions.choose_output
 
@@ -69,11 +69,11 @@ Chat returns the list directly. Offer the PDF option in Crafti.
 _Step "Resolve requested components after a scene change" of the get-parts-list-dimensions flow._
 
 [T1]
-Snapshot: `data["steps.recheck_scene.output.snapshot"]`
-Evidence: `data["steps.retry_evidence.output.evidence"]`
-Previous resolution and settled answer (from the old snapshot): `data["steps.recheck_scene.output.previous"]`
+Snapshot: data["steps.recheck_scene.output.snapshot"]
+Evidence: data["steps.retry_evidence.output.evidence"]
+Previous resolution and settled answer (from the old snapshot): data["steps.recheck_scene.output.previous"]
 At most ONE clarification round; the earlier node may already have asked once.
 
 The result's pictures are this step's pictures (steps.retry_evidence.artifacts.frontRight, steps.retry_evidence.artifacts.backLeft, steps.retry_evidence.artifacts.top), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.

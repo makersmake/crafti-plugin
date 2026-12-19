@@ -2,25 +2,25 @@
 
 ## cut_plan.keep
 
-The text of this phase is in `crafti-make-cut/SKILL.md`, under the same name: read it there.
+The text of this phase is in crafti-make-cut/SKILL.md, under the same name: read it there.
 
 ## cut_plan.plan
 
 _Step "Plan the cut" of the make-cut-plan flow._
 
 Plan cuts for Crafty's Cut tool on ONE existing part (lumber, a board or a tube). Never change the design: return cut requests, a question, or out of scope; the flow checks, previews, applies and measures them.
-REQUEST: `data["inputs.intent"]`
-PART ID: `data["inputs.partId"]`
+REQUEST: data["inputs.intent"]
+PART ID: data["inputs.partId"]
 FACTS (measured; they are primary):
-`data["steps.read.output.facts"]`
-`data["steps.keep-fixed.output.note"]`
-`data["steps.read.output.pictureNote"]`
-EARLIER ROUNDS, oldest first; deal with every one (kinds: [Cut fields]): `data["inputs.feedback"]`.
+data["steps.read.output.facts"]
+data["steps.keep-fixed.output.note"]
+data["steps.read.output.pictureNote"]
+EARLIER ROUNDS, oldest first; deal with every one (kinds: [Cut fields]): data["inputs.feedback"].
 
-PREVIOUS PLAN (what was shown or tried last, or null): `data["inputs.priorPlan"]`
-`data["steps.read.output.askNote"]`
+PREVIOUS PLAN (what was shown or tried last, or null): data["inputs.priorPlan"]
+data["steps.read.output.askNote"]
 
-A name in square brackets is a block of formats in the `answer` field description of `crafti_make_cut`: read it there.
+A name in square brackets is a block of formats in the "answer" field description of crafti_make_cut: read it there.
 HOW THE CUT TOOL WORKS, its faces and frames: [Cut tool]
 - Place every outline from the landmarks, never from a guess about which way an axis points.
 
@@ -77,16 +77,16 @@ The form of a cut and its fields: [Cut fields].
 
 The result's pictures are this step's pictures (steps.read.artifacts.faces), in that order.
 
-Asking the person, the app's operations, `clarificationResult`: crafti-shared-phases, **Asking the person from a phase**.
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
 ## cut_plan.ask
 
 _Step "Ask which reading" of the make-cut-plan flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
 
 ## cut_plan.confirm
 
 _Step "Apply this cut, or change it" of the make-cut-plan flow._
 
-Crafti shows this prepared question itself (phase `question`); answer with the person's choice.
+Crafti shows this prepared question itself (phase "question"); answer with the person's choice.
