@@ -56,7 +56,7 @@ _Step "Repair the action" of the custom-request-action flow._
 [T7]
 REQUEST: data value inputs.requestText
 [T8]
-One repair only. Repair the original draft using exact deterministic diagnostics; do not expand scope or capabilities. Fix each diagnostic with the grammar above; never move code into another kind of function to get around a rule.
+One repair only. Repair the original draft using exact deterministic diagnostics; do not expand scope or capabilities. Fix each diagnostic with the grammar above; never move code into an async or generator function to get around a rule.
 ORIGINAL: data value steps.check.output.draft
 DIAGNOSTICS: data value steps.check.output
 [T3]
