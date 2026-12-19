@@ -20,7 +20,7 @@ What it covers and the fields of its first step: the tool's own description and 
 
 **Task, criteria and answer format**:
 
-This design already has a saved Assembly Guide. Ask exactly once, with exactly one question, by sending "answer" = {"questions":[…]}. Question id: assembly_guide. Question: "An Assembly Guide already exists for this design. Would you like to view the current guide or generate a new one?" Provide exactly these two options in this order:
+This design already has a saved Assembly Guide. Ask exactly once, with exactly one question, by sending "answer" as {"questions":[…]}. Question id: assembly_guide. Question: "An Assembly Guide already exists for this design. Would you like to view the current guide or generate a new one?" Provide exactly these two options in this order:
 - {id:"view_current",label:"View current guide",description:"Open the saved guide without regenerating. It may not reflect recent design changes."}
 - {id:"generate_new",label:"Generate new guide",description:"Create and save a fresh guide for the current design."}
 

@@ -162,7 +162,7 @@ Read Shared core above first.
 Existing component: data["steps.materialize_round.output.reference.existingSource"].
 Earlier rounds: data["inputs.historyText"].
 Previous candidate, data["steps.materialize_round.output.decision.<name>"]: referenceId, authorCode, reviewSummary, questionContext, partLabels, contactIssues, reviewResult. The user saw its front-right and back-left thumbnails before answering the confirmation question. Resolve any unintended floating or disconnected parts in contactIssues while applying the requested changes.
-The user has already seen the previous candidate; apply exactly the changes they describe and preserve everything else, including all explicit requirements from the original request. Do not invent new requirements or redesign unrelated parts. Keep or repair the physical interfaces required by the revised layout. Check the revised build's pictures before answering. The next node shows your updated thumbnails to the user for confirmation.
+The user has already seen the previous candidate; apply exactly the changes they describe and preserve everything else, including all explicit requirements from the original request. Do not invent new requirements or redesign unrelated parts. Keep or repair the physical interfaces required by the revised layout. Check the revised build's pictures before answering. The next step shows your updated thumbnails to the user for confirmation.
 Revision fidelity and support integrity:
 - User refers to numbered parts from the preview: resolve each number through the supplied 1..N preview label map instead of guessing.
 - Propagate dimensional or positional changes through all coupled, mating and supported parts of the assembly so interfaces remain aligned and closed.

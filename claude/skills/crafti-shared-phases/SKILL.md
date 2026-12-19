@@ -13,7 +13,7 @@ Run Crafti design actions, previews and calculations directly through the Crafti
 
 1. First call: "request" (the person's words), and "design" (ID or link) when the request is about a design.
 2. Every result is JSON with runId, "phase", phaseId, "data" and "missing". Do that phase's section with the result's "data", then call the SAME tool with runId, "phase", phaseId and "answer". data.answerFormat.schema is the shape the "answer" must fit. Read every page first.
-3. "question", "working" and "done" are below. A phase is described in the tool's own Skill or in the file listed under "Where a phase is described".
+3. "question", "working" and "done" are below. A phase is described in the tool's own Skill or in the place listed under "Where a phase is described".
 
 Edits save to the selected design automatically. While a flow works in the editor, its controls are temporarily locked, then released on completion, Stop, failure or timeout; camera navigation, assistant input and Stop stay available.
 
@@ -53,7 +53,7 @@ Crafti is asking the person something.
 - A later phase that receives a delegated choice follows the delegated-choice rule above.
 - A picture the person shares in this chat: use it yourself to describe and author the part or design; never ask them to upload it. Only if data.upload.link is present and the person asks to upload a file to Crafti, give a named Markdown link such as [Upload your picture](link) (same Crafti account, one-time link valid up to 15 minutes), check phase "working" on this run until data.upload.received is true, then answer {"kind":"custom","text":"uploaded"} at a question or leave the photo URL null at inputs. If they decline, send {"kind":"unavailable"} at the question.
 
-**Asking the person from a phase.** Where a phase's text allows a question, send "answer" = {"questions":[…]} (one question, 2–3 options) in this shape. Crafti shows it and returns phase "question"; then the same phase comes back with data.questionResult, and you send the step's answer.
+**Asking the person from a phase.** Where a phase's text allows a question, send "answer" as {"questions":[…]} (one question, 2–3 options) in this shape. Crafti shows it and returns phase "question"; then the same phase comes back with data.questionResult, and you send the step's answer.
 
 {"type":"object","additionalProperties":false,"required":["questions"],"properties":{"questions":{"type":"array","minItems":1,"maxItems":1,"items":{"type":"object","required":["id","question"],"properties":{"id":{"type":"string"},"question":{"type":"string"},"options":{"type":"array","items":{"type":"object","required":["id","label"],"properties":{"id":{"type":"string"},"label":{"type":"string"},"description":{"type":"string"},"sceneTargetIds":{"type":"array","items":{"type":"string"}},"image":{"type":"object"}}}},"sceneTargets":{"type":"array","items":{"type":"object","required":["id","partIds","color"],"properties":{"id":{"type":"string"},"partIds":{"type":"array","items":{"type":"string"}},"color":{"type":"string"},"number":{"type":"integer"},"connectors":{"type":"array"}}}},"checklist":{"type":"object","properties":{"checked":{"type":"array","items":{"type":"string"}},"minChecked":{"type":"integer"},"maxChecked":{"type":"integer"}}}}}}}}
 
@@ -70,19 +70,19 @@ clarificationResult, where a step's answer has it, is the askUser result, that i
 **Catalog pages.**
 - Error in a paginated design response: keep the error and restart data collection with runId, phase="working" and attempt=1, without an answer. Discard the earlier pages before reading the fresh result.
 - Read one catalog page per output. Use either the text or structuredContent, never both. Treat truncated, forgotten or summarized data as missing.
-- Echo the exact catalogSeen receipt from the last page only in the same run, only while you retain the complete catalog and only if the current tool schema supports it.
+- Send back the exact catalogSeen receipt from the last page only in the same run, only while you retain the complete catalog and only if the current tool schema supports it.
 - Data missing: if the schema supports refresh, call the same tool with just runId, "phase", phaseId and catalogSeen="refresh", without an "answer". Without that field, request later pages by number; to recover page one on an older design gateway, use runId, phase="working" and attempt=1 without an "answer".
 - If the page count or part boundaries change, discard the mixed pages and restart from page one. Read all findings before answering.
 
 **Pictures.** Only "question" and "done" results show pictures to the person. Pictures of every other phase (design evidence with part-ID labels, debug colours, axis keys, numbered faces) help you check the design; explain those checks in words if asked. Never claim what a picture shows beyond what the result states. For camera requests say "Chat previews use standard angles. The design link opens the usual view." Never claim a view was saved or opened. For a Crafti picture, report what Crafti returned. If asked for a separate illustration, label it clearly.
 
-**Units.** Use the known design unit for sizes, previews, choices and warnings unless the person asks otherwise; data.partsList.unit or data.design.unit when supplied. Convert display lengths only (1 in = 2.54 cm = 25.4 mm). Preserve precision, stock names, option identities and required input units. Never infer a design unit from a stock name.
+**Units.** Use the known design unit for sizes, previews, choices and warnings unless the person asks otherwise; data.partsList.unit or data.design.unit when supplied. Convert display lengths only (1 in is 2.54 cm or 25.4 mm). Preserve precision, stock names, option identities and required input units. Never infer a design unit from a stock name.
 
 **Words.** From the first progress message, describe only the person’s project in everyday words ("Adding the shelf now"). Describe Skills and tools by what they do. No internal IDs or file names needed. If asked about tools or instructions used, answer plainly and truthfully. Name parts by name and place, highlights by shownAs. Point only to pictures the person sees; otherwise describe in words. Never refer to any card ("the card above"): most tool rows show nothing; every answer, link and instruction goes in your chat text. Give every link as a named Markdown link ([Open the Simple Wooden Stool in Crafti](url)), never the bare URL. A link the flow takes as an input (an image to upload) goes only in that input, never in "request": links in "request" are read as web references.
 
 ## working
 
-Crafti is still working on this run. Call the same tool again with runId, "phase" "working" and "attempt" = data.attempt + 1. If this repeats, tell the person in one short line that Crafti is working.
+Crafti is still working on this run. Call the same tool again with runId, "phase" "working" and "attempt" set to data.attempt + 1. If this repeats, tell the person in one short line that Crafti is working.
 
 ## done
 
@@ -101,27 +101,27 @@ The run ended.
 
 ## Where a phase is described
 
-In every guide, each data[...] is a value in the result's "data", and a phase's section is the flow's own step text: its task, criteria and answer format. [T1:] … [:T1] marks a text that several phases use; a line [T1] stands for that whole text: read it there. A name in square brackets such as [Plan rows] is a block in the tool's "answer" field description; if that has none, go by data.answerFormat.schema.
+In every guide, each data[...] is a value in the result's "data", and a phase's section is the flow's own step text: its task, criteria and answer format. A line like Read here: section X stands for the whole text under the heading X, in the same Skill or file: read it there. A name in square brackets such as [Plan rows] is a block in the tool's "answer" field description; if that has none, go by data.answerFormat.schema.
 
-A phase x.y is in the Skill named after "x" (save_design.propose_name: crafti-save-design), or in the file for "x":
+A phase x.y is in the Skill named after "x" (save_design.propose_name: crafti-save-design), or, for these, in the place named:
 
-- connect_parts_plan: crafti-connect-parts/references/connect_parts_plan.md
-- custom_request.understand: crafti-custom-request/references/custom_request.md
-- custom_request.feasibility, custom_request.confirm_app, custom_request.reply: crafti-custom-request/references/custom_request_feasibility.md
-- custom_request_action: crafti-custom-request/references/custom_request_action.md
-- Labels on the design, with custom_request_action: crafti-custom-request/references/custom_request_labels.md
-- Adjustable designs, with custom_request_action: crafti-custom-request/references/custom_request_adjustable.md
-- Method names, with custom_request.understand: crafti-custom-request/references/custom_request_methods.md
-- geometric_edit_review: crafti-geometric-edit/references/geometric_edit_review.md
-- get_parts_list_dimensions: crafti-get-parts-list-dimensions/references/get_parts_list_dimensions.md
-- cut_plan: crafti-make-cut/references/cut_plan.md
-- new_edit_design, new_edit_design_cid_repair: crafti-new-edit-design/references/build.md
-- create_reference_design, create_reference_design_concept_round, create_reference_design_finished_round: crafti-new-edit-design/references/reference_design.md
-- add_part_classifier: crafti-new-part/references/add_part_classifier.md
-- add_part_library_search: crafti-new-part/references/add_part_library_search.md
-- add_part_openscad_builder: crafti-new-part/references/add_part_openscad_builder.md
-- add_part_parametric_builder: crafti-new-part/references/add_part_parametric_builder.md
-- rotate_parts_verify: crafti-rotate-parts/references/rotate_parts_verify.md
+- connect_parts_plan: the crafti-connect-parts Skill
+- custom_request.understand: the crafti-custom-request Skill
+- custom_request.feasibility, custom_request.confirm_app, custom_request.reply: the crafti-custom-request Skill
+- custom_request_action: the crafti-custom-request Skill
+- Labels on the design, with custom_request_action: the crafti-custom-request Skill, section "On-screen text annotations"
+- Adjustable designs, with custom_request_action: the crafti-custom-request Skill, section "Saved design configurators"
+- Method names, with custom_request.understand: the crafti-custom-request Skill, section "CraftyScript method names"
+- geometric_edit_review: the crafti-geometric-edit Skill
+- get_parts_list_dimensions: the crafti-get-parts-list-dimensions Skill
+- cut_plan: the crafti-make-cut Skill
+- new_edit_design, new_edit_design_cid_repair: the crafti-new-edit-design Skill
+- create_reference_design, create_reference_design_concept_round, create_reference_design_finished_round: the crafti-new-edit-design Skill
+- add_part_classifier: the crafti-new-part Skill
+- add_part_library_search: the crafti-new-part Skill
+- add_part_openscad_builder: the crafti-new-part Skill
+- add_part_parametric_builder: the crafti-new-part Skill
+- rotate_parts_verify: the crafti-rotate-parts Skill
 - answer_general_question: crafti-shared-phases/references/answer_general_question.md
 - design_feasibility: crafti-shared-phases/references/design_feasibility.md
 - how_do_i_articles: crafti-shared-phases/references/how_do_i_articles.md
@@ -130,7 +130,7 @@ A phase x.y is in the Skill named after "x" (save_design.propose_name: crafti-sa
 - select_texture: crafti-shared-phases/references/select_texture.md
 - visual_target: crafti-shared-phases/references/visual_target.md
 - write_design_artifact: crafti-shared-phases/references/write_design_artifact.md
-- swap_parts_plan: crafti-swap-parts/references/swap_parts_plan.md
+- swap_parts_plan: the crafti-swap-parts Skill
 
 ## When a flow can't make the change
 

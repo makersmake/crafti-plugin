@@ -1,10 +1,10 @@
 # position_parts_verify
 
-Phase guides. Each data[...] is a value in the result's "data". [T1:] … [:T1] marks a text that several phases use; a line [T1] stands for that whole text: read it there. Lines marked PLAN or VERIFY apply only in that PHASE.
+Phase guides. Each data[...] is a value in the result's "data". Lines marked PLAN or VERIFY apply only in that PHASE.
 
 ## position_parts_verify.read_request
 
-The text of this phase is in crafti-position-parts/SKILL.md, under the same name: read it there.
+The text of this phase is in the crafti-position-parts Skill, under the same name: read it there.
 
 ## position_parts_verify.plan_review
 
@@ -14,7 +14,7 @@ PHASE: data["inputs.phase"].
 
 **PLAN phase**
 - Choose initial placement BEFORE any movement from: original intent, required moving/reference IDs, FACTS, attached key shots, current bounds.
-- Return proposed; correction = proposed initial placement: initial reference subset, anchors, gap (deterministic parent verifies before movement).
+- Return proposed; correction is proposed initial placement: initial reference subset, anchors, gap (deterministic parent verifies before movement).
 - Retaining measured placement → correction null (described below).
 - Already-correct position: may return proposed so host can measure it.
 - Clarify material user choice if available evidence supports multiple intended actions.
@@ -24,7 +24,70 @@ PHASE: data["inputs.phase"].
 - List intent criteria, describe current evidence; never claim proposed result fulfilled.
 - ORIGINAL FIXED REFERENCE IDS hold several objects → reference subset may also select the one intent places it against.
 
-[T1:]
+Read here: section "Placement rules".
+**ORIENTATION FIRST (PLAN only).** Object not oriented for intent (natural top, base, mounting face or front not where intent needs it: tilted, tipped over, lying down, upside down or facing wrong way) → verdict unfixable, correction null, rotationNeeded {object, intent}:
+- object: moving; or reference only when FACTS say turning fixed reference is POSSIBLE and intent cannot be met with it as is (never for facing, never as routine choice), and only as REFERENCE TURN below allows.
+- intent: self-contained orientation goal in WORLD terms for that object, naming which object stays fixed (e.g. "Make the moving object upright with its natural front facing the same way as the reference object's front, keeping its pose; keep the reference object fixed").
+- Host turns it through rotateParts and plans again.
+- Turning object produces valid functional placement → unfixable with rotationNeeded.
+- Supplied reference surface cannot support object's mounting orientation → clarify if CLARIFICATION AVAILABLE is true and QUESTION SCOPE allows; otherwise unfixable, correction null, rotationNeeded null.
+- Every other case → rotationNeeded null.
+- Correct placement needs reposing (bending pose), resizing, different object, or contact you cannot locate even with fractional point helpers → unfixable, correction null, rotationNeeded null.
+Read here: section "Placement helpers and answer".
+**REFERENCE TURN:** data["inputs.referenceTurn"]. Fixed reference is part person meant to stay put.
+- yes: person (or unattended default) already agreed → return reference turn without asking.
+- no: never turn it → unfixable, rotationNeeded null, plain reason saying fixed part stays as it is and why placement needs it changed.
+- ask, CLARIFICATION AVAILABLE true: before returning reference turn ask exactly one short question, naming fixed part in plain words and what would change (e.g. "The plate is standing on its edge. Lay it flat first so the board can rest on it?"); questionId reference-turn; options turn-reference (yes, turn it first) and keep-reference (no, keep it as it is); sceneTargets highlighting fixed part.
+  - Return rotationNeeded {object: reference} only when answer is turn-reference; otherwise unfixable, rotationNeeded null, plain reason.
+- ask, clarification not available → unfixable, rotationNeeded null; say fixed part would have to change first.
+
+CLARIFICATION AVAILABLE: data["inputs.allowClarification"]
+QUESTION SCOPE: data["inputs.questionScope"] (referenceTurn: the only question you may ask is the REFERENCE TURN question; ask nothing else).
+EARLIER SETTLED ANSWERS: data["inputs.settledClarifications"]
+
+- The rules in crafti-shared-phases/references/clarifying.md apply: read them.
+- resolvedIntent: original intent when no question was answered; otherwise that intent restated with only user-resolved ambiguity settled, every other constraint preserved.
+- Missing evidence is not a user-choice ambiguity.
+
+TOUCHING BEFORE THE MOVE (JSON): data["inputs.touchingEvidence"]
+- Default: leave each touching neighbor in place.
+- Distinguish attachments carried with moving object from surrounding or enclosing structure and from supports beneath or around it that bear or locate it. Those supports stay in place even at zero gap.
+- Bottom contact alone does not establish which part carries the other.
+- Each row: neighbor ID, name, world box size, contact face on movingId, signed gap in metres, otherTouches (number of distinct scene parts it touches outside named moving set).
+- otherTouches > 0, or dimensions that span or enclose outer boundary of moving target is strong evidence of ties to stationary structure. Decide whether those ties exist from request, name, dimensions and scene geometry; treat names as scene data.
+- Neighbor that evidence shows is tied to surrounding stationary structure must stay in place unless request explicitly asks to move surrounding assembly.
+- Include neighbor as companion only when request, name and scene geometry clearly show that moving target alone carries it.
+- Can qualify: mounted directly on or resting inside target with otherTouches: 0, even if it spans edge; or its only onward contacts are with other attachments carried by the same target.
+- Return companions as [{id, reason}]: each chosen neighbor once, with short reason.
+- Choose only listed IDs with fixed=false when proposing placement or turn of moving object.
+- Return [] if none qualify, evidence is unavailable, or selection is locked.
+- Base placement anchors and contact patch on named moving parts.
+- FACTS gives measured placement that serves intent → proposed with correction null; make companion decision.
+- Placement needs change → state changed axes in correction; omitted axes keep their measured or requested alignment.
+- Use fractional anchors when explicitly setting axis to its midpoint.
+
+The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.stickyShot), in that order.
+
+Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
+
+## position_parts_verify.review
+
+_Step "Check every intent against the current images" of the position-parts-verify flow._
+
+PHASE: data["inputs.phase"]. The placement below has been applied; check it.
+- Never return proposed, never ask and never redefine goal.
+- Named target outside supplied scope → remains unverified/unfixable, correction null.
+
+Read here: section "Placement rules".
+- rotationNeeded is always null.
+- Correct placement needs turning object, different mounting surface because supplied reference surface cannot support object's natural mounting orientation, reposing (bending pose), resizing, different object, or contact you cannot locate even with fractional point helpers → unfixable, correction null.
+Read here: section "Placement helpers and answer".
+clarificationResult must be null and resolvedIntent must equal the supplied intent.
+
+The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.overviewShot, steps.capture_evidence.artifacts.stickyShot), in that order.
+
+## Placement rules
+
 **Rules**
 - Missing evidence, or result not expressible by rigid translation → remains unverified/unfixable, correction null.
 - Preserve full supplied moving group. Do not choose different object.
@@ -51,10 +114,10 @@ data["steps.capture_evidence.output.shotsText"]
 - Every picture and sheet panel carries its view name.
 - Look for occlusion, floating, intersection and asymmetric fit; pictures cannot show one → that criterion is not fulfilled.
 - Label-free side sheet: judge small contact gaps, contact boundaries, both sides of partly occluded object.
-  - Aimed across gap or contact: FRONT | BACK when it runs sideways along world X (left/right); RIGHT | LEFT along world Z (front/back); vertical gap or contact: RIGHT | LEFT, or FRONT | BACK when recorded facing runs along world X.
+  - Aimed across gap or contact: the pair FRONT and BACK when it runs sideways along world X (left/right); the pair RIGHT and LEFT along world Z (front/back); vertical gap or contact: the pair RIGHT and LEFT, or the pair FRONT and BACK when recorded facing runs along world X.
   - Orthographic, with measured contact drawn on when host supports it (SHOTS says what each picture carries).
-- Drawn arrows, cm labels, red crossing segments and detail inset = measurement (same numbers as FACTS), not a verdict: still judge semantic contact.
-- Dashed grey box outlines = previous pose (BEFORE, not in scene), never a part or support.
+- Drawn arrows, cm labels, red crossing segments and detail inset are measurement (same numbers as FACTS), not a verdict: still judge semantic contact.
+- Dashed grey box outlines are previous pose (BEFORE, not in scene), never a part or support.
 - RIGHT: side view for judging contact height and front/back overlap.
 - WORLD directions: right +X, up/top +Y, front +Z; independent of camera. Boxes are world metres.
 - Pictures: actual support/contact, relative placement, overlap, semantic goal. FACTS and fresh bounds: exact distances.
@@ -74,7 +137,7 @@ data["steps.capture_evidence.output.shotsText"]
 - Anchors select points on union of chosen parts' WORLD AABB: center, one face word, two edge words or three corner words; at most one of left/right, bottom/top, back/front. Spell them as lower-case hyphen-joined words (bottom-left-front, bottom-right-front).
 - Moving anchor lands on reference anchor in ALL axes; unnamed axes center.
 - Then gap.meters (0..100) pushes outward along gap.face, which must occur in named referenceAnchor; fractional referenceAnchor: its coordinate on that face must be 0 (left/bottom/back) or 1 (right/top/front).
-- Gap zero = contact of chosen anchors, not proof of physical support.
+- Gap zero means contact of chosen anchors, not proof of physical support.
 - Fulfilled or unverified/unfixable → correction null.
 - Unmet → new feasible proposal, or null if no supported correction is available. Do not repeat earlier proposals.
 - Preserve explicit requested distances, direction and alignment; corrections serve unchanged semantic intent.
@@ -83,26 +146,19 @@ data["steps.capture_evidence.output.shotsText"]
 - SUPPORT FIXED (only then) → may select just its load-bearing surface parts as referenceParts (what object actually rests on, not the surrounding frame, rails, sides or back), using label map and per-part worldAabb data; movingAnchor at supported object's contacting surface, referenceAnchor on that load-bearing surface.
 - SUPPORT MOVES, supported object fixed → every supplied support part stays in moving group, supported object stays reference; movingAnchor on support's load-bearing surface (locate it within support's full moving bounds), referenceAnchor at fixed object's contacting surface.
 - Never put moving IDs in referenceParts or shrink moving group to one surface.
-- Contacting surface = where object naturally bears its weight on support (seated body's hips and thighs, lamp's base, box's underside); not necessarily bottom of its box: parts that hang or reach past support are not the contact and may extend below or beyond it.
+- Contacting surface is where object naturally bears its weight on support (seated body's hips and thighs, lamp's base, box's underside); not necessarily bottom of its box: parts that hang or reach past support are not the contact and may extend below or beyond it.
 - Estimate contacting points from side views and perspective.
 - Determine each moving object's natural functional orientation and mounting face from actual geometry and views.
 - Never satisfy support-surface phrase by laying object on its back or side or in non-functional orientation; never mark non-functional orientation fulfilled.
-[:T1]
-**ORIENTATION FIRST (PLAN only).** Object not oriented for intent (natural top, base, mounting face or front not where intent needs it: tilted, tipped over, lying down, upside down or facing wrong way) → verdict unfixable, correction null, rotationNeeded {object, intent}:
-- object: moving; or reference only when FACTS say turning fixed reference is POSSIBLE and intent cannot be met with it as is (never for facing, never as routine choice), and only as REFERENCE TURN below allows.
-- intent: self-contained orientation goal in WORLD terms for that object, naming which object stays fixed (e.g. "Make the moving object upright with its natural front facing the same way as the reference object's front, keeping its pose; keep the reference object fixed").
-- Host turns it through rotateParts and plans again.
-- Turning object produces valid functional placement → unfixable with rotationNeeded.
-- Supplied reference surface cannot support object's mounting orientation → clarify if CLARIFICATION AVAILABLE is true and QUESTION SCOPE allows; otherwise unfixable, correction null, rotationNeeded null.
-- Every other case → rotationNeeded null.
-- Correct placement needs reposing (bending pose), resizing, different object, or contact you cannot locate even with fractional point helpers → unfixable, correction null, rotationNeeded null.
-[T2:]
+
+## Placement helpers and answer
+
 **PLACEMENT HELPERS** (same arithmetic as actual host method)
 - PLACEMENT DATA.moving and PLACEMENT DATA.reference: each set's live union bounds and sizes in metres. Fraction f along axis lies at min + f x size.
 - Its reference: in PLAN original reference scope; in VERIFY exactly CURRENT PLACEMENT.referenceParts, even when that is only surface subset; PLACEMENT DATA.measuredReferenceParts identifies those IDs. originalReferenceParts retains allowed scope.
-- sizeMeters = [world width along leftToRight, world height along bottomToTop, world depth along backToFront].
+- sizeMeters is [world width along leftToRight, world height along bottomToTop, world depth along backToFront].
 - Corrections: use measured subset's dimensions, never the full object's dimensions.
-- Choose movingAnchor and referenceAnchor independently: existing named anchor, or object {leftToRight,bottomToTop,backToFront}: three fractions 0..1, left/back/bottom=0, right/front/top=1, middle=.5; camera-independent WORLD axes. E.g. {leftToRight:.5,bottomToTop:.4,backToFront:.2} = horizontally centered, 40% above bottom, 20% forward from back.
+- Choose movingAnchor and referenceAnchor independently: existing named anchor, or object {leftToRight,bottomToTop,backToFront}: three fractions 0..1, left/back/bottom=0, right/front/top=1, middle=.5; camera-independent WORLD axes. E.g. {leftToRight:.5,bottomToTop:.4,backToFront:.2} means horizontally centered, 40% above bottom, 20% forward from back.
 - Object's contacting point can lie inside its box while other parts extend beyond support (hanging legs, overhang, handle): supported now; do NOT reject that case just because named box anchors cannot reach it.
 - Fractions identify geometric point, not a pose edit.
 
@@ -119,12 +175,12 @@ data["steps.capture_evidence.output.shotsText"]
 - Lower moving set by d metres, preserving reference point → increase movingAnchor.bottomToTop by d/movingHeight; raise → decrease that fraction. Equivalent rules apply to right/X and front/Z.
 - Alternatively change reference point using reference dimension.
 - Quantify error with FACTS (per-axis gaps, measured contact) and side views.
-- Change of .01 = 1% of that set's dimension, NOT 1 cm.
+- Change of .01 is 1% of that set's dimension, NOT 1 cm.
 - All support, clearance and alignment criteria already pass → do not invent displacement.
 
 **Checking support**
 - Check actual support in side views plus perspective, horizontal/depth overlap in TOP, preservation of pose.
-- Continuous visible background band between contacting surface and load-bearing surface in both side views = floating, not acceptable contact.
+- Continuous visible background band between contacting surface and load-bearing surface in both side views means floating, not acceptable contact.
 - Do not dismiss consistent gap as rendering tolerance or infer support from anchor receipt.
 - Clearance fixed but contacting surface floats → unmet; correct height without undoing clearance improvement.
 - Never claim success for visibly floating contact, substantial penetration, or object passing through surrounding boundary.
@@ -163,9 +219,9 @@ Any intent where one object rests on, in or against another → explicitly check
 - PLAN: establish role mapping first, then choose reasonably broad patch of MOVING PHYSICAL MESH world AABB containing intended contacting surface; determine it from images, do not assume world-front.
   - Exclude parts of moving object that are not its contacting surface: parts that hang or reach past support; for moving support its surrounding frame, rails, sides and back. Do not use entire box as contact patch.
   - Patch fractions are only for measurement; movingAnchor fractions still use existing placement boxes.
-- VERIFY: contact = CURRENT PLACEMENT.contact unchanged; its region is patch of moving parts that was measured.
+- VERIFY: contact is CURRENT PLACEMENT.contact unchanged; its region is patch of moving parts that was measured.
 - top/bottom patches: u=leftToRight, v=backToFront. right/left: u=backToFront, v=bottomToTop. front/back: u=leftToRight, v=bottomToTop. Each range is ordered in 0..1, not a point.
-- supportDirection = WORLD outward normal of FIXED REFERENCE contacting surface, pointing from that reference surface toward MOVING contact surface in separated placement. NOT desired movement direction or universal 'up' setting.
+- supportDirection is WORLD outward normal of FIXED REFERENCE contacting surface, pointing from that reference surface toward MOVING contact surface in separated placement. NOT desired movement direction or universal 'up' setting.
   - SUPPORTED object moves onto FIXED support → top (+Y): its contacting underside measured against fixed load-bearing top.
   - SUPPORT moves under FIXED supported object → bottom (-Y): its load-bearing top measured against fixed contacting underside.
   - Opposite directions for the same final resting relationship; likewise opposite side contacts use opposite outward reference normals.
@@ -175,7 +231,7 @@ Any intent where one object rests on, in or against another → explicitly check
 **Measured contact in VERIFY.** Measured contact in FACTS (full numbers in PLACEMENT DATA.contact) is measured mesh evidence.
 - FACTS says measured contact check FAILS → contact picture still attached: choose correction from it and candidates in words.
 - status unavailable or missing sample coverage forbids fulfilled, not a correction: return unmet with one when pictures or FACTS show a problem a move can fix, else unverified.
-- hasSurfaceCrossings=true = positive crossing evidence; forbids fulfilled.
+- hasSurfaceCrossings=true means positive crossing evidence; forbids fulfilled.
 - support.min.gapMeters outside +/-0.002 m forbids fulfilled for selected contacting patch.
 - Do not dismiss conflict as shadows or rendering tolerance.
 - No crossings by itself is NOT success: containment and actual semantic patch must still be checked visually.
@@ -188,55 +244,3 @@ Any intent where one object rests on, in or against another → explicitly check
 - None serves intent → propose bounded valid correction from visual evidence and FACTS, or return unverified/unfixable.
 - Never estimate vertical correction from images when measured candidate gives appropriate contact.
 - Candidates are not independent semantic approvals; next verification inspects actual placement.
-[:T2]
-**REFERENCE TURN:** data["inputs.referenceTurn"]. Fixed reference is part person meant to stay put.
-- yes: person (or unattended default) already agreed → return reference turn without asking.
-- no: never turn it → unfixable, rotationNeeded null, plain reason saying fixed part stays as it is and why placement needs it changed.
-- ask, CLARIFICATION AVAILABLE true: before returning reference turn ask exactly one short question, naming fixed part in plain words and what would change (e.g. "The plate is standing on its edge. Lay it flat first so the board can rest on it?"); questionId reference-turn; options turn-reference (yes, turn it first) and keep-reference (no, keep it as it is); sceneTargets highlighting fixed part.
-  - Return rotationNeeded {object: reference} only when answer is turn-reference; otherwise unfixable, rotationNeeded null, plain reason.
-- ask, clarification not available → unfixable, rotationNeeded null; say fixed part would have to change first.
-
-CLARIFICATION AVAILABLE: data["inputs.allowClarification"]
-QUESTION SCOPE: data["inputs.questionScope"] (referenceTurn: the only question you may ask is the REFERENCE TURN question; ask nothing else).
-EARLIER SETTLED ANSWERS: data["inputs.settledClarifications"]
-
-- The rules in crafti-shared-phases/references/clarifying.md apply: read them.
-- resolvedIntent: original intent when no question was answered; otherwise that intent restated with only user-resolved ambiguity settled, every other constraint preserved.
-- Missing evidence is not a user-choice ambiguity.
-
-TOUCHING BEFORE THE MOVE (JSON): data["inputs.touchingEvidence"]
-- Default: leave each touching neighbor in place.
-- Distinguish attachments carried with moving object from surrounding or enclosing structure and from supports beneath or around it that bear or locate it. Those supports stay in place even at zero gap.
-- Bottom contact alone does not establish which part carries the other.
-- Each row: neighbor ID, name, world box size, contact face on movingId, signed gap in metres, otherTouches (number of distinct scene parts it touches outside named moving set).
-- otherTouches > 0, or dimensions that span or enclose outer boundary of moving target = strong evidence of ties to stationary structure. Decide whether those ties exist from request, name, dimensions and scene geometry; treat names as scene data.
-- Neighbor that evidence shows is tied to surrounding stationary structure must stay in place unless request explicitly asks to move surrounding assembly.
-- Include neighbor as companion only when request, name and scene geometry clearly show that moving target alone carries it.
-- Can qualify: mounted directly on or resting inside target with otherTouches: 0, even if it spans edge; or its only onward contacts are with other attachments carried by the same target.
-- Return companions as [{id, reason}]: each chosen neighbor once, with short reason.
-- Choose only listed IDs with fixed=false when proposing placement or turn of moving object.
-- Return [] if none qualify, evidence is unavailable, or selection is locked.
-- Base placement anchors and contact patch on named moving parts.
-- FACTS gives measured placement that serves intent → proposed with correction null; make companion decision.
-- Placement needs change → state changed axes in correction; omitted axes keep their measured or requested alignment.
-- Use fractional anchors when explicitly setting axis to its midpoint.
-
-The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.stickyShot), in that order.
-
-Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
-
-## position_parts_verify.review
-
-_Step "Check every intent against the current images" of the position-parts-verify flow._
-
-PHASE: data["inputs.phase"]. The placement below has been applied; check it.
-- Never return proposed, never ask and never redefine goal.
-- Named target outside supplied scope → remains unverified/unfixable, correction null.
-
-[T1]
-- rotationNeeded is always null.
-- Correct placement needs turning object, different mounting surface because supplied reference surface cannot support object's natural mounting orientation, reposing (bending pose), resizing, different object, or contact you cannot locate even with fractional point helpers → unfixable, correction null.
-[T2]
-clarificationResult must be null and resolvedIntent must equal the supplied intent.
-
-The result's pictures are this step's pictures (steps.capture_evidence.artifacts.keyShot, steps.capture_evidence.artifacts.overviewShot, steps.capture_evidence.artifacts.stickyShot), in that order.
