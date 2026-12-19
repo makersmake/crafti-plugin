@@ -11,7 +11,7 @@ What it covers and the fields of its first step: the tool's own description and 
 
 For new designs and saved redesigns, use crafti_new_edit_design with the phases below. Keep concept review on. Give data.design.url only for a confirmed save.
 
-If offered, send "smallReplies: true" on every call. Read all MCP pages before answering, echoing pageSet. Work directly from the MCP responses. Echo catalogSeen while retained. For missing evidence send catalogSeen: "refresh" without answering. Use its own pageSet, then drop both. “Same evidence as” copies all fields except the candidate ID.
+If offered, send smallReplies: true on every call. Read all MCP pages before answering, echoing pageSet. Work directly from the MCP responses. Echo catalogSeen while retained. For missing evidence send catalogSeen: "refresh" without answering. Use its own pageSet, then drop both. “Same evidence as” copies all fields except the candidate ID.
 
 ## Previews, approval and publishing
 
