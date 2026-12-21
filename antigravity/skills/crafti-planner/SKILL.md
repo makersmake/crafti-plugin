@@ -11,7 +11,7 @@ Run Crafti design actions, previews and calculations directly through the Crafti
 
 There is no planner tool: this Skill is the Planner. Each Crafti tool runs ONE flow on ONE design, from the first call (`request`, `design`) to phase `done`. Before the first call, also read crafti-shared-phases: its rules apply to every tool.
 
-When a Crafti result waits for the person, say Crafti keeps the session open for up to 30 minutes (until openUntil) and the unfinished design is not kept after that.
+When a Crafti result waits for the person in an open session, say Crafti keeps it open for up to 30 minutes (give the openUntil time) and the unfinished design is not kept after that.
 
 ## Routing
 

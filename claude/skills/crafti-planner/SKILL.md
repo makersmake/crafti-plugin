@@ -11,7 +11,7 @@ Claude app only, and ONLY if the person explicitly says they use a Team or Enter
 
 There is no planner tool: this Skill is the Planner. Run Crafti design actions and previews directly through the Crafti MCP tools. Each tool runs ONE flow on ONE design, from the first call ("request", "design") to phase "done". Before the first call, also read crafti-shared-phases: its rules apply to every tool.
 
-When a Crafti result waits for the person, say Crafti keeps the session open for up to 30 minutes (until openUntil) and the unfinished design is not kept after that.
+When a Crafti result waits for the person in an open session, say Crafti keeps it open for up to 30 minutes (give the openUntil time) and the unfinished design is not kept after that.
 
 ## Routing
 
