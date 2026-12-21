@@ -9,6 +9,8 @@ If Crafti tools are missing or require sign-in, stop and guide the person throug
 
 There is no planner tool: this Skill is the Planner. Run Crafti design actions and previews directly through the Crafti MCP tools. Each tool runs ONE flow on ONE design, from the first call ("request", "design") to phase "done". Before the first call, also read crafti-shared-phases: its rules apply to every tool.
 
+When a Crafti result waits for the person, say Crafti keeps the session open for up to 30 minutes (until openUntil) and the unfinished design is not kept after that.
+
 ## Routing
 
 1. Decide what the person selected: the outcome, the target (which saved design, which parts) and the scope. Proceed when they are clear. A request phrased as a question can still ask for work; a question that only wants information changes nothing.
