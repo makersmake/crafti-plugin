@@ -1,6 +1,6 @@
 ---
 name: crafti-planner
-description: Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). Before replying, check for Crafti tools. If missing, read this Skill and give its sign-in message. New design or redesign → crafti_new_edit_design. Run Crafti design actions and previews directly through the Crafti MCP tools. Start any Crafti project or change here. Pick the right tool to design or build something involving 3D designs, parts, edits, labels, parts lists or assembly guides, or a question about using Crafti. Run multiple changes in order. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
+description: Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). Before replying, check for Crafti tools. If missing, read this Skill and give its sign-in message. New whole design → crafti_draft_design when listed, otherwise crafti_new_edit_design; saved redesign → crafti_new_edit_design. Run Crafti design actions and previews directly through the Crafti MCP tools. Start any Crafti project or change here. Pick the right tool to design or build something involving 3D designs, parts, edits, labels, parts lists or assembly guides, or a question about using Crafti. Run multiple changes in order. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
 ---
 
 If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type /mcp and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
@@ -15,7 +15,7 @@ There is no planner tool: this Skill is the Planner. Run Crafti design actions a
 
 1. Decide what the person selected: the outcome, the target (which saved design, which parts) and the scope. Proceed when they are clear. A request phrased as a question can still ask for work; a question that only wants information changes nothing.
 2. Prefer the dedicated flow tool whose description covers the work; the rest goes to the tool named under "Between the tools". The catch-all (custom request) takes only what no dedicated tool covers.
-3. Pictured part ("make this part", "make me this") → crafti_new_part (referenceImageChoice false); scene/furniture ("a design like this", "build me this"), new designs and saved redesigns → crafti_new_edit_design. Use chat pictures; no upload. Set smallReplies=true only if offered. A new design needs no saved design: don't list designs or ask which one, even for an unsaved draft. Moving, turning, joining, resizing or recoloring parts a design already has is not a redesign, even together: run the tool for each. Never force such work into a tool that does not cover it.
+3. Pictured part ("make this part", "make me this") → crafti_new_part (referenceImageChoice false); scene/furniture ("a design like this", "build me this") or any new whole design → crafti_draft_design when it is listed, otherwise crafti_new_edit_design. Saved redesigns → crafti_new_edit_design with the saved design ID or link. Use chat pictures; no upload. Set smallReplies=true only if offered. A new design needs no saved design: don't list designs or ask which one, even for an unsaved draft. Moving, turning, joining, resizing or recoloring parts a design already has is not a redesign, even together: run the tool for each. Never force such work into a tool that does not cover it.
 4. Ask the person yourself only when two or more materially different readings remain about WHICH tool fits (a different kind of change), or when the request leaves open how much to change or make: undo the whole last change or fix only the unwanted part; one piece alone, or as part of the larger design discussed earlier. One short question with two or three concrete choices, then start the matching tool.
    - Never ask or decide yourself which part, end, face, side or amount is meant: the flows ask that with their own pictures. Ambiguous parts: give the flow the candidates (its "clarification" input, or the parts in words). Relay a flow's "question" (crafti-shared-phases) and never pick an option for the person.
    - The same holds for where a part goes, which side, which way and every other preference the request does not settle: ask the person, or leave it to the flow's question, instead of choosing it in a phase answer.
@@ -95,23 +95,23 @@ Not covered by a tool (its description says so) → the tool that takes over:
 - labels, highlights, text dimensions or drawings shown on the 3D design; configurator controls; questions about selected parts; scene actions, app usage or unavailable features no dedicated flow covers → crafti_custom_request
 - a material or finish → crafti_texture_parts; a bare color word → crafti_color_parts
 - only seeing past parts from a viewpoint → crafti_set_camera_design_view
-- an assembly, or many joints that must fit together → crafti_new_edit_design
+- an assembly, or many joints that must fit together → new whole design route (item 3), or crafti_new_edit_design for a saved redesign
 - near, beside or on top, no joint → crafti_position_parts
 - a new part joined in one step → crafti_new_part (connectTo)
 - anything a dedicated flow covers as a whole → that flow; otherwise crafti_custom_request, including "how do I" phrasing
 - copies within one design → crafti_duplicate_parts
 - several copies in a row or scattered → crafti_repeat_pattern; one copy with a given shift → crafti_duplicate_parts
-- members added, removed or rearranged → crafti_new_edit_design with targetComponent
-- an assembly guide with no design yet → crafti_new_edit_design first
+- members added, removed or rearranged in a saved design → crafti_new_edit_design with targetComponent
+- an assembly guide with no design yet → new whole design route (item 3) first
 - a move or spacing without a length change → crafti_position_parts
 - one part's size with nothing else following → crafti_set_dimensions; joints that should stay together → crafti_geometric_edit
 - a how-to where the model should change ("just do it for me") → crafti_new_part or the edit flow
 - a cut that makes a part shorter or longer → crafti_set_dimensions or crafti_geometric_edit
-- building with angled or notched members → crafti_new_edit_design
+- building with angled or notched members → new whole design route (item 3), or crafti_new_edit_design for a saved redesign
 - a place relative to another object → crafti_position_parts; no other object as the reference → crafti_move_parts
 - resizing → crafti_geometric_edit or crafti_set_dimensions; joining, or reconnecting opened joints → crafti_connect_parts; moving or placing → crafti_move_parts or crafti_position_parts
 - turning, tilting, standing up → crafti_rotate_parts first
-- one added part, even if it must fit or attach → crafti_new_part; several joined parts → crafti_new_edit_design
+- one added part, even if it must fit or attach → crafti_new_part; several joined parts → new whole design route (item 3), or crafti_new_edit_design for a saved redesign
 - removed parts with something built or reshaped in their place → crafti_new_edit_design; with another catalog type → crafti_swap_parts
 - a fitting's size → crafti_swap_parts
 - part finishes → crafti_texture_parts; the camera → crafti_set_camera_design_view

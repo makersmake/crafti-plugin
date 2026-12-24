@@ -1,6 +1,6 @@
 ---
 name: crafti-new-edit-design
-description: Create a new 3D design, or redesign one you have. Has each phase's task, criteria and answer format for the crafti_new_edit_design tool. Use whenever a crafti_new_edit_design result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
+description: Redesign a saved 3D design, or create a new whole design via crafti_draft_design when listed (otherwise crafti_new_edit_design). Has the design phase tasks, criteria and answer formats. Use whenever a crafti_new_edit_design result names a phase, or a result of another Crafti tool names one of this Skill's phases. For a new Crafti request, use crafti-planner first; it picks the tool.
 ---
 
 Read crafti-shared-phases first: its rules, how a run goes and "Choosing inputs" apply here. Crafti tools missing or not connected: stop and follow the top of the crafti-planner Skill first.
@@ -9,7 +9,7 @@ What it covers and the fields of its first step: the tool's own description and 
 
 # newEditDesign (crafti_new_edit_design)
 
-For new designs and saved redesigns, use crafti_new_edit_design with the phases below. Keep concept review on. Give the data value design url only for a confirmed save.
+For a new whole design, use crafti_draft_design when listed, otherwise crafti_new_edit_design. For saved redesigns, use crafti_new_edit_design with the saved design ID or link. The phases below apply to both routes. Keep concept review on. Give the data value design url only for a confirmed save.
 
 If offered, send smallReplies: true on every call. Read all MCP pages before answering, sending back pageSet. Work directly from the MCP responses. Send back catalogSeen while retained. For missing evidence send catalogSeen: "refresh" without answering. Use its own pageSet, then drop both. “Same evidence as” copies all fields except the candidate ID.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.31 (2026-12-24)
+
+Claude only: new whole designs start in the draft tool when available, avoiding an extra redesign approval. Saved redesigns keep their existing route.
+
 ## 1.0.27 (2026-12-19)
 
 Claude only: the guides inside the plugin's Skills are shorter. More formats that belong to a Crafti tool are now in that tool's own description.

@@ -7,22 +7,28 @@ Crafti tools missing or not connected: stop and follow the top of the crafti-pla
 
 # Crafti shared phases
 
-Run Crafti design actions and previews directly through the Crafti MCP tools. Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). New design or redesign → crafti_new_edit_design.
+Run Crafti design actions and previews directly through the Crafti MCP tools. Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). New whole design → crafti_draft_design when listed, otherwise crafti_new_edit_design; saved redesign → crafti_new_edit_design.
 
 ## How a run goes
 
 1. First call: "request" (the person's words), and "design" (ID or link) when the request is about a design.
-2. Every result is JSON with runId, "phase", phaseId, "data" and "missing". Do that phase's section with the result's "data", then call the SAME tool with runId, "phase", phaseId and "answer". The data value answerFormat schema is the shape the "answer" must fit. Read every page first.
+2. Every result is JSON with runId, "phase", phaseId, "data" and "missing". Do that phase's section with the result's "data", then call the tool named by the data value continuationTool when present, otherwise the same tool, with runId, "phase", phaseId and "answer". The data value answerFormat schema is the shape the "answer" must fit. Read every page first.
 3. "question", "working" and "done" are below. A phase is described in the tool's own Skill or in the place listed under "Where a phase is described".
 
 Edits save to the selected design automatically. While a flow works in the editor, its controls are temporarily locked, then released on completion, Stop, failure or timeout; camera navigation, assistant input and Stop stay available.
 
-New designs and saved redesigns: use crafti_new_edit_design. Keep concept review on, relay all questions, and link a design only once the data value design saveState is saved.
+For a new whole design use crafti_draft_design when listed, otherwise crafti_new_edit_design. For saved redesigns use crafti_new_edit_design. Keep concept review on, relay all questions, and link a design only once the data value design saveState is saved.
+
+## New whole design draft
+
+- Use crafti_draft_design with the original request and any chat pictures. For crafti.draft_rows follow the inline answer format. Read all pages and show each preview before asking for approval.
+- Use crafti_draft_design through preview and pre-approval changes, and crafti_prepare_design for the person's Keep or Discard decision and new finishing decisions. After Keep, continue the same run using the returned data value continuationTool. These handoffs are part of the same run.
+- A phase "done" with status "draft_ready" and a review is ready to save. Preview approval alone does not authorize publication. Ask separately for permission if review.publishParts is positive. Use crafti_save_prepared_design (the returned continuationTool) with the exact review fields and consentToPublish true only with that permission, or false for zero. Report the design link only after the saved receipt.
 
 ## Rules for every tool
 
-- FIRST RULE: start a different Crafti flow tool only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
-- Finish every run: keep calling this tool until phase "done" before you reply, unless a "question" waits for the person. Never answer from an earlier phase's data and leave the run open.
+- FIRST RULE: start a different Crafti flow only after the person's explicit yes in the chat to that step, also when their request names a place or a next step ("between the legs"): finish this run, report, then offer that step.
+- Finish every run: keep calling the continuation tool as described above until phase "done" before you reply, unless a "question" waits for the person. Never answer from an earlier phase's data and leave the run open.
 - Which design: use the link, ID or earlier run's design the person gave. Something new needs none: don't list or ask. Otherwise list their designs (filter only by words of the design's title, never part words like "shelf", "leg" or "seat"; when a filter finds nothing or seems to miss it, list them all). When several match (also for a question or a how-to), ask which one, each design on its own line by its label (number, title, detail), never grouped ("1–3 Wooden step stools"). Never pick the DESIGN yourself, not even the newest. Read, preview or change nothing before the design is settled.
 - Ask, never decide for the person: which part, where it goes, which side, any preference the request leaves open, and every approval or consent question (relay it, never answer it). Only a part, value or placement choice the person delegates ("Decide for me") is yours.
 - A delegated choice ("Decide for me", or "No preference specified; use your best judgment"): pick the best match, mark it as the automatic choice (the answer's automaticChoice, where the phase has one), never return unresolved for it, and tell the person which one you picked.
@@ -82,7 +88,7 @@ clarificationResult, where a step's answer has it, is the askUser result, that i
 
 ## working
 
-Crafti is still working on this run. Call the same tool again with runId, "phase" "working" and "attempt" set to the data value attempt + 1. If this repeats, tell the person in one short line that Crafti is working.
+Crafti is still working on this run. Call the tool named by the data value continuationTool when present, otherwise the same tool, with runId, "phase" "working" and "attempt" set to the data value attempt + 1. If this repeats, tell the person in one short line that Crafti is working.
 
 ## done
 
