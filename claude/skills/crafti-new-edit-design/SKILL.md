@@ -9,7 +9,9 @@ What it covers and the fields of its first step: the tool's own description and 
 
 # newEditDesign (crafti_new_edit_design)
 
-For a new whole design, use crafti_draft_design when listed, otherwise crafti_new_edit_design. For saved redesigns, use crafti_new_edit_design with the saved design ID or link. The phases below apply to both routes. Keep concept review on. Give the data value design url only for a confirmed save.
+For new designs and saved redesigns, use crafti_new_edit_design with the phases below. Keep concept review on. Give the data value design url only for a confirmed save.
+
+For a new whole design, use crafti_draft_design when listed. The preceding crafti_new_edit_design instruction applies to saved redesigns with the saved design ID and to new designs when crafti_draft_design is absent. The phases below apply to both routes.
 
 If offered, send smallReplies: true on every call. Read all MCP pages before answering, sending back pageSet. Work directly from the MCP responses. Send back catalogSeen while retained. For missing evidence send catalogSeen: "refresh" without answering. Use its own pageSet, then drop both. “Same evidence as” copies all fields except the candidate ID.
 

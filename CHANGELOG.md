@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.32 (2026-12-25)
+
+Claude only: clarify draft routing and saved design IDs while preserving the original save instructions.
+
 ## 1.0.31 (2026-12-24)
 
 Claude only: new whole designs start in the draft tool when available, avoiding an extra redesign approval. Saved redesigns keep their existing route.

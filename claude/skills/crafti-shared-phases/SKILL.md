@@ -17,13 +17,15 @@ Run Crafti design actions and previews directly through the Crafti MCP tools. Pi
 
 Edits save to the selected design automatically. While a flow works in the editor, its controls are temporarily locked, then released on completion, Stop, failure or timeout; camera navigation, assistant input and Stop stay available.
 
-For a new whole design use crafti_draft_design when listed, otherwise crafti_new_edit_design. For saved redesigns use crafti_new_edit_design. Keep concept review on, relay all questions, and link a design only once the data value design saveState is saved.
+New designs and saved redesigns: use crafti_new_edit_design. Keep concept review on, relay all questions, and link a design only once the data value design saveState is saved.
+
+For a new whole design, use crafti_draft_design when listed. The preceding crafti_new_edit_design instruction applies to saved redesigns with the saved design ID and to new designs when crafti_draft_design is absent. Keep concept review on and relay all questions for both routes.
 
 ## New whole design draft
 
-- Use crafti_draft_design with the original request and any chat pictures. For crafti.draft_rows follow the inline answer format. Read all pages and show each preview before asking for approval.
+- Use crafti_draft_design with the original request and any chat pictures. For the draft rows step, follow only its inline answer format. Read all pages and show each preview before asking for approval.
 - Use crafti_draft_design through preview and pre-approval changes, and crafti_prepare_design for the person's Keep or Discard decision and new finishing decisions. After Keep, continue the same run using the returned data value continuationTool. These handoffs are part of the same run.
-- A phase "done" with status "draft_ready" and a review is ready to save. Preview approval alone does not authorize publication. Ask separately for permission if review.publishParts is positive. Use crafti_save_prepared_design (the returned continuationTool) with the exact review fields and consentToPublish true only with that permission, or false for zero. Report the design link only after the saved receipt.
+- A phase "done" with status "draft_ready" and a review is ready to save. Preview approval alone does not authorize publication. Ask separately for permission if the review's publishParts count is positive. Use crafti_save_prepared_design (the returned continuationTool) with the exact review fields and consentToPublish true only with that permission, or false for zero. Share the saved design only after receiving the saved receipt.
 
 ## Rules for every tool
 
