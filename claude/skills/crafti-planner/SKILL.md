@@ -3,9 +3,9 @@ name: crafti-planner
 description: Pictured part → crafti_new_part (chat photo, no upload, referenceImageChoice false). Before replying, check for Crafti tools. If missing, read this Skill and give its sign-in message. New whole design → crafti_draft_design when listed, otherwise crafti_new_edit_design; saved redesign → crafti_new_edit_design. Run Crafti design actions and previews directly through the Crafti MCP tools. Start any Crafti project or change here. Pick the right tool to design or build something involving 3D designs, parts, edits, labels, parts lists or assembly guides, or a question about using Crafti. Run multiple changes in order. Use before the first call of any Crafti tool. Follow the person’s choice of tools.
 ---
 
-If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type /mcp and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, exactly one link, no preamble: “To sign in to Crafti, [open Plugins](https://claude.ai/customize/connectors) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
+If Crafti tools are missing or require sign-in, stop and guide the person through connecting Crafti first. Claude Code CLI only: say “Type /mcp and choose Crafti → Authenticate.” In the Claude app reply with ONLY this text, no preamble: “To sign in to Crafti, open **Plugins** in Claude’s sidebar (**Customize** in some accounts) and choose **Finish setup** next to Crafti. Choose **Add… → Continue → Add → Connect**, then sign in and allow access. Return to this chat and say **continue**.” On continue, check Crafti tools again and resume the original request without repeating completed work.
 
-Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open [Plugins](https://claude.ai/customize/connectors), choose Connect next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to [add Crafti to your organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Crafti&connectorUrl=https%3A%2F%2Fmcp.crafti.com%2Fmcp).” Never include the owner link otherwise.
+Claude app only, and ONLY if the person explicitly says they use a Team or Enterprise account, replace the default message with these two sentences: “Open **Plugins** in Claude’s sidebar (**Customize** in some accounts), choose **Connect** next to Crafti, sign in and allow access, then return to this chat and say **continue**. If Crafti is missing, ask an owner to add Crafti as a custom connector on the **Connectors** page of **Organization settings**.” Never include the owner sentence otherwise.
 
 # Crafti planner
 
@@ -36,14 +36,14 @@ Request → Tool:
 ## First call of a flow tool
 
 - "request": the person's own words for THIS change, with every size, color, angle, count and part name they gave. Never add your own numbers or rephrase a color, an opacity or a measurement.
-- "design": the saved design the person means: its designId, the make.crafti.com link they gave, or the data value design url the last run returned. Tools whose flow needs a saved design say so in their "design" field.
+- "design": the saved design the person means: its designId, the Crafti design link they gave, or the data value design url the last run returned. Tools whose flow needs a saved design say so in their "design" field.
 - The next phase (*.choose_inputs) shows the design's parts; the flow's own Skill says how to fill its inputs from them.
 
 ## Which design
 
 Two read-only tools (no run started, nothing changed): crafti_list_designs and crafti_parts_list; their descriptions say what they return. The designs card shows the same "label", so the person sees what you say.
 
-1. The person gave a make.crafti.com link or a design ID, or an earlier run of this conversation returned the design: use it. Don't list.
+1. The person gave a Crafti design link or a design ID, or an earlier run of this conversation returned the design: use it. Don't list.
 2. Otherwise, when the request is about a saved design, call crafti_list_designs before the flow tool (not for something new). When the person named the design in words ("my stool", "the picnic table"), set "query" to those words ("stool"); a part name ("seat", "leg") is not a design name: leave "query" out.
 3. Exactly one design matches: use it, and SAY which one ("I'll use your Simple Wooden Stool"). Don't ask.
 4. Several match, or none clearly does (no words given, or no title fits): ask which one, each design by its "label" exactly as given, on its own line, never grouped ("1–3 Wooden step stools"), never by designId; then stop and wait. Never pick between designs yourself, also for a question or a how-to about "my …" and when one is the newest. When a filter finds nothing or seems to miss the design, list without "query" before asking. When "more" is true, say there are more and offer to show them; when the person asks, call again with "cursor" set to nextCursor (the numbers go on from the last page).

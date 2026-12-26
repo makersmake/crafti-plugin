@@ -15,7 +15,7 @@ REQUEST: data value inputs requestText
 Read here: section "Scene, allowances and toolbox".
 Read here: section "Script methods".
 
-## custom_request_action.repair
+## custom_request_action dot repair
 
 _Step "Repair the action" of the custom-request-action flow._
 
@@ -105,7 +105,7 @@ Write fresh code; never paste a live manifest, hardcoded live part ID, THREE/CSG
 #### Choose the controls and scope
 
 - “Make my design configurable” means a saved tool with a named 2D panel. Choose one to three useful, safe dimensions from the actual structure. Intended parameter genuinely ambiguous → ask one concise native question. “Make the table length adjustable from 4 to 8 ft” already defines the parameter and bounds.
-- Bind each affected part through frozen roles (tool.part or tool.parts). Include supports whose positions must change, not only the boards being resized. Keep rigid fittings at their existing dimensions; consult actual scale capabilities.
+- Bind each affected part through frozen roles (the part or parts field of tool). Include supports whose positions must change, not only the boards being resized. Keep rigid fittings at their existing dimensions; consult actual scale capabilities.
 - Explicit units in each slider label; convert control values to metres in the handler. Defaults must describe the current scene and lie within min/max/step. The handler must not edit the persisted lastValues or use them as the baseline.
 - One synchronous handler; bind controls by onChangeScriptId to its key. Admission, script hashing and UI invocation belong to the host. Creating/opening the panel must not execute the handler. No onLoad or viewer-triggered creation.
 

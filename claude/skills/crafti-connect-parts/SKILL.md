@@ -93,7 +93,7 @@ Return:
 
 The result's pictures are this step's pictures (steps capture artifacts view0, steps capture artifacts view1), in that order.
 
-## connect_parts_plan.review
+## connect_parts_plan dot review
 
 _Step "Check the joint against the request" of the connect-parts-plan flow._
 

@@ -19,7 +19,7 @@ What it covers and the fields of its first step: the tool's own description and 
 - Combine independent requests for the same design state in one run. Target clarification happens inside the flow: do not guess IDs or precompute dimensions.
 - Do not drop a constraint these inputs cannot represent (a filtered list, PDF-only output, sizes or prices inside the list or PDF, per-call units, an earlier state, "only if it fits"): explain it and get the person's yes to a supported alternative. Conditional work needs the completed measurement first.
 - Do not claim interior clearance, manufacturing sizes or physical fit from box measurements.
-- Cost: never multiply it or convert currencies. For a change not made yet, edit first, then cost. A cost of only some parts: customRequest. What Pro costs: the Crafti Pro link (crafti-shared-phases). A printable cutting guide or layout: not available on this connection.
+- Cost: never multiply it or convert currencies. For a change not made yet, edit first, then cost. A cost of only some parts: customRequest. What Pro costs: the Pro plan in the Pricing section of the Crafti website. A printable cutting guide or layout: not available on this connection.
 
 # get_parts_list_dimensions
 

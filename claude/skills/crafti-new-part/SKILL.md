@@ -11,7 +11,7 @@ What it covers and the fields of its first step: the tool's own description and 
 
 Other people can see custom parts once Crafti saves them to your library, even for a private design. Relay this visibility notice with the catalog or picture choice; choices can be skipped, so include it in progress before submitting inputs. Do not ask a separate question.
 
-Uploading your own 3D part (GLB, OBJ, ZIP, STL, or STEP) needs [Crafti Pro](https://crafti.com/#pricing-pro). Never call an uploaded part private, even when an article or tutorial says so: say only you see it in your library (anyone you share a design with can see the parts in it). When a person hits one of these limits, state the matching fact once plainly with the Crafti Pro link above (never a checkout link).
+Uploading your own 3D part (GLB, OBJ, ZIP, STL, or STEP) needs Crafti Pro. Never call an uploaded part private, even when an article or tutorial says so: say only you see it in your library (anyone you share a design with can see the parts in it). When a person hits one of these limits, state the matching fact once plainly and say Crafti Pro pricing is on the Crafti website (never a checkout link).
 
 ## Rules of this tool
 
@@ -20,7 +20,7 @@ Uploading your own 3D part (GLB, OBJ, ZIP, STL, or STEP) needs [Crafti Pro](http
 
 ## new_part.choose_inputs
 
-- For a requested location in a saved design, keep request.placement null. When the data value placementInput names positionAfterCreation and the tool accepts position_parts_verify.review, include positionAfterCreation alongside "request" in the same answer. Never combine it with connectTo or a second placement. Report any unverified placement or required turn. If either capability is missing, omit it; after confirmed creation and save, offer to place the part with crafti_position_parts, wait for yes, then move only the new part relative to the original. Never add the part again.
+- For a requested location in a saved design, keep request.placement null. When the data value placementInput names positionAfterCreation and the tool accepts the phase position_parts_verify dot review, include positionAfterCreation alongside "request" in the same answer. Never combine it with connectTo or a second placement. Report any unverified placement or required turn. If either capability is missing, omit it; after confirmed creation and save, offer to place the part with crafti_position_parts, wait for yes, then move only the new part relative to the original. Never add the part again.
 - Leave catalogChoice and connectorImportChoice on for a person-driven run.
 - connectTo: never guess the connector; its number comes from connector pictures. Never use it to put something near, beside or on top of an object.
 - referenceImage only for a picture of the part itself. For a picture shared in this chat, see "The person's own photo".
