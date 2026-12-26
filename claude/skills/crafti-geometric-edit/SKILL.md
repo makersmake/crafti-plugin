@@ -21,7 +21,7 @@ Which size should change: Crafti shows this prepared question itself (phase "que
 
 # geometric_edit_review
 
-## geometric_edit_review.review
+## geometric_edit_review dot review
 
 _Step "Choose the primary change or judge the result" of the geometric-edit-review flow._
 

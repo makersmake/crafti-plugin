@@ -7,6 +7,6 @@ Crafti tools missing or not connected: stop and follow the top of the crafti-pla
 
 # uploadBackgroundImage (crafti_upload_background_image)
 
-Setting or replacing a background picture is done in the Crafti web app (make.crafti.com), not from chat yet.
+Setting or replacing a background picture is done in the Crafti web app, not from chat yet.
 
 When a person asks to add or change a background picture, tell them plainly to open their design in the Crafti web app to set the background image.

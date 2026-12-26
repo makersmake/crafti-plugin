@@ -22,7 +22,7 @@ When the person did not clearly say which part turns or which is the reference a
 
 # rotate_parts_verify
 
-## rotate_parts_verify.review
+## rotate_parts_verify dot review
 
 _Step "Plan or review the orientation" of the rotate-parts-verify flow._
 

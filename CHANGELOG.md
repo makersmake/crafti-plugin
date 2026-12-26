@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.33 (2026-12-26)
+
+Claude only: clarify sign-in, tool responses and references in the Skills.
+
 ## 1.0.32 (2026-12-25)
 
 Claude only: clarify draft routing and saved design IDs while preserving the original save instructions.

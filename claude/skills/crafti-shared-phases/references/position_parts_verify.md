@@ -70,7 +70,7 @@ The result's pictures are this step's pictures (steps capture_evidence artifacts
 
 Asking the person, the app's operations, clarificationResult: crafti-shared-phases, **Asking the person from a phase**.
 
-## position_parts_verify.review
+## position_parts_verify dot review
 
 _Step "Check every intent against the current images" of the position-parts-verify flow._
 
@@ -219,7 +219,7 @@ Any intent where one object rests on, in or against another → explicitly check
 - PLAN: establish role mapping first, then choose reasonably broad patch of MOVING PHYSICAL MESH world AABB containing intended contacting surface; determine it from images, do not assume world-front.
   - Exclude parts of moving object that are not its contacting surface: parts that hang or reach past support; for moving support its surrounding frame, rails, sides and back. Do not use entire box as contact patch.
   - Patch fractions are only for measurement; movingAnchor fractions still use existing placement boxes.
-- VERIFY: contact is CURRENT PLACEMENT.contact unchanged; its region is patch of moving parts that was measured.
+- VERIFY: contact is the CURRENT PLACEMENT contact unchanged; its region is patch of moving parts that was measured.
 - top/bottom patches: u=leftToRight, v=backToFront. right/left: u=backToFront, v=bottomToTop. front/back: u=leftToRight, v=bottomToTop. Each range is ordered in 0..1, not a point.
 - supportDirection is WORLD outward normal of FIXED REFERENCE contacting surface, pointing from that reference surface toward MOVING contact surface in separated placement. NOT desired movement direction or universal 'up' setting.
   - SUPPORTED object moves onto FIXED support → top (+Y): its contacting underside measured against fixed load-bearing top.
@@ -228,7 +228,7 @@ Any intent where one object rests on, in or against another → explicitly check
 - Clearance always uses ALL supplied moving parts against ALL original fixed reference parts and placement-region parts FACTS lists.
 - Selected patch and direction remain fixed for corrections.
 
-**Measured contact in VERIFY.** Measured contact in FACTS (full numbers in PLACEMENT DATA.contact) is measured mesh evidence.
+**Measured contact in VERIFY.** Measured contact in FACTS (full numbers in PLACEMENT DATA contact) is measured mesh evidence.
 - FACTS says measured contact check FAILS → contact picture still attached: choose correction from it and candidates in words.
 - status unavailable or missing sample coverage forbids fulfilled, not a correction: return unmet with one when pictures or FACTS show a problem a move can fix, else unverified.
 - hasSurfaceCrossings=true means positive crossing evidence; forbids fulfilled.
@@ -237,7 +237,7 @@ Any intent where one object rests on, in or against another → explicitly check
 - No crossings by itself is NOT success: containment and actual semantic patch must still be checked visually.
 - Chosen patch wrong → stop unverified and explain; do not change patch to make measurement pass.
 
-**Candidates.** Unmet → prefer PLACEMENT DATA.contact.candidates: each has bounded translation, remeasured near-contact and no detected crossings against ORIGINAL reference scope, plus proposal using EXACT existing movingAnchor/referenceAnchor parameters.
+**Candidates.** Unmet → prefer PLACEMENT DATA contact candidates: each has bounded translation, remeasured near-contact and no detected crossings against ORIGINAL reference scope, plus proposal using EXACT existing movingAnchor/referenceAnchor parameters.
 - Select only candidate whose world translation and prospective placement satisfy original intent (e.g. moving supported object out past edge, or support back, to clear overhanging part), never a slide that loses support.
 - Copy its proposal anchors, referenceParts=proposal.referencePartIds, gap; retain current contact object unchanged.
 - Never copy movingPartIds into correction.
